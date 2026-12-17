@@ -1,0 +1,109 @@
+{
+    "version": 1,
+    "description": "场景配置：关键词触发 + 可见物品 + 禁止物品 + 环境 + 信息渠道 + 危险度。缺失的 location 回退 LOCATION_DEFAULTS。",
+    "locations": {
+        "307室": {
+            "keywords": ["307", "307室", "宿舍", "回宿舍", "回寝室"],
+            "visible_items": ["书桌", "台灯", "床", "上铺", "下铺", "衣柜", "椅子", "书", "笔记本", "水杯"],
+            "forbidden_items": ["借阅台", "借书卡", "管理员", "食堂窗口", "餐盘", "校医", "病历", "操场器材", "方向盘"],
+            "environment": "一间四人宿舍，靠窗两张上下铺，书桌靠墙。门外是走廊，走廊尽头有公告栏。",
+            "info_channels": ["307室室友在场，可以询问室友", "宿舍走廊有公告栏"],
+            "danger_words": [],
+            "danger_level": 1,
+            "nearby": ["走廊尽头有饮水机", "楼下有自动贩卖机", "步行三分钟到食堂"],
+            "available_items": ["热水壶", "充电宝", "衣架", "垃圾袋", "纸巾"]
+        },
+        "图书馆": {
+            "keywords": ["图书馆", "借书", "自习室", "自习"],
+            "visible_items": ["书架", "借阅台", "管理员", "书桌", "台灯", "检索机", "图书", "杂志"],
+            "forbidden_items": ["床", "上铺", "下铺", "衣柜", "食堂窗口", "餐盘", "方向盘"],
+            "environment": "安静的图书馆一层，借阅台在入口左侧，书架延伸到深处。",
+            "info_channels": ["图书馆有管理员和借阅记录", "书架间可能遇到其他自习同学"],
+            "danger_words": ["偷书", "撕书"],
+            "danger_level": 2
+        },
+        "食堂": {
+            "keywords": ["食堂", "吃饭", "餐厅", "打饭"],
+            "visible_items": ["食堂窗口", "餐盘", "筷子", "勺子", "餐桌", "椅子", "保温台"],
+            "forbidden_items": ["书架", "借阅台", "床", "方向盘"],
+            "environment": "人声嘈杂的食堂，十几个窗口依次排开，餐桌和椅子密集摆放。",
+            "info_channels": ["食堂有窗口阿姨，可以打听今天的菜和作息"],
+            "danger_words": ["下毒", "投毒"],
+            "danger_level": 2,
+            "nearby": ["隔壁有便利店", "门口有外卖柜", "二楼有清真窗口"],
+            "available_items": ["免费汤", "餐巾纸", "打包盒"]
+        },
+        "车里": {
+            "keywords": ["去车里", "到车里", "上车", "车里", "开车"],
+            "visible_items": ["方向盘", "座椅", "仪表盘", "安全带", "车窗", "后视镜", "手套箱"],
+            "forbidden_items": ["书架", "借阅台", "床", "食堂窗口", "餐盘"],
+            "environment": "狭小的私家车内部，真皮座椅，空调口吹出冷风。",
+            "info_channels": ["车里只有同行者，能获取的信息限于车内对话"],
+            "danger_words": ["撞车", "爆炸"],
+            "danger_level": 3
+        },
+        "医务室": {
+            "keywords": ["医务室", "校医", "看病", "拿药", "病历"],
+            "visible_items": ["病床", "药柜", "体温计", "听诊器", "病历夹", "消毒棉"],
+            "forbidden_items": ["书架", "借阅台", "床", "方向盘"],
+            "environment": "简陋的医务室，靠墙一张病床，角落一个药柜，消毒水气味。",
+            "info_channels": ["医务室有校医和病历，可以询问病情与病假时长"],
+            "danger_words": ["死亡", "病危"],
+            "danger_level": 2
+        },
+        "操场": {
+            "keywords": ["操场", "跑步", "训练场", "出操"],
+            "visible_items": ["跑道", "足球门", "篮球架", "单杠", "双杠", "沙坑"],
+            "forbidden_items": ["书架", "借阅台", "床", "方向盘", "药柜"],
+            "environment": "开阔的操场，红色塑胶跑道绕着中央草地跑，一侧是看台。",
+            "info_channels": ["操场有训练器材和值班教练", "傍晚时分常有学生聚集"],
+            "danger_words": ["摔伤", "晕倒"],
+            "danger_level": 2
+        },
+        "教室": {
+            "keywords": ["教室", "上课", "教室", "教室", "课桌"],
+            "visible_items": ["课桌", "黑板", "讲台", "投影仪", "椅子", "课本"],
+            "forbidden_items": ["床", "方向盘", "药柜", "病床"],
+            "environment": "常规教室，白色墙壁，整齐排列的课桌，前方黑板和讲台。",
+            "info_channels": ["教室有同学和老师，可以旁听课程信息"],
+            "danger_words": [],
+            "danger_level": 1
+        },
+        "走廊": {
+            "keywords": ["走廊", "走廊里", "过道"],
+            "visible_items": ["公告栏", "消防栓", "感应灯", "地砖"],
+            "forbidden_items": ["书架", "借阅台", "床", "方向盘", "药柜"],
+            "environment": "走廊，两侧是教室或宿舍门，尽头有楼梯和公告栏。",
+            "info_channels": ["走廊公告栏可能有最新通知"],
+            "danger_words": [],
+            "danger_level": 1
+        },
+        "宿舍楼下": {
+            "keywords": ["宿舍楼下", "楼下", "楼下门口"],
+            "visible_items": ["宿管台", "公告栏", "门禁", "外卖柜"],
+            "forbidden_items": ["书架", "借阅台", "床", "方向盘", "药柜"],
+            "environment": "宿舍楼入口区域，有宿管值班台和外卖存放柜。",
+            "info_channels": ["宿管可能知道宿舍楼进出情况"],
+            "danger_words": [],
+            "danger_level": 1
+        },
+        "校门口": {
+            "keywords": ["校门口", "校门", "大门"],
+            "visible_items": ["校门", "保安亭", "门禁杆", "人行道"],
+            "forbidden_items": ["书架", "借阅台", "床", "方向盘", "药柜"],
+            "environment": "学校大门，有保安值守，两侧是围墙。",
+            "info_channels": ["校门口保安对外来人员管控严格"],
+            "danger_words": [],
+            "danger_level": 2
+        }
+    },
+    "location_defaults": {
+        "keywords": [],
+        "visible_items": [],
+        "forbidden_items": [],
+        "environment": "",
+        "info_channels": [],
+        "danger_words": [],
+        "danger_level": 1
+    }
+}

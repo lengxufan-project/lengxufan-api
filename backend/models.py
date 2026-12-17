@@ -29,3 +29,27 @@ class Conversation(db.Model):
     annotation = db.Column(db.Text, nullable=True)
     state_snapshot = db.Column(db.Text, nullable=True)
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+class TurnAnnotation(db.Model):
+    """按轮次保存前端「心智推演中台」的用户意图标注。
+
+    新前端不一定登录，因此使用 session 中的匿名 client_id 隔离浏览器。
+    同一 client_id + turn_id 只保留最新一份标注。
+    """
+    __tablename__ = 'turn_annotations'
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    client_id = db.Column(db.String(64), nullable=False, index=True)
+    turn_id = db.Column(db.String(64), nullable=False, index=True)
+    surface = db.Column(db.Text, default='')
+    motive = db.Column(db.Text, default='')
+    inference = db.Column(db.Text, default='')
+    updated_at = db.Column(
+        db.DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+    )
+
+    __table_args__ = (
+        db.UniqueConstraint('client_id', 'turn_id', name='uq_annotation_client_turn'),
+    )

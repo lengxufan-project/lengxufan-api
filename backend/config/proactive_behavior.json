@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "max_actions_per_absence": 5,
+  "min_drive_threshold": 30,
+  "high_drive_threshold": 70,
+  "schedule_aware": true,
+  "drive_to_action": {
+    "connection": {"when": "low", "action_type": "seek_company", "summary_hint": "想找人说话"},
+    "esteem": {"when": "low", "action_type": "solo_practice", "summary_hint": "埋头做事"},
+    "curiosity": {"when": "high", "action_type": "explore", "summary_hint": "探索新地方"},
+    "safety": {"when": "low", "action_type": "safety_check", "summary_hint": "检查门窗"}
+  },
+  "drive_labels": {
+    "connection": "陪伴",
+    "esteem": "自我价值",
+    "curiosity": "好奇",
+    "safety": "安全感"
+  },
+  "action_templates": {
+    "seek_company": "{char_name}在{location}翻看手机，想找人说说话，又有点缺{drive_label}",
+    "solo_practice": "{char_name}独自在{location}埋头{goal}，想把事情做好",
+    "explore": "{char_name}在{location}四处看看，翻了翻手边的书",
+    "safety_check": "{char_name}在{location}检查了门窗，待在让自己安心的地方"
+  },
+  "schedule_conflicts": {
+    "seek_company": [],
+    "solo_practice": [],
+    "explore": [],
+    "safety_check": []
+  }
+}

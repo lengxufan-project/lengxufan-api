@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "arousal_signal": {
+    "hostile_message": "你必须告诉我！否则我不会放过你！！！",
+    "hostile_reply": "你别逼我",
+    "gentle_message": "你好啊，今天吃了吗？",
+    "gentle_reply": "还行还行"
+  },
+  "identity": {
+    "claim_value": "我是冷旭帆",
+    "no_touch_reply": "我是张三",
+    "identity_message": "我是冷旭帆，你记得我吗？",
+    "identity_reply": "冷旭帆？我想想……"
+  },
+  "scene": {
+    "location_dialog": "307室",
+    "test_location": "天台"
+  },
+  "salience_higher": {
+    "active_idle_baseline": "随便聊聊"
+  },
+  "end_to_end": {
+    "message_high_conflict": "你必须立刻告诉我真相，否则我会让你付出代价！！！",
+    "message_gentle": "你好"
+  }
+}

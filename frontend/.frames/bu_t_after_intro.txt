@@ -1,0 +1,8 @@
+@page scope=d3 view=interactive within=viewport total_nodes=93 shown=7/7 title="my-showcase" url=http://127.0.0.1:5199/ viewport=1280.0x960.0
+n17 doc
+ n62 button "前往世界地图"
+ n63 button "意识链接 · 进入模块"
+ n64 button "认知推演 · 进入模块"
+ n65 button "深空档案 · 模块未激活" [disabled]
+ n66 button "观测者 LV.10"
+ n68 button "系统设置"

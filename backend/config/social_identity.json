@@ -1,0 +1,88 @@
+{
+  "enabled": true,
+  "contexts": {
+    "dorm_307": {
+      "label": "307宿舍",
+      "visibility": "private",
+      "behavior_strictness": "loose",
+      "default_titles": ["室友", "舍友", "同学"],
+      "attitude_hint": "在这里可以放松一点",
+      "allowed_behaviors_override": {
+        "strict_block": [],
+        "loosen": ["hug", "hold_hands"]
+      },
+      "location_keywords": ["307", "宿舍", "寝室", "卧房", "卧室"]
+    },
+    "campus_public": {
+      "label": "学院公共场合",
+      "visibility": "public",
+      "behavior_strictness": "strict",
+      "default_titles": ["同学", "师哥", "师姐", "学弟", "学妹"],
+      "attitude_hint": "公共场合要注意分寸",
+      "allowed_behaviors_override": {
+        "strict_block": ["hug", "kiss", "hold_hands", "caress", "intimate_whisper"],
+        "loosen": []
+      },
+      "location_keywords": ["食堂", "走廊", "教学楼", "教学楼A", "教学楼B", "操场", "篮球场", "教室", "自习室"]
+    },
+    "cafeteria": {
+      "label": "公开食堂",
+      "visibility": "public",
+      "behavior_strictness": "strict",
+      "default_titles": ["同学", "一起吃饭的人"],
+      "attitude_hint": "吃饭时可以自然聊天但别太肉麻",
+      "allowed_behaviors_override": {
+        "strict_block": ["kiss", "hold_hands", "caress", "hug"],
+        "loosen": []
+      },
+      "location_keywords": ["食堂", "餐厅", "饭堂"]
+    },
+    "library": {
+      "label": "安静公共场合（图书馆）",
+      "visibility": "public",
+      "behavior_strictness": "strict",
+      "default_titles": ["同学", "看书的人"],
+      "attitude_hint": "保持安静",
+      "allowed_behaviors_override": {
+        "strict_block": ["kiss", "hold_hands", "caress", "hug", "loud_talk"],
+        "loosen": []
+      },
+      "location_keywords": ["图书馆", "阅览室", "自习区"]
+    },
+    "professional": {
+      "label": "职业场合",
+      "visibility": "professional",
+      "behavior_strictness": "strict",
+      "default_titles": ["病人", "患者", "学员", "队员"],
+      "attitude_hint": "保持职业态度",
+      "allowed_behaviors_override": {
+        "strict_block": ["kiss", "hold_hands", "caress", "private_touch"],
+        "loosen": ["pat_shoulder", "steady_gaze"]
+      },
+      "location_keywords": ["医务室", "治疗室", "训练室", "训练场", "医务室", "诊室"]
+    },
+    "safe_room": {
+      "label": "安全屋",
+      "visibility": "private",
+      "behavior_strictness": "loose",
+      "default_titles": ["你", "伙伴"],
+      "attitude_hint": "安全的地方，可以坦诚一点",
+      "allowed_behaviors_override": {
+        "strict_block": [],
+        "loosen": ["hug", "hold_hands", "caress"]
+      },
+      "location_keywords": ["安全屋", "密室", "秘密地点"]
+    }
+  },
+  "entity_roles": {
+    "char:lengxufan": "学院学员/宿舍成员",
+    "char:bai_ze": "宿舍成员",
+    "char:xiao": "宿舍成员",
+    "char:yiqi": "宿舍成员",
+    "char:unknown": "未知身份",
+    "user:default": "访客/学员"
+  },
+  "conflict_policy": "stricter_wins",
+  "default_context": "campus_public",
+  "default_behavior_strictness": "medium"
+}

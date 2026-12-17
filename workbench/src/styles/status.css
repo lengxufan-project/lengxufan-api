@@ -1,0 +1,83 @@
+.wb-status {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 16, 26, 0.92);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  font-size: 11px;
+  max-width: 70vw;
+}
+
+.wb-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #71809a;
+}
+
+.wb-status-synced .wb-status-dot {
+  background: #56d364;
+}
+
+.wb-status-parsing .wb-status-dot,
+.wb-status-scanning .wb-status-dot,
+.wb-status-saving .wb-status-dot {
+  background: #6fa8ff;
+}
+
+.wb-status-error .wb-status-dot {
+  background: #ff7b72;
+}
+
+.wb-status-detail {
+  color: #8b9bb5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-status-spinner {
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgba(111, 168, 255, 0.3);
+  border-top-color: #6fa8ff;
+  border-radius: 50%;
+  animation: wb-spin 0.8s linear infinite;
+}
+
+@keyframes wb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 980px) {
+  .wb-app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    overflow-y: auto;
+  }
+
+  .wb-mount,
+  .wb-doclist {
+    max-height: 38vh;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .wb-main {
+    min-height: 60vh;
+  }
+
+  .wb-status {
+    right: 10px;
+    bottom: 10px;
+  }
+}

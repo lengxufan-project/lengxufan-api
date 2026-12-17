@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "rule_id": "rule_moral_clash",
+      "name": "道义光谱对立",
+      "kind": "moral_conflict",
+      "condition_a": {"field": "moral_spectrum", "op": "eq", "value": "守序"},
+      "condition_b": {"field": "moral_spectrum", "op": "eq", "value": "混沌"},
+      "same_scope": {"field": "resource_point"},
+      "causes": ["道德底线互斥", "对同一资源点的处置立场相反"],
+      "severity": "high",
+      "enabled": true
+    },
+    {
+      "rule_id": "rule_resource_race",
+      "name": "同一资源点争夺",
+      "kind": "resource_competition",
+      "condition_a": {"field": "resource_demand", "op": "gte", "value": 4},
+      "condition_b": {"field": "resource_demand", "op": "gte", "value": 4},
+      "same_scope": {"field": "resource_point"},
+      "causes": ["双方需求阈值同时过高", "资源点不可共享"],
+      "severity": "medium",
+      "enabled": true
+    },
+    {
+      "rule_id": "rule_belief_clash",
+      "name": "核心信念冲突",
+      "kind": "belief_clash",
+      "condition_a": {"field": "belief_core", "op": "eq", "value": "秩序"},
+      "condition_b": {"field": "belief_core", "op": "eq", "value": "自由"},
+      "same_scope": {"field": "academy"},
+      "causes": ["对秩序与自由的根本取舍不同", "同一势力内部无法同时满足两种信念"],
+      "severity": "high",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "enabled": true,
+  "low_threshold": 30,
+  "high_threshold": 70,
+  "drives": {
+    "safety": {
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "decay_per_turn": 0.5,
+      "hint": "有点没安全感",
+      "satisfaction_events": {
+        "safe_scene": 8,
+        "hostility_down": 5,
+        "no_threat": 6,
+        "trusted_guardian": 5
+      },
+      "depletion_events": {
+        "unsafe_scene": -10,
+        "hostility_up": -8,
+        "threat_seen": -12,
+        "separated_from_guardian": -6
+      }
+    },
+    "connection": {
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "decay_per_turn": 0.5,
+      "hint": "想找人说话",
+      "satisfaction_events": {
+        "contact_allowed": 6,
+        "co_presence": 4,
+        "intimate_gesture": 10,
+        "plan_confirmed": 5,
+        "shared_activity": 7,
+        "concern_resolved": 7,
+        "lore_mentioned": 5
+      },
+      "depletion_events": {
+        "separated": -8,
+        "silence_long": -5,
+        "contact_rejected": -10,
+        "ignored": -7
+      }
+    },
+    "esteem": {
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "decay_per_turn": 0.5,
+      "hint": "想被认可",
+      "satisfaction_events": {
+        "praised": 10,
+        "thanked": 8,
+        "knowledge_mentioned": 6,
+        "help_accepted": 7,
+        "lore_affirmed": 6
+      },
+      "depletion_events": {
+        "criticized": -10,
+        "ignored_input": -7,
+        "misunderstood": -6
+      }
+    },
+    "curiosity": {
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "decay_per_turn": 0.8,
+      "hint": "想探索新事物",
+      "satisfaction_events": {
+        "new_location": 8,
+        "new_knowledge": 7,
+        "new_preference": 6,
+        "new_event": 5,
+        "network_mentioned": 5
+      },
+      "depletion_events": {
+        "routine_same": -3,
+        "no_novelty": -2
+      }
+    }
+  },
+  "emotion_label_mapping": {
+    "safety_low": "不安",
+    "connection_low": "有点孤独",
+    "esteem_low": "有点失落",
+    "curiosity_high": "好奇"
+  }
+}

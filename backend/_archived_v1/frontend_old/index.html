@@ -1,0 +1,275 @@
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冷旭帆 · 世界观察中心</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/search-panel.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/scene-transition.css">
+<link rel="stylesheet" href="css/world-clock.css">
+<link rel="stylesheet" href="css/loading-bar.css">
+<link rel="stylesheet" href="css/scene-shortcut.css">
+<link rel="stylesheet" href="css/weather-effects.css">
+<link rel="stylesheet" href="css/time-lighting.css">
+<link rel="stylesheet" href="css/emotion-particles.css">
+<link rel="stylesheet" href="css/notification-center.css">
+</head>
+<body>
+<div id="loadingBar"></div>
+  <!-- 移动端独立汉堡按钮（放在 .app 外，避免被侧边栏定位影响） -->
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="菜单">☰</button>
+  <!-- 统一全局背景层（星空渐变 + 粒子，所有页面共享） -->
+  <div id="globalBg"></div>
+
+  <!-- 开场动画：世界苏醒 → 粒子汇聚成球 → 延伸曲线 → 移动衔接主页面 -->
+  <div class="intro" id="intro">
+    <div class="intro-stage" id="introStage">
+      <div class="intro-sphere" id="introSphere"></div>
+      <div class="intro-curves" id="introCurves"></div>
+    </div>
+  </div>
+
+  <!-- 应用主容器（固定视口矩形，A4 纸式布局，不受浏览器缩放影响） -->
+  <div class="app" id="app">
+    <!-- 移动端遮罩（侧边栏展开时半透明背景，点击关闭） -->
+    <div class="sidebar-mask" id="sidebarMask"></div>
+    <!-- 第一栏：领域导航（极窄图标列） -->
+    <div class="rail" id="rail">
+      <div class="rail-item active" data-view="world" title="世界">◆</div>
+      <div class="rail-item" data-view="roster" title="角色名册">◈</div>
+      <div class="rail-item" data-view="chat" title="对话">☰</div>
+      <div class="rail-item" data-view="memory" title="回忆">◉</div>
+      <div class="rail-item" data-view="settings" title="设置">⚙</div>
+    </div>
+
+    <!-- 左侧可收起侧边栏（微信/QQ 式交互 + 暗黑磨砂） -->
+    <div class="sidebar" id="sidebar">
+      <!-- 顶部条：开关 / 标题 / 通知图标 -->
+      <div class="sidebar-topbar">
+        <div class="sidebar-toggle" id="sidebarToggle" title="收起/展开">☰</div>
+        <span class="sidebar-title">世界入口</span>
+        <button class="sidebar-notify" id="sidebarNotify" type="button" aria-label="通知">
+          <span class="notify-bell"></span>
+          
+        </button>
+        <button class="sidebar-avatar" id="sidebarAvatar" type="button" title="登录" onclick="handleAvatarClick()"></button>
+      </div>
+
+      <!-- 搜索框：胶囊形磨砂，聚焦冰蓝发光，点击唤起全局搜索面板 -->
+      <div class="sidebar-search" id="searchTrigger">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="sidebarSearchInput" placeholder="搜索角色 / 场景 / 档案" autocomplete="off" />
+      </div>
+
+      <!-- 第二栏多面板：随第一栏 rail 切换显示（对话 / 当前角色 / 回忆 / 设置） -->
+      <div class="sb-body" id="sbBody">
+        <div class="sb-panel sb-panel-world" data-panel="world">
+          <div class="sb-panel-title">世界状态</div>
+          <div class="sb-world-summary">
+            <div class="sb-world-item">场景：307室</div>
+            <div class="sb-world-item">时段：夜晚</div>
+            <div class="sb-world-item">天气：晴</div>
+            <div class="sb-world-item">室友：3 人在活动</div>
+          </div>
+          <div style="margin-top:12px;padding:0 14px;color:#5f6b80;font-size:12px;letter-spacing:1px">世界动态/指南/地图页面已冻结</div>
+        </div>
+        <div class="sb-panel sb-panel-chat" data-panel="chat">
+          <div class="sb-panel-title">对话</div>
+          <div class="sb-list">
+            <a class="sb-group-chat-btn" href="chat.html?group=1">进入群聊</a>
+          </div>
+          <div style="margin-top:16px;padding:0 14px">
+            <div class="nav-group-title" style="padding:14px 0 6px">最近对话</div>
+            <div style="padding:24px 0;text-align:center;color:#5f6b80;font-size:12px;letter-spacing:1px">暂无最近对话</div>
+          </div>
+        </div>
+        <div class="sb-panel sb-panel-characters active" data-panel="characters">
+          <div class="sb-panel-title">当前角色</div>
+          <div class="sb-list" id="sbCharList">
+            <div class="char-item" data-char="lengxufan">
+              <span class="char-dot"></span>
+              <span class="char-name">冷旭帆</span>
+              <span class="char-emotion" data-emotion="稍好">稍好</span>
+            </div>
+            <div class="char-item" data-char="huangjingyun">
+              <span class="char-dot"></span>
+              <span class="char-name">黄景云</span>
+              <span class="char-emotion" data-emotion="平静">平静</span>
+            </div>
+            <div class="char-item" data-char="yeqingci">
+              <span class="char-dot"></span>
+              <span class="char-name">叶清辞</span>
+              <span class="char-emotion" data-emotion="低落">低落</span>
+            </div>
+            <a class="sb-entry-link sb-view-all-chars" id="viewAllCharsBtn" href="javascript:void(0)" style="text-align:center;color:#58a6ff;font-weight:500;border:1px solid rgba(88,166,255,0.25);background:rgba(88,166,255,0.06);margin-top:4px">查看全部角色 →</a>
+          </div>
+        </div>
+        <div class="sb-panel sb-panel-memory" data-panel="memory">
+          <div class="sb-panel-title">回忆</div>
+          <div style="padding:0 14px;color:#5f6b80;font-size:12px;letter-spacing:1px">回忆相关页面已冻结</div>
+        </div>
+        <div class="sb-panel sb-panel-settings" data-panel="settings">
+          <div class="sb-panel-title">设置</div>
+          <div class="sb-settings-groups">
+            <div class="sb-group">
+              <div class="sb-group-title" data-group="advanced">
+                <span class="sg-arrow">▸</span> 高级
+              </div>
+              <div class="sb-group-body" data-group="advanced">
+                <div class="sb-list">
+                  <a class="sb-entry-link" href="dev.html">开发者面板</a>
+                </div>
+              </div>
+            </div>
+            <div style="padding:0 14px;color:#5f6b80;font-size:12px;letter-spacing:1px">账号 / 聊天设置 / 关于等页面已冻结</div>
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+    <!-- 通知抽屉遮罩（抽屉打开时显示，点击关闭） -->
+    <div class="notify-mask" id="notifyMask"></div>
+
+    <!-- 通知抽屉（点击通知图标展开，右侧滑入，磨砂玻璃） -->
+    <div class="notify-drawer" id="notifyDrawer">
+      <div class="notify-drawer-head">
+        <span class="notify-drawer-title">通知中心</span>
+        <button class="notify-drawer-markall" id="notifyMarkAll" type="button">全部标为已读</button>
+        <button class="notify-drawer-close" id="notifyClose" type="button" aria-label="关闭">×</button>
+      </div>
+      <!-- Tab 切换 -->
+      <div class="notify-tabs" id="notifyTabs">
+        <button class="notify-tab active" data-tab="recent" type="button">近况</button>
+        <button class="notify-tab" data-tab="system" type="button">系统</button>
+      </div>
+      <div class="notify-drawer-body" id="notifyList">
+        <!-- 近况 Tab 内容 -->
+        <div class="notify-tab-content active" data-tab-content="recent">
+          <!-- 未读 -->
+          <div class="notify-section" id="notifyRecentUnread">
+            <div class="notify-section-title">未读</div>
+            <div class="notify-section-list" data-group="recent" data-read="false"></div>
+            <div class="notify-section-empty" id="notifyRecentUnreadEmpty">暂无未读近况</div>
+          </div>
+          <!-- 已读 -->
+          <div class="notify-section hidden" id="notifyRecentRead">
+            <div class="notify-section-title">已读</div>
+            <div class="notify-section-list" data-group="recent" data-read="true"></div>
+            <div class="notify-section-empty" id="notifyRecentReadEmpty">暂无已读近况</div>
+          </div>
+          <div class="notify-section-empty" id="notifyRecentEmpty">暂无近况</div>
+        </div>
+        <!-- 系统 Tab 内容 -->
+        <div class="notify-tab-content" data-tab-content="system">
+          <!-- 未读 -->
+          <div class="notify-section" id="notifySystemUnread">
+            <div class="notify-section-title">未读</div>
+            <div class="notify-section-list" data-group="system" data-read="false"></div>
+            <div class="notify-section-empty" id="notifySystemUnreadEmpty">暂无未读系统通知</div>
+          </div>
+          <!-- 已读 -->
+          <div class="notify-section hidden" id="notifySystemRead">
+            <div class="notify-section-title">已读</div>
+            <div class="notify-section-list" data-group="system" data-read="true"></div>
+            <div class="notify-section-empty" id="notifySystemReadEmpty">暂无已读系统通知</div>
+          </div>
+          <div class="notify-section-empty" id="notifySystemEmpty">暂无系统通知</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 通知详情弹窗 -->
+    <div class="notify-modal" id="notifyModal">
+      <div class="notify-modal-mask" id="notifyModalMask"></div>
+      <div class="notify-modal-card">
+        <div class="notify-modal-type" id="notifyModalType">近况</div>
+        <div class="notify-modal-title" id="notifyModalTitle">通知标题</div>
+        <div class="notify-modal-body" id="notifyModalBody">通知内容</div>
+        <div class="notify-modal-actions">
+          <button class="notify-modal-read" id="notifyModalRead" type="button">标记已读</button>
+          <button class="notify-modal-close" id="notifyModalClose" type="button">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 全屏角色选择器（点击"查看全部角色"弹出） -->
+    <div class="char-selector" id="charSelector">
+      <div class="char-selector-mask"></div>
+      <div class="char-selector-panel">
+        <div class="char-selector-header">
+          <button class="char-selector-back" id="charSelectorBack" type="button" aria-label="返回">← 返回</button>
+          <span class="char-selector-title">全部角色</span>
+          <span></span>
+        </div>
+        <div class="char-selector-search">
+          <span class="cs-search-icon">🔍</span>
+          <input type="text" class="cs-search-input" id="charSelectorSearch" placeholder="搜索角色名称…" autocomplete="off" />
+        </div>
+        <div class="char-selector-grid" id="charSelectorGrid"></div>
+        <div class="char-selector-empty" id="charSelectorEmpty">无匹配角色</div>
+      </div>
+    </div>
+
+    <!-- 世界观察中心：全屏场景（相对 #app 定位，左侧让给 sidebar） -->
+    <div class="scene fullscreen" id="scene">
+      <!-- 场景区顶部磨砂信息条：世界日 / 时段 / 天气 / 时间 -->
+      <div class="scene-topbar" id="sceneTopbar">
+        <div class="st-item">
+          <span class="st-indicator"></span>
+          <span class="st-label">世界日</span>
+          <span class="st-value" id="stDay">--</span>
+        </div>
+        <div class="st-divider"></div>
+        <div class="st-item">
+          <span class="st-label">时段</span>
+          <span class="st-value" id="stPhase">--</span>
+        </div>
+        <div class="st-divider"></div>
+        <div class="st-item">
+          <span class="st-label">天气</span>
+          <span class="st-value" id="stWeather">--</span>
+        </div>
+        <div class="st-divider"></div>
+        <div class="st-item">
+          <span class="st-label">时间</span>
+          <span class="st-value" id="stTime">--:--</span>
+        </div>
+      </div>
+
+      <!-- 核心视觉：粒子聚合球 + 动态曲线 -->
+      <div class="core-visual" id="coreVisual"></div>
+
+      <div class="scene-label" id="sceneLabel">307室 · --</div>
+      <div class="scene-meta" id="sceneMeta">第--天 · --</div>
+      <div class="scene-acts" id="sceneActs"></div>
+    </div>
+  </div>
+
+  <script src="js/loading-bar.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/scene-transition.js"></script>
+  <script src="js/world-clock.js"></script>
+  <script src="js/time-lighting.js"></script>
+  <script src="js/emotion-particles.js"></script>
+  <script src="js/scene-shortcut.js"></script>
+  <script src="js/weather-effects.js"></script>
+  <script src="js/search-panel.js"></script>
+  <!-- 拆分模块：各司其职 -->
+  <script src="js/intro.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/rail.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/world-activities.js"></script>
+  <!-- 主入口：协调所有模块，最后加载 -->
+  <script src="js/app.js"></script>
+  <script src="js/notification-center.js"></script>
+</body>
+</html>

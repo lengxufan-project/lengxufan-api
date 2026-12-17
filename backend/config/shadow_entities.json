@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "enabled": true,
+  "threshold_mentions": 3,
+  "threshold_details": 2,
+  "max_attrs": 8,
+  "promotion_enabled": false,
+  "require_explicit_approval": true,
+  "ttl_turns": 30,
+  "confidence_per_mention": 0.15,
+  "initial_confidence": 0.2,
+  "provisional_confidence": 0.6,
+  "allowed_authorities": [
+    "user_message",
+    "character_mention",
+    "user_lore",
+    "system",
+    "promoted"
+  ],
+  "normalized_authority_map": {
+    "user_msg": "user_message",
+    "user_mention": "user_message",
+    "user_chat": "user_message",
+    "user_lore_claim": "user_lore",
+    "ai_reply": "character_mention",
+    "assistant": "character_mention",
+    "character_reply": "character_mention",
+    "character_claim": "character_mention",
+    "default": "character_mention",
+    "promoted_shadow": "promoted"
+  },
+  "promotion_authority": "promoted"
+}

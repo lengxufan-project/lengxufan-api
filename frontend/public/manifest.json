@@ -1,0 +1,25 @@
+{
+  "name": "创世记 · Genesis",
+  "short_name": "Genesis",
+  "description": "冷旭帆 · 心智推演中台",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#02060d",
+  "theme_color": "#02060d",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20192%20192'%3E%3Crect%20width='192'%20height='192'%20fill='%2302060d'/%3E%3Ccircle%20cx='96'%20cy='96'%20r='88'%20fill='none'%20stroke='%2338bdf8'%20stroke-opacity='.35'%20stroke-width='2'/%3E%3Ccircle%20cx='96'%20cy='96'%20r='62'%20fill='none'%20stroke='%237ce8ff'%20stroke-width='3'/%3E%3Ccircle%20cx='96'%20cy='96'%20r='30'%20fill='%237ce8ff'%20fill-opacity='.85'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3Crect%20width='512'%20height='512'%20fill='%2302060d'/%3E%3Ccircle%20cx='256'%20cy='256'%20r='236'%20fill='none'%20stroke='%2338bdf8'%20stroke-opacity='.35'%20stroke-width='5'/%3E%3Ccircle%20cx='256'%20cy='256'%20r='166'%20fill='none'%20stroke='%237ce8ff'%20stroke-width='7'/%3E%3Ccircle%20cx='256'%20cy='256'%20r='80'%20fill='%237ce8ff'%20fill-opacity='.85'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

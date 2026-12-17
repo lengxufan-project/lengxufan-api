@@ -1,0 +1,2 @@
+INFO:{'url': 'http://127.0.0.1:5199/', 'title': 'my-showcase', 'w': 489, 'h': 521, 'sx': 0, 'sy': 0, 'pw': 489, 'ph': 521}
+SHOT:489x521 C:\Users\25497\Desktop\创世记\PositiveCharacter\lengxufan-flask-mvp\frontend\.frames\hub_desktop3.png

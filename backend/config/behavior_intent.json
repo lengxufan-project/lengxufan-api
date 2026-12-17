@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "enabled": true,
+  "extractor": {
+    "min_match_chars": 2,
+    "case_sensitive": false,
+    "require_word_boundary": true
+  },
+  "intents": {
+    "hand_hold": {
+      "behavior": "hand_hold",
+      "contact_type": "hand_hold",
+      "is_contact": true,
+      "action_key": "hand_hold",
+      "patterns": ["牵手", "牵个手", "握手", "握个手", "握住", "拉着你的手"]
+    },
+    "hug": {
+      "behavior": "hug",
+      "contact_type": "hug",
+      "is_contact": true,
+      "action_key": "hug",
+      "patterns": ["拥抱", "抱一下", "抱你", "抱住", "给我一个拥抱"]
+    },
+    "kiss": {
+      "behavior": "kiss",
+      "contact_type": "kiss_lip",
+      "is_contact": true,
+      "action_key": "kiss",
+      "patterns": ["吻我", "吻一下", "亲你", "亲一下", "接吻", "亲个嘴"]
+    },
+    "gift": {
+      "behavior": "gift",
+      "is_contact": false,
+      "action_key": "gift",
+      "patterns": ["送礼", "送你个", "送你一份", "送你一个", "给你买个", "给你一个礼物", "礼物"]
+    },
+    "confession": {
+      "behavior": "confession",
+      "is_contact": false,
+      "action_key": "confession",
+      "patterns": ["喜欢你", "我爱你", "我喜欢你", "我对你有好感", "跟你表白"]
+    },
+    "proposal": {
+      "behavior": "proposal",
+      "is_contact": false,
+      "action_key": "proposal",
+      "patterns": ["嫁给我", "求婚", "咱们结婚吧", "做我老婆", "做我老公"]
+    },
+    "marriage": {
+      "behavior": "marriage",
+      "is_contact": false,
+      "action_key": "marriage",
+      "patterns": ["结婚证", "登记结婚", "办婚礼", "度蜜月"]
+    },
+    "invite": {
+      "behavior": "invite",
+      "is_contact": false,
+      "action_key": "invite",
+      "patterns": ["一起去", "要不要", "我请你", "跟我来", "一起去食堂", "一起去吃", "去吃饭", "一起吃", "吃个饭", "去食堂吃个饭"]
+    },
+    "eat": {
+      "behavior": "eat",
+      "is_contact": false,
+      "action_key": "eat",
+      "patterns": ["一起去吃", "去食堂吃饭", "一起去食堂", "去吃饭", "吃个饭", "一起吃", "吃饭", "吃早餐", "吃午饭", "吃晚饭"]
+    },
+    "drink": {
+      "behavior": "drink",
+      "is_contact": false,
+      "action_key": "drink",
+      "patterns": ["一起喝水", "去喝杯水", "喝杯水", "一起喝茶", "去喝杯茶", "喝个东西", "喝饮料"]
+    },
+    "professional_contact": {
+      "behavior": "professional_contact",
+      "contact_type": "massage",
+      "is_contact": true,
+      "action_key": "professional_contact",
+      "patterns": ["给你按摩", "帮你理疗", "帮你检查", "给你治疗", "拍个肩", "拍拍肩", "拍肩"]
+    },
+    "conflict": {
+      "behavior": "conflict",
+      "is_contact": false,
+      "action_key": "conflict",
+      "patterns": ["讨厌你", "烦你", "你滚", "闭嘴", "吵架", "生气"]
+    },
+    "apologize": {
+      "behavior": "apologize",
+      "is_contact": false,
+      "action_key": "apologize",
+      "patterns": ["对不起", "抱歉", "我错了", "向你道歉"]
+    }
+  },
+  "refusal_templates": {
+    "stage_forbidden": "{partner} 当前阶段不适合{verb}，礼貌地回避了",
+    "intimacy_denied": "你们还没熟到可以{verb}的程度，{partner}保持距离",
+    "professional_denied": "这个{verb}场景不合适，{partner}没有接茬"
+  }
+}

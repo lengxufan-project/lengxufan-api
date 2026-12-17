@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "enabled": true,
+  "edge_types": ["knows", "heard_of", "introduced_by", "recommended_to", "uncertain_claim"],
+  "confidence_initial": 0.35,
+  "confidence_bump_on_repeat": 0.1,
+  "confidence_max": 0.9,
+  "max_inject_edges": 8,
+  "enable_introduction": true,
+  "default_visibility": "character",
+  "ttl_turns": 30
+}

@@ -1,0 +1,38 @@
+{
+  "scene_id": "default",
+  "location": "宿舍",
+  "narrative_time": "2026-09-01T08:21:00",
+  "tick": 21,
+  "event_count": 42,
+  "last_event_id": "evt_461a903885544798",
+  "mainline_thread": "main",
+  "mainline_goal": "",
+  "mainline_status": "idle",
+  "mainline_turns": 0,
+  "present_entities": [
+    {
+      "entity_id": "character:lengxufan",
+      "entity_type": "character",
+      "name": "冷旭帆",
+      "gender": "男",
+      "has_secrets": true,
+      "public_attributes": {
+        "academy": "潜龙学院",
+        "code": "冰刃",
+        "room": "307室",
+        "speech_style": "短句、克制，用动作代替解释"
+      }
+    },
+    {
+      "entity_id": "user:u-2523-mw443ko2",
+      "entity_type": "user",
+      "name": "访客",
+      "gender": "未知",
+      "has_secrets": false,
+      "public_attributes": {
+        "note": "尚未建立权威身份档案"
+      }
+    }
+  ],
+  "info_channels": []
+}

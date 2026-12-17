@@ -1,0 +1,32 @@
+{
+    "version": 1,
+    "enabled": true,
+    "mention_threshold": 3,
+    "detail_threshold": 2,
+    "initial_confidence": 0.25,
+    "mention_step": 0.15,
+    "provisional_confidence": 0.6,
+    "enable_authoritative_promotion": false,
+    "patterns": [
+        "我认识{name}",
+        "{name}是我{relation}",
+        "我和{name}{relation}",
+        "我{relation}是{name}",
+        "{name}也{detail}",
+        "我听说过{name}",
+        "{name}和我"
+    ],
+    "keywords": {
+        "relation_indicators": ["哥哥", "姐姐", "弟弟", "妹妹", "朋友", "室友", "同学", "同事", "家人", "亲戚"],
+        "entity_type_hints": {
+            "宿舍": "location",
+            "306": "location",
+            "307": "location",
+            "医院": "location"
+        },
+        "entity_type_default": "person"
+    },
+    "forbidden_pronouns": ["他", "她", "它", "他们", "她们", "自己", "你们", "我们"],
+    "name_max_length": 10,
+    "name_min_length": 2
+}

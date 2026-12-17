@@ -1,0 +1,4 @@
+@page scope=d3 view=interactive within=viewport total_nodes=87 shown=3/3 title="my-showcase" url=http://127.0.0.1:5199/ viewport=1280.0x960.0
+n17 doc
+ n60 button "ENTER WORLD →" [type=button_submit]
+ n61 button "SKIP ▸" [type=button_submit]

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "known_action_types": [
+    "say",
+    "reply",
+    "speak",
+    "correction",
+    "world_tick",
+    "user_lore_claim",
+    "user_lore_claim_provisional",
+    "lore_claim_promoted",
+    "preference_recorded",
+    "plan_created",
+    "plan_updated",
+    "plan_expired",
+    "scene_overheard",
+    "network_mention",
+    "shadow_entity_recorded",
+    "item_state_change",
+    "shadow_entity_promoted",
+    "relationship_stage_changed",
+    "reflection_created",
+    "meta_drift_detected",
+    "goal_status_changed",
+    "pending_concern_created",
+    "pending_concern_resolved",
+    "drive_state_changed",
+    "social_context_changed"
+  ]
+}

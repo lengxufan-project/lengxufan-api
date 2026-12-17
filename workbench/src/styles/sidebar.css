@@ -1,0 +1,126 @@
+.wb-mount,
+.wb-doclist {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #0f1420;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  overflow-y: auto;
+}
+
+.wb-mount {
+  padding: 18px 14px;
+  gap: 16px;
+}
+
+.wb-brand h1 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+
+.wb-brand p {
+  margin: 4px 0 0;
+  color: #7b879b;
+  font-size: 11px;
+}
+
+.wb-section-title {
+  margin: 0 0 10px;
+  color: #7f8ea8;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wb-drop {
+  padding: 18px 12px;
+  border: 1px dashed rgba(120, 170, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(120, 170, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.wb-drop-icon {
+  font-size: 22px;
+  color: #6fa8ff;
+}
+
+.wb-drop-text {
+  font-size: 12px;
+  color: #9fb0c8;
+}
+
+.wb-cap-warn {
+  font-size: 11px;
+  color: #e3b341;
+  line-height: 1.5;
+}
+
+.wb-mounts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wb-mount-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wb-mount-item:hover,
+.wb-mount-item.is-active {
+  border-color: rgba(111, 168, 255, 0.4);
+  background: rgba(111, 168, 255, 0.08);
+}
+
+.wb-mount-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wb-mount-meta {
+  color: #71809a;
+  font-size: 10px;
+}
+
+.wb-cap {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #71809a;
+  font-size: 10px;
+}
+
+.wb-cap strong {
+  color: #9fb0c8;
+}
+
+.wb-cap p {
+  margin: 3px 0;
+  line-height: 1.5;
+}
+
+.wb-permission {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 9px;
+  background: rgba(227, 179, 65, 0.08);
+  color: #e3b341;
+  font-size: 11px;
+}

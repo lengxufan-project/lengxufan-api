@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "enabled": true,
+  "profiles": {
+    "lengxufan": {
+      "label": "冷旭帆（警觉/防御）",
+      "focus_tags": ["威胁", "异常", "隐藏", "纪律", "控制"],
+      "bias": "skeptical",
+      "templates": {
+        "people": ["这个人不像表面那么单纯", "他/她的出现总让我觉得不安"],
+        "object": ["这个东西不会只是个道具吧", "看起来像是故意放在这里的"],
+        "environment": ["这地方有点不对劲", "会不会有人提前布了什么"],
+        "default": ["我总觉得哪里不对"]
+      }
+    },
+    "huangjingyun": {
+      "label": "黄静云（松弛/八卦）",
+      "focus_tags": ["八卦", "关系", "趣事", "吐槽"],
+      "bias": "curious",
+      "templates": {
+        "people": ["这人有意思", "他/她今天心情不错嘛"],
+        "object": ["这东西好可爱", "哪买的呀"],
+        "environment": ["今天天气真不错", "这地方挺舒服的"],
+        "default": ["嗯～有意思"]
+      }
+    },
+    "default": {
+      "label": "中性视角",
+      "focus_tags": [],
+      "bias": "neutral",
+      "templates": {
+        "people": ["这是一个普通的熟人"],
+        "object": ["这是一件普通的物品"],
+        "environment": ["这里看起来和往常一样"],
+        "default": ["没什么特别的"]
+      }
+    }
+  },
+  "subject_categories": {
+    "people": ["你", "他", "她", "这位", "朋友", "同学", "老师", "老板", "同事"],
+    "object": ["笔", "纸", "书", "包", "钥匙", "手机", "文件", "杯子"],
+    "environment": ["图书馆", "教室", "天台", "走廊", "操场", "食堂", "办公室"]
+  },
+  "confidence": {
+    "per_profile": {
+      "lengxufan": 0.35,
+      "huangjingyun": 0.45,
+      "default": 0.55
+    }
+  }
+}

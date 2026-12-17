@@ -38,9 +38,15 @@ __pycache__/
 # 运行时数据
 data/runtime/
 
-# 环境变量
+# 环境变量（根 + backend 两层）
 .env
 backend/.env
+
+# 运行时数据（V1 老数据 + V2 虚拟生命体运行时）
+backend/data/runtime/
+
+# 手动 / 自动备份（哈希链回滚、世界快照）
+backend/data/backup/
 
 # Godot 编辑器缓存和临时文件
 godot/.godot/

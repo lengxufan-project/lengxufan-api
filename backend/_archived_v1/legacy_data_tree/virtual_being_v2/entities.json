@@ -1,0 +1,606 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "entity_id": "character:lengxufan",
+      "entity_type": "character",
+      "name": "冷旭帆",
+      "gender": "男",
+      "identity_core": {
+        "real_name": "冷旭帆",
+        "real_identity": "潜龙学院学员，代号「冰刃」，307室成员。",
+        "verified": true,
+        "source": "character_registry",
+        "sealed_at": "2026-11-04T19:42:28+00:00"
+      },
+      "secrets": {
+        "mother_death": "六岁那年四月，母亲去世。",
+        "plastic_knife": "塑料刀上刻着没有改掉的错字。",
+        "attachment": "他不愿让人知道自己害怕失去。"
+      },
+      "public_attributes": {
+        "academy": "潜龙学院",
+        "code": "冰刃",
+        "room": "307室",
+        "speech_style": "短句、克制，用动作代替解释"
+      },
+      "metadata": {
+        "source": "v2_bootstrap"
+      },
+      "revision": 0,
+      "created_at": "2026-11-04T19:42:28+00:00",
+      "updated_at": "2026-11-04T19:42:28+00:00"
+    },
+    {
+      "entity_id": "character:huangjingyun",
+      "entity_type": "character",
+      "name": "黄景云",
+      "gender": "男",
+      "identity_core": {
+        "real_name": "黄景云",
+        "real_identity": "潜龙学院学员，307室成员。",
+        "verified": true,
+        "source": "character_registry",
+        "sealed_at": "2026-11-04T19:42:28+00:00"
+      },
+      "secrets": {
+        "dialect": "他偶尔用方言遮住真正想说的话。"
+      },
+      "public_attributes": {
+        "academy": "潜龙学院",
+        "room": "307室",
+        "speech_style": "松弛、爱用方言"
+      },
+      "metadata": {
+        "source": "v2_bootstrap"
+      },
+      "revision": 0,
+      "created_at": "2026-11-04T19:42:28+00:00",
+      "updated_at": "2026-11-04T19:42:28+00:00"
+    },
+    {
+      "entity_id": "character:yeqingci",
+      "entity_type": "character",
+      "name": "叶清辞",
+      "gender": "男",
+      "identity_core": {
+        "real_name": "叶清辞",
+        "real_identity": "潜龙学院学员，307室成员。",
+        "verified": true,
+        "source": "character_registry",
+        "sealed_at": "2026-11-04T19:42:28+00:00"
+      },
+      "secrets": {
+        "watch": "手表背面有一道划痕，他不解释来历。"
+      },
+      "public_attributes": {
+        "academy": "潜龙学院",
+        "room": "307室",
+        "speech_style": "安静、慢半拍"
+      },
+      "metadata": {
+        "source": "v2_bootstrap"
+      },
+      "revision": 0,
+      "created_at": "2026-11-04T19:42:28+00:00",
+      "updated_at": "2026-11-04T19:42:28+00:00"
+    },
+    {
+      "entity_id": "user:demo",
+      "entity_type": "user",
+      "name": "来访者",
+      "gender": "未知",
+      "identity_core": {
+        "real_name": "陆华望",
+        "real_identity": "307室成员，冷旭帆的旧识；该客观身份未公开。",
+        "verified": true,
+        "source": "authoritative_registry",
+        "sealed_at": "2026-11-04T19:42:28+00:00"
+      },
+      "secrets": {
+        "real_name": "陆华望",
+        "anchor_relation": "冷旭帆的旧识与锚点。"
+      },
+      "public_attributes": {
+        "note": "以访客身份出现，真实身份未公开"
+      },
+      "metadata": {
+        "source": "v2_bootstrap"
+      },
+      "revision": 0,
+      "created_at": "2026-11-04T19:42:28+00:00",
+      "updated_at": "2026-11-04T19:42:28+00:00"
+    },
+    {
+      "entity_id": "item:plastic_knife",
+      "entity_type": "item",
+      "name": "塑料刀",
+      "gender": "无",
+      "identity_core": {
+        "real_name": "塑料刀",
+        "real_identity": "冷旭帆随身携带的旧物。",
+        "verified": true,
+        "source": "item_registry",
+        "sealed_at": "2026-11-04T19:42:28+00:00"
+      },
+      "secrets": {
+        "inscription": "刻着两行字，其中第一行有错别字。"
+      },
+      "public_attributes": {
+        "owner_hint": "307室"
+      },
+      "metadata": {
+        "source": "v2_bootstrap"
+      },
+      "revision": 0,
+      "created_at": "2026-11-04T19:42:28+00:00",
+      "updated_at": "2026-11-04T19:42:28+00:00"
+    },
+    {
+      "entity_id": "user:u-2523-mw443ko2",
+      "entity_type": "user",
+      "name": "访客",
+      "gender": "未知",
+      "identity_core": {
+        "real_name": "未登记",
+        "real_identity": "未登记（系统占位身份，已封印，子系统不可改写）",
+        "verified": false,
+        "source": "system_placeholder",
+        "sealed_at": "2026-11-05T22:29:04+00:00"
+      },
+      "secrets": {},
+      "public_attributes": {
+        "note": "尚未建立权威身份档案"
+      },
+      "metadata": {
+        "source": "auto_placeholder"
+      },
+      "revision": 0,
+      "created_at": "2026-11-05T22:29:04+00:00",
+      "updated_at": "2026-11-05T22:29:04+00:00"
+    },
+    {
+      "entity_id": "faction:玄冥阁",
+      "entity_type": "faction",
+      "name": "玄冥阁",
+      "gender": "未知",
+      "identity_core": {
+        "real_name": "玄冥阁",
+        "real_identity": "矩阵生成占位身份，待权威登记。",
+        "verified": false,
+        "source": "matrix",
+        "sealed_at": "2026-11-05T22:40:06+00:00"
+      },
+      "secrets": {},
+      "public_attributes": {
+        "doctrine": "尚未登记",
+        "origin": "matrix",
+        "seed": 1802130691,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "人类"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "霸权"
+          },
+          {
+            "key": "dim_3",
+            "value": "opt_1",
+            "label": "城邦"
+          },
+          {
+            "key": "dim_4",
+            "value": "opt_1",
+            "label": "高道德·非法"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_faction",
+          "label": "未登记势力"
+        },
+        "generated_at": "2026-11-05T22:40:06+00:00",
+        "model": "rule"
+      },
+      "metadata": {
+        "origin": "matrix",
+        "seed": 1793918413,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "人类"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "霸权"
+          },
+          {
+            "key": "dim_3",
+            "value": "opt_1",
+            "label": "城邦"
+          },
+          {
+            "key": "dim_4",
+            "value": "opt_1",
+            "label": "高道德·非法"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_faction",
+          "label": "未登记势力"
+        },
+        "generated_at": "2026-11-05T22:40:13+00:00",
+        "model": "rule"
+      },
+      "revision": 1,
+      "created_at": "2026-11-05T22:40:06+00:00",
+      "updated_at": "2026-11-05T22:40:13+00:00"
+    },
+    {
+      "entity_id": "faction:无相会",
+      "entity_type": "faction",
+      "name": "无相会",
+      "gender": "未知",
+      "identity_core": {
+        "real_name": "无相会",
+        "real_identity": "矩阵生成占位身份，待权威登记。",
+        "verified": false,
+        "source": "matrix",
+        "sealed_at": "2026-11-05T22:40:14+00:00"
+      },
+      "secrets": {},
+      "public_attributes": {
+        "doctrine": "尚未登记",
+        "origin": "matrix",
+        "seed": 1793918414,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "人类"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "霸权"
+          },
+          {
+            "key": "dim_3",
+            "value": "opt_1",
+            "label": "城邦"
+          },
+          {
+            "key": "dim_4",
+            "value": "opt_1",
+            "label": "高道德·非法"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_faction",
+          "label": "未登记势力"
+        },
+        "generated_at": "2026-11-05T22:40:14+00:00",
+        "model": "rule"
+      },
+      "metadata": {
+        "origin": "matrix",
+        "seed": 1793918414,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "人类"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "霸权"
+          },
+          {
+            "key": "dim_3",
+            "value": "opt_1",
+            "label": "城邦"
+          },
+          {
+            "key": "dim_4",
+            "value": "opt_1",
+            "label": "高道德·非法"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_faction",
+          "label": "未登记势力"
+        },
+        "generated_at": "2026-11-05T22:40:14+00:00",
+        "model": "rule"
+      },
+      "revision": 0,
+      "created_at": "2026-11-05T22:40:14+00:00",
+      "updated_at": "2026-11-05T22:40:14+00:00"
+    },
+    {
+      "entity_id": "faction:玄冥会",
+      "entity_type": "faction",
+      "name": "玄冥会",
+      "gender": "未知",
+      "identity_core": {
+        "real_name": "玄冥会",
+        "real_identity": "矩阵生成占位身份，待权威登记。",
+        "verified": false,
+        "source": "matrix",
+        "sealed_at": "2026-11-06T21:30:18+00:00"
+      },
+      "secrets": {},
+      "public_attributes": {
+        "doctrine": "尚未登记",
+        "origin": "matrix",
+        "seed": 784039124,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "秩序"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "强硬"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_faction",
+          "label": "未登记势力"
+        },
+        "generated_at": "2026-11-06T21:30:18+00:00",
+        "model": "rule"
+      },
+      "metadata": {
+        "origin": "matrix",
+        "seed": 784039124,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "秩序"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "强硬"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_faction",
+          "label": "未登记势力"
+        },
+        "generated_at": "2026-11-06T21:30:18+00:00",
+        "model": "rule"
+      },
+      "revision": 0,
+      "created_at": "2026-11-06T21:30:18+00:00",
+      "updated_at": "2026-11-06T21:30:18+00:00"
+    },
+    {
+      "entity_id": "faction:无相盟",
+      "entity_type": "faction",
+      "name": "无相盟",
+      "gender": "未知",
+      "identity_core": {
+        "real_name": "无相盟",
+        "real_identity": "矩阵生成占位身份，待权威登记。",
+        "verified": false,
+        "source": "matrix",
+        "sealed_at": "2026-11-06T21:30:24+00:00"
+      },
+      "secrets": {},
+      "public_attributes": {
+        "doctrine": "尚未登记",
+        "origin": "matrix",
+        "seed": 1794000624,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "秩序"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "强硬"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_faction",
+          "label": "未登记势力"
+        },
+        "generated_at": "2026-11-06T21:30:24+00:00",
+        "model": "rule"
+      },
+      "metadata": {
+        "origin": "matrix",
+        "seed": 1794000624,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "秩序"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "强硬"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_faction",
+          "label": "未登记势力"
+        },
+        "generated_at": "2026-11-06T21:30:24+00:00",
+        "model": "rule"
+      },
+      "revision": 0,
+      "created_at": "2026-11-06T21:30:24+00:00",
+      "updated_at": "2026-11-06T21:30:24+00:00"
+    },
+    {
+      "entity_id": "user:guest-mw5hxrrx-zer6",
+      "entity_type": "user",
+      "name": "陆银",
+      "gender": "未知",
+      "identity_core": {
+        "real_name": "未登记",
+        "real_identity": "未登记（系统占位身份，已封印，子系统不可改写）",
+        "verified": false,
+        "source": "system_placeholder",
+        "sealed_at": "2026-11-06T21:38:46+00:00"
+      },
+      "secrets": {},
+      "public_attributes": {
+        "note": "尚未建立权威身份档案",
+        "declared_identity": "落魄私家侦探",
+        "public_persona": "在雨里摆摊，只给愿意听真话的人算命",
+        "identity_tags": {
+          "chaos": 0,
+          "law": 0,
+          "deception": 5
+        }
+      },
+      "metadata": {
+        "source": "identity_init",
+        "identity_initialized_at": "2026-11-06T21:38:46+00:00"
+      },
+      "revision": 1,
+      "created_at": "2026-11-06T21:38:46+00:00",
+      "updated_at": "2026-11-06T21:38:46+00:00"
+    },
+    {
+      "entity_id": "character:韩孤鸿",
+      "entity_type": "character",
+      "name": "韩孤鸿",
+      "gender": "未知",
+      "identity_core": {
+        "real_name": "韩孤鸿",
+        "real_identity": "矩阵生成占位身份，待权威登记。",
+        "verified": false,
+        "source": "matrix",
+        "sealed_at": "2026-11-06T21:38:59+00:00"
+      },
+      "secrets": {},
+      "public_attributes": {
+        "stance": "尚未定型",
+        "origin": "matrix",
+        "seed": 96138691,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "秩序"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "强硬"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_character",
+          "label": "未定型角色"
+        },
+        "generated_at": "2026-11-06T21:38:59+00:00",
+        "model": "rule"
+      },
+      "metadata": {
+        "origin": "matrix",
+        "seed": 96138691,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "秩序"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "强硬"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_character",
+          "label": "未定型角色"
+        },
+        "generated_at": "2026-11-06T21:38:59+00:00",
+        "model": "rule"
+      },
+      "revision": 0,
+      "created_at": "2026-11-06T21:38:59+00:00",
+      "updated_at": "2026-11-06T21:38:59+00:00"
+    },
+    {
+      "entity_id": "character:韩见山",
+      "entity_type": "character",
+      "name": "韩见山",
+      "gender": "未知",
+      "identity_core": {
+        "real_name": "韩见山",
+        "real_identity": "矩阵生成占位身份，待权威登记。",
+        "verified": false,
+        "source": "matrix",
+        "sealed_at": "2026-11-06T21:39:02+00:00"
+      },
+      "secrets": {},
+      "public_attributes": {
+        "stance": "尚未定型",
+        "origin": "matrix",
+        "seed": 1794001142,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "秩序"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "强硬"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_character",
+          "label": "未定型角色"
+        },
+        "generated_at": "2026-11-06T21:39:02+00:00",
+        "model": "rule"
+      },
+      "metadata": {
+        "origin": "matrix",
+        "seed": 1794001142,
+        "slice_tags": [
+          {
+            "key": "dim_1",
+            "value": "opt_1",
+            "label": "秩序"
+          },
+          {
+            "key": "dim_2",
+            "value": "opt_1",
+            "label": "强硬"
+          }
+        ],
+        "archetype": {
+          "key": "unclassified_character",
+          "label": "未定型角色"
+        },
+        "generated_at": "2026-11-06T21:39:02+00:00",
+        "model": "rule"
+      },
+      "revision": 0,
+      "created_at": "2026-11-06T21:39:02+00:00",
+      "updated_at": "2026-11-06T21:39:02+00:00"
+    }
+  ]
+}

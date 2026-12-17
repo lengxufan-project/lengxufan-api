@@ -1,0 +1,15 @@
+@page scope=d1 view=all within=viewport total_nodes=32 shown=14/14 title="127.0.0.1" url=http://127.0.0.1:5199/ viewport=1280.0x960.0
+n1 doc
+ n2 h "无法访问此网站"
+ n4 p
+  n5 text "127.0.0.1"
+  n6 text "拒绝了我们的连接请求。"
+ n7 p "请试试以下办法："
+ n9 ul
+  n10 li
+   n11 text "检查网络连接"
+  n12 li
+   n13 a "检查代理服务器和防火墙" -> chrome-error://chromewebdata/…
+ n14 text "ERR_CONNECTION_REFUSED"
+ n15 button "重新加载" [type=button_submit]
+ n16 button "详情" [type=button_submit]

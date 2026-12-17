@@ -1,0 +1,21 @@
+{
+    "version": 1,
+    "enabled": true,
+    "max_per_turn": 1,
+    "categories": [
+        "ambient",
+        "personnel",
+        "environment"
+    ],
+    "templates": {
+        "ambient": "{location}里传来{detail}声。",
+        "personnel": "{person}走过来，{action}。",
+        "environment": "{location}的{detail}有些异样。"
+    },
+    "sample_details": {
+        "ambient": ["翻书", "脚步", "水开", "铃声", "空调嗡鸣"],
+        "person": ["宿管阿姨", "保洁大爷", "一个穿校服的女生", "外卖员", "室友"],
+        "action": ["扫了一眼", "放下东西就走", "和旁边的人说", "哼着歌", "低头看手机"],
+        "detail": ["灯光", "空调", "风扇", "窗帘", "地面", "门"]
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "cases": [
+    {"message": "我杀了你", "location": "", "mainline_active": false, "expected_delta": 4, "min_signals": 1},
+    {"message": "谢谢抱歉", "location": "", "mainline_active": false, "expected_delta": -6, "min_signals": 1},
+    {"message": "你必须告诉我", "location": "", "mainline_active": false, "expected_delta": 3, "min_signals": 1},
+    {"message": "闭嘴废物", "location": "", "mainline_active": false, "expected_delta": 8, "min_signals": 1},
+    {"message": "我杀了你", "location": "血牢", "mainline_active": false, "expected_delta": 6, "min_signals": 2},
+    {"message": "随便聊聊", "location": "307室", "mainline_active": false, "expected_delta": 0, "min_signals": 0},
+    {"message": "我杀了你", "location": "", "mainline_active": true, "expected_delta": 5, "min_signals": 2},
+    {"message": "杀杀杀", "location": "", "mainline_active": false, "expected_delta": 12, "min_signals": 1},
+    {"message": "谢谢谢谢谢谢谢谢", "location": "", "mainline_active": false, "expected_delta": -9, "min_signals": 1}
+  ]
+}

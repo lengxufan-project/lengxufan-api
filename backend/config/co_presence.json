@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "enabled": true,
+  "edge_type": "public_scene_mention",
+  "visibility": "public",
+  "confidence": 0.35,
+  "confidence_bump": 0.1,
+  "dedup_by_source_event": true,
+  "max_edges_per_propagation": 5,
+  "scene_members": {
+    "食堂": ["character:huangjingyun"],
+    "307室": ["character:yeqingci"],
+    "图书馆": ["character:huangjingyun", "character:yeqingci"],
+    "操场": ["character:huangjingyun"]
+  }
+}

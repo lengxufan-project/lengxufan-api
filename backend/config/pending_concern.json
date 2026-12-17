@@ -1,0 +1,47 @@
+{
+  "enabled": true,
+  "ttl_turns": 20,
+  "max_open": 10,
+  "min_intimacy_for_resolve_bonus": 0,
+  "resolve_bonus": 1,
+  "trigger_patterns": {
+    "cold_foot": {
+      "subject": ["char", "user"],
+      "keywords": ["光脚", "没穿鞋", "凉脚", "脚凉", "地板凉", "地板冰", "脚冻", "光着脚"],
+      "description": "对方没穿鞋或脚凉"
+    },
+    "cold_body": {
+      "subject": ["char", "user"],
+      "keywords": ["冷", "发冷", "浑身冷", "好冷", "发抖", "打颤", "哆嗦"],
+      "description": "对方说冷或发抖"
+    },
+    "cough": {
+      "subject": ["char", "user"],
+      "keywords": ["咳嗽", "咳", "干咳", "一阵咳嗽"],
+      "description": "对方咳嗽"
+    },
+    "fatigue": {
+      "subject": ["char", "user"],
+      "keywords": ["疲惫", "好累", "困", "没精神", "眼皮沉", "腿软", "站不住"],
+      "description": "对方疲惫"
+    },
+    "pale": {
+      "subject": ["char", "user"],
+      "keywords": ["脸色不好", "脸色苍白", "脸色差", "嘴唇发白", "没血色"],
+      "description": "对方脸色不好"
+    },
+    "cold_hand": {
+      "subject": ["char", "user"],
+      "keywords": ["手很凉", "手凉", "冰手", "手冰"],
+      "description": "对方手很凉"
+    }
+  },
+  "resolve_signals": {
+    "cold_foot": ["地毯", "毛毯", "毯子", "拖鞋", "棉拖", "地板变暖", "暖脚垫", "穿上拖鞋", "铺了地毯"],
+    "cold_body": ["加了外套", "穿上外套", "披了外套", "开了暖气", "暖气开了", "开空调", "喝了热水", "裹紧了", "加了衣服", "变暖了", "暖和了"],
+    "cough": ["买了药", "吃了药", "喝了止咳水", "喝了药", "带了口罩", "好了", "没事了"],
+    "fatigue": ["坐下休息", "坐下歇会", "躺一会", "喝了咖啡", "喝了提神饮料", "喝了功能饮料", "精神了"],
+    "pale": ["喝了红糖水", "吃了东西", "喝了热水", "脸色好了"],
+    "cold_hand": ["手捂热了", "揣口袋里了", "戴上手套", "戴了手套", "手套", "手搓热了", "手暖了"]
+  }
+}

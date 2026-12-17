@@ -1,0 +1,6 @@
+{
+  "recent_turns": 6,
+  "max_chars_per_turn": 200,
+  "include_ai_reply": true,
+  "include_user_message": true
+}

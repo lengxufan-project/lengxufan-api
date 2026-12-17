@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 设计 Token —— 全局配色系统（与 tailwind.config.js 保持一致，供组件统一引用） */
+  --color-bg: #050608;
+  --color-panel: rgba(20, 24, 32, 0.6);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-accent: #3b82f6;
+  --color-warn: #ef4444;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: #e5e7eb;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* ---- 环境氛围动画（预埋接口，暂不触发）---- */
+/* danger：红色边框 + 震动 */
+@keyframes danger-shake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-1px, 0); }
+  20% { transform: translate(1px, 0); }
+  30% { transform: translate(-1px, 1px); }
+  40% { transform: translate(1px, -1px); }
+  50% { transform: translate(-1px, 0); }
+  60% { transform: translate(1px, 1px); }
+  70% { transform: translate(-1px, -1px); }
+  80% { transform: translate(1px, 0); }
+  90% { transform: translate(-1px, 0); }
+}
+.animate-emotion-danger {
+  animation: danger-shake 0.4s linear infinite;
+}
+
+/* heartbeat：心跳缩放 */
+@keyframes heartbeat-zoom {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.025); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.02); }
+  75% { transform: scale(1); }
+}
+.animate-emotion-heartbeat {
+  animation: heartbeat-zoom 1s ease-in-out infinite;
+}
+
+/* 入场动画：霓虹文字流光 */
+@keyframes holoShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: -200% center; }
+}

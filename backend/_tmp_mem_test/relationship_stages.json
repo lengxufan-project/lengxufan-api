@@ -1,0 +1,23 @@
+{
+  "pairs": [
+    {
+      "pair_id": "c|u",
+      "char_entity_id": "c",
+      "user_entity_id": "u",
+      "stage": "acquaintance",
+      "intimacy": 15,
+      "trust": 5,
+      "history": [
+        {
+          "stage_change_id": "rschg_b2066486a8",
+          "from_stage": "stranger",
+          "to_stage": "acquaintance",
+          "reason": "round2",
+          "event_id": "",
+          "at": "2026-12-17T01:11:32+00:00"
+        }
+      ],
+      "updated_at": "2026-12-17T01:11:33+00:00"
+    }
+  ]
+}

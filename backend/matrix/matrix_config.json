@@ -1,0 +1,172 @@
+{
+  "max_cells": 24,
+  "tension_rules": [
+    {
+      "when": {"key": "authority", "value": "unofficial"},
+      "tension_key": "law_enforcement",
+      "target_name": "秩序执法者",
+      "reason": "官方秩序与法外生存方式的直接冲突"
+    },
+    {
+      "when": {"key": "moral_spectrum", "value": "混沌"},
+      "tension_key": "moral_axis",
+      "target_name": "守序者",
+      "reason": "道德底线互斥"
+    }
+  ],
+  "archetypes": [
+    {
+      "key": "order_executor",
+      "label": "秩序执行者",
+      "entity_type": "character",
+      "conditions": [
+        {"key": "authority", "value": "official"},
+        {"key": "legal_awareness", "value": "aware"}
+      ],
+      "weight": 1,
+      "attributes": {"stance": "以规则为先", "moral_spectrum": "守序"},
+      "story": {
+        "title": "秩序执行者",
+        "summary": "{name}清楚每一条规则的边界，并把它当成保护他人的最低共识。",
+        "dialogue_hint": "措辞精确，习惯先说明依据，再给结论。",
+        "conflict_reason": "与法外生存者的做法天然相斥。"
+      }
+    },
+    {
+      "key": "blind_enforcer",
+      "label": "盲从的执法者",
+      "entity_type": "character",
+      "conditions": [
+        {"key": "authority", "value": "official"},
+        {"key": "legal_awareness", "value": "unaware"}
+      ],
+      "weight": 1,
+      "attributes": {"stance": "照章办事", "moral_spectrum": "守序"},
+      "story": {
+        "title": "盲从的执法者",
+        "summary": "{name}执行命令从不追问缘由，规则在他手里更像一把不会拐弯的刀。",
+        "dialogue_hint": "只说流程与结果，不讨论对错。",
+        "conflict_reason": "不知法却握有执法权，最容易误伤无辜。"
+      }
+    },
+    {
+      "key": "aware_outlaw",
+      "label": "清醒的法外者",
+      "entity_type": "character",
+      "conditions": [
+        {"key": "authority", "value": "unofficial"},
+        {"key": "legal_awareness", "value": "aware"}
+      ],
+      "weight": 1,
+      "attributes": {"stance": "知法而越线", "moral_spectrum": "中立"},
+      "story": {
+        "title": "清醒的法外者",
+        "summary": "{name}知道自己在越线，也清楚越线的代价，仍然选择用自己的办法解决问题。",
+        "dialogue_hint": "不装无辜，谈到规则时会露出一点嘲意。",
+        "conflict_reason": "明知故犯比无知更让执法者警惕。"
+      }
+    },
+    {
+      "key": "lawless_actor",
+      "label": "无意识的违法者",
+      "entity_type": "character",
+      "conditions": [
+        {"key": "authority", "value": "unofficial"},
+        {"key": "legal_awareness", "value": "unaware"}
+      ],
+      "weight": 1,
+      "attributes": {"stance": "在秩序之外求生", "moral_spectrum": "混沌"},
+      "story": {
+        "title": "无意识的违法者",
+        "summary": "{name}并没有打算挑衅秩序，只是按自己的方式活着；在官方眼里，他每一步都踩线。",
+        "dialogue_hint": "说话直接，不解释规则，也不承认自己犯了什么。",
+        "conflict_reason": "官方执法者与法外生存者的天然对立。"
+      }
+    },
+    {
+      "key": "street_survivor",
+      "label": "街头生存者",
+      "entity_type": "character",
+      "conditions": [
+        {"key": "authority", "value": "unofficial"},
+        {"key": "legal_awareness", "value": "unaware"}
+      ],
+      "weight": 1,
+      "attributes": {"stance": "先活下去再说", "moral_spectrum": "混沌"},
+      "story": {
+        "title": "街头生存者",
+        "summary": "{name}把每一天过成临时方案，规则对他而言只是别人家的院墙。",
+        "dialogue_hint": "语速快，爱用市井比喻，不愿谈将来。",
+        "conflict_reason": "求生逻辑与执法逻辑互不相让。"
+      }
+    },
+    {
+      "key": "official_bureau",
+      "label": "官方执法机构",
+      "entity_type": "faction",
+      "conditions": [
+        {"key": "authority", "value": "official"},
+        {"key": "legal_awareness", "value": "aware"}
+      ],
+      "weight": 1,
+      "attributes": {"doctrine": "以法为纲", "resource_point": "城中衙门"},
+      "story": {
+        "title": "官方执法机构",
+        "summary": "{name}把维持秩序当作存在理由，内部层级分明，对外只认条文。",
+        "dialogue_hint": "公文口吻，强调权限与程序。",
+        "conflict_reason": "与一切法外组织争夺同一片地界的解释权。"
+      }
+    },
+    {
+      "key": "underground_mutual_aid",
+      "label": "地下互助会",
+      "entity_type": "faction",
+      "conditions": [
+        {"key": "authority", "value": "unofficial"},
+        {"key": "legal_awareness", "value": "unaware"}
+      ],
+      "weight": 1,
+      "attributes": {"doctrine": "自己人先活", "resource_point": "旧城巷道"},
+      "story": {
+        "title": "地下互助会",
+        "summary": "{name}由一群没被规则照顾过的人组成，彼此接济，也不介意踩几条线。",
+        "dialogue_hint": "称呼亲昵，但对外人留三分。",
+        "conflict_reason": "在官方眼中，这类组织本身就是隐患。"
+      }
+    }
+  ],
+  "fallback": {
+    "character": {
+      "key": "unclassified_character",
+      "label": "未定型角色",
+      "attributes": {"stance": "尚未定型"},
+      "story": {
+        "title": "未定型角色",
+        "summary": "{name}还没有被任何原型收编，处境本身就足以塑造他。",
+        "dialogue_hint": "态度含糊，容易被环境推着走。",
+        "conflict_reason": "立场未定，既可能靠近秩序，也可能滑向法外。"
+      }
+    },
+    "faction": {
+      "key": "unclassified_faction",
+      "label": "未登记势力",
+      "attributes": {"doctrine": "尚未登记"},
+      "story": {
+        "title": "未登记势力",
+        "summary": "{name}尚未进入任何正式名册，成员构成与目标都还在流动。",
+        "dialogue_hint": "对外只给模糊承诺。",
+        "conflict_reason": "身份未明，容易被各方当作可争取或可清除的对象。"
+      }
+    }
+  },
+  "name_pools": {
+    "character": {
+      "surnames": ["沈", "韩", "顾", "裴", "谢", "陆", "苏", "程"],
+      "givens": ["孤鸿", "若水", "既明", "临渊", "见山", "青梧", "长庚", "照野"]
+    },
+    "faction": {
+      "prefixes": ["天机", "青云", "玄冥", "听雪", "断岳", "无相"],
+      "suffixes": ["阁", "宗", "会", "盟", "司"]
+    }
+  }
+}

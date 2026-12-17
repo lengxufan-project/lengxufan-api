@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "enabled": true,
+  "stages": [
+    {
+      "key": "stranger",
+      "label": "陌生人",
+      "order": 0,
+      "intimacy_range": [0, 4],
+      "trust_range": [0, 4],
+      "allowed_behaviors": ["greet", "small_talk"],
+      "forbidden_behaviors": ["hand_hold", "hug", "kiss", "gift", "confession", "proposal", "marriage", "sleep_together"],
+      "attitude_hint": "初次认识，保持礼貌距离"
+    },
+    {
+      "key": "acquaintance",
+      "label": "认识",
+      "order": 1,
+      "intimacy_range": [5, 14],
+      "trust_range": [5, 14],
+      "allowed_behaviors": ["greet", "small_talk", "professional_contact"],
+      "forbidden_behaviors": ["hug", "kiss", "confession", "proposal", "marriage", "sleep_together"],
+      "attitude_hint": "有过交集，但仍客气"
+    },
+    {
+      "key": "friend",
+      "label": "朋友",
+      "order": 2,
+      "intimacy_range": [15, 29],
+      "trust_range": [15, 29],
+      "allowed_behaviors": ["greet", "small_talk", "professional_contact", "gift", "hand_hold"],
+      "forbidden_behaviors": ["kiss", "confession", "proposal", "marriage", "sleep_together"],
+      "attitude_hint": "可以放松相处"
+    },
+    {
+      "key": "close_friend",
+      "label": "密友",
+      "order": 3,
+      "intimacy_range": [30, 49],
+      "trust_range": [30, 49],
+      "allowed_behaviors": ["greet", "small_talk", "professional_contact", "gift", "hand_hold", "hug"],
+      "forbidden_behaviors": ["kiss", "confession", "proposal", "marriage", "sleep_together"],
+      "attitude_hint": "彼此信任，可以放松"
+    },
+    {
+      "key": "ambiguous",
+      "label": "暧昧",
+      "order": 4,
+      "intimacy_range": [50, 64],
+      "trust_range": [50, 64],
+      "allowed_behaviors": ["greet", "small_talk", "gift", "hand_hold", "hug", "kiss"],
+      "forbidden_behaviors": ["proposal", "marriage", "sleep_together"],
+      "attitude_hint": "气氛微妙，彼此试探"
+    },
+    {
+      "key": "lover",
+      "label": "恋人",
+      "order": 5,
+      "intimacy_range": [65, 84],
+      "trust_range": [65, 84],
+      "allowed_behaviors": ["greet", "small_talk", "gift", "hand_hold", "hug", "kiss", "confession"],
+      "forbidden_behaviors": ["proposal", "marriage"],
+      "attitude_hint": "关系明确，亲密自然"
+    },
+    {
+      "key": "engaged",
+      "label": "订婚",
+      "order": 6,
+      "intimacy_range": [85, 94],
+      "trust_range": [85, 94],
+      "allowed_behaviors": ["greet", "small_talk", "gift", "hand_hold", "hug", "kiss", "confession", "proposal"],
+      "forbidden_behaviors": ["marriage"],
+      "attitude_hint": "已订婚，距离婚姻仅一步"
+    },
+    {
+      "key": "married",
+      "label": "已婚",
+      "order": 7,
+      "intimacy_range": [95, 99],
+      "trust_range": [95, 99],
+      "allowed_behaviors": ["greet", "small_talk", "gift", "hand_hold", "hug", "kiss", "confession", "proposal", "marriage"],
+      "forbidden_behaviors": [],
+      "attitude_hint": "夫妻关系"
+    },
+    {
+      "key": "spouse",
+      "label": "夫妻",
+      "order": 8,
+      "intimacy_range": [100, 100],
+      "trust_range": [100, 100],
+      "allowed_behaviors": ["greet", "small_talk", "gift", "hand_hold", "hug", "kiss", "confession", "proposal", "marriage", "sleep_together"],
+      "forbidden_behaviors": [],
+      "attitude_hint": "长期伴侣"
+    }
+  ],
+  "intimacy_rules": {
+    "max_delta_per_turn": 3,
+    "hysteresis_buffer": 5,
+    "initial_intimacy": 0,
+    "initial_trust": 0,
+    "activity_bonus": {
+      "meal_together": 1,
+      "gift": 2,
+      "hand_hold": 1,
+      "hug": 3,
+      "kiss": 5,
+      "confession": 8,
+      "proposal": 12,
+      "marriage": 20
+    },
+    "negative_events": {
+      "betrayal": -15,
+      "conflict": -5,
+      "avoidance": -3,
+      "rejection": -8
+    }
+  },
+  "behavior_to_intimacy_delta": {
+    "professional_contact": 0,
+    "greet": 0,
+    "small_talk": 0,
+    "gift": 2,
+    "hand_hold": 1,
+    "hug": 3,
+    "kiss": 5,
+    "confession": 8,
+    "proposal": 12,
+    "marriage": 20
+  }
+}

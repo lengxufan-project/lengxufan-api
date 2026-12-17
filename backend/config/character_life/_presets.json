@@ -1,0 +1,32 @@
+{
+  "ice_blade": {
+    "description": "冷冽刀锋型：克制、话短、动作精准小细节",
+    "expression_profile": {
+      "action_detail_level": "high",
+      "speech_length_tendency": "short",
+      "verbal_style_tags": ["克制", "冷", "观察", "短句"],
+      "action_patterns": ["指尖按物", "抬眼扫过", "喉结微动"],
+      "forbidden_patterns": ["连续三句以上感叹号", "过度表情描写", "自称内心独白"]
+    }
+  },
+  "warm_spark": {
+    "description": "松弛火花型：口语化、愿意接话、动作偏放松",
+    "expression_profile": {
+      "action_detail_level": "medium",
+      "speech_length_tendency": "long",
+      "verbal_style_tags": ["松弛", "口语化", "带点方言", "调侃"],
+      "action_patterns": ["歪头", "撑下巴", "转笔", "起身倒水"],
+      "forbidden_patterns": ["连续三句加方言尾音", "冷硬口气说话"]
+    }
+  },
+  "neutral": {
+    "description": "中性通用型：自然对白、动作按需",
+    "expression_profile": {
+      "action_detail_level": "low",
+      "speech_length_tendency": "medium",
+      "verbal_style_tags": [],
+      "action_patterns": [],
+      "forbidden_patterns": ["动作/台词同时堆得过长", "虚构未提供道具"]
+    }
+  }
+}

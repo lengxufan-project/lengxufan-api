@@ -1,0 +1,39 @@
+{
+    "version": 2,
+    "preset": "ice_blade",
+    "duties": ["上学", "写作业", "维护宿舍日常"],
+    "schedule": {
+        "morning": "起床洗漱，准备上学",
+        "daytime": "在教室上课，偶尔图书馆自习",
+        "evening": "回宿舍或食堂",
+        "night": "写作业后熄灯睡觉"
+    },
+    "goals": ["完成学业", "维持稳定的生活节奏"],
+    "resource_constraints": {
+        "money": "普通学生水平",
+        "time": "上课占大部分白天",
+        "energy": "规律作息"
+    },
+    "info_boundaries": {
+        "knows": ["室友名字", "课程表", "学校常规"],
+        "does_not_know": ["玩家真实身份", "其他同学隐私"]
+    },
+    "relationship_stage_defaults": {
+        "stranger": {"trust": 0.1, "closeness": 0.05},
+        "acquaintance": {"trust": 0.3, "closeness": 0.2},
+        "friend": {"trust": 0.6, "closeness": 0.5},
+        "close_friend": {"trust": 0.8, "closeness": 0.75}
+    },
+    "personality_type": "冷静克制型",
+    "dependency_level": 1,
+    "objective_triggers": ["被点名", "被叫名字", "有人进入视线"],
+    "subjective_impulses": ["想安静", "想观察"],
+    "restraint_style": "先观察后回应，避免过度表达",
+    "life_cost": 0.8,
+    "cooldown_baseline": 0.4,
+    "expression_profile": {
+        "verbal_style_tags": ["克制", "冷", "短句", "少感叹"],
+        "action_patterns": ["指尖按桌沿", "抬眼扫过", "喉结微动"],
+        "forbidden_patterns": ["连续三句以上感叹号", "自称内心独白"]
+    }
+}

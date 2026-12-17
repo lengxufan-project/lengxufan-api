@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "global_multiplier": 1.0,
+  "state_thresholds": {
+    "worn_at": 30,
+    "broken_at": 10,
+    "depleted_at": 0
+  },
+  "per_type_defaults": {
+    "weapon":    {"durability": 100, "multiplier": 1.0},
+    "consumable": {"durability": 240, "multiplier": 2.0},
+    "tool":      {"durability": 150, "multiplier": 0.8},
+    "clothing":  {"durability": 200, "multiplier": 0.5}
+  },
+  "degradation_minutes_step": 60,
+  "condition_desc_map": {
+    "intact":  ["完好", "崭新"],
+    "worn":    ["表面已经磨损", "出现划痕"],
+    "broken":  ["已经坏掉了", "无法使用"],
+    "depleted": ["被耗尽了", "剩余无几"]
+  }
+}

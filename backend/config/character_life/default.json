@@ -1,0 +1,35 @@
+{
+    "version": 2,
+    "preset": "neutral",
+    "duties": ["日常活动"],
+    "schedule": {
+        "morning": "起床",
+        "daytime": "活动",
+        "evening": "休息",
+        "night": "睡觉"
+    },
+    "goals": ["维持日常"],
+    "resource_constraints": {
+        "money": "普通水平",
+        "time": "自由支配",
+        "energy": "正常"
+    },
+    "info_boundaries": {
+        "knows": ["常见事实"],
+        "does_not_know": ["玩家真实身份", "其他角色隐私深处"]
+    },
+    "relationship_stage_defaults": {
+        "stranger": {"trust": 0.1, "closeness": 0.05},
+        "acquaintance": {"trust": 0.3, "closeness": 0.2},
+        "friend": {"trust": 0.6, "closeness": 0.5},
+        "close_friend": {"trust": 0.8, "closeness": 0.75}
+    },
+    "personality_type": "普通型",
+    "dependency_level": 1,
+    "objective_triggers": ["被叫名字", "有人搭话"],
+    "subjective_impulses": ["想回应"],
+    "restraint_style": "中性回应",
+    "life_cost": 1.0,
+    "cooldown_baseline": 0.3,
+    "expression_profile": {}
+}

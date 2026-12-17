@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "arousal_policy": {
+    "decay_half_life_hours": 12.0,
+    "salience_weight": 0.4,
+    "arousal_weight": 0.35,
+    "access_weight": 0.15,
+    "importance_weight": 0.1,
+    "min_effective_importance": 0.05
+  },
+  "consistency_gate": {
+    "enabled": true,
+    "belief_conflict_threshold": 0.65,
+    "salience_contradiction_threshold": 0.7,
+    "max_trace_entries": 20
+  },
+  "write_policy": {
+    "arousal_weights": {
+      "hostility_weight": 0.5,
+      "belief_intensity_weight": 0.25,
+      "length_punctuation_weight": 0.15,
+      "generic_floor_weight": 0.1
+    },
+    "salience_weights": {
+      "mainline_active_weight": 0.4,
+      "identity_touched_weight": 0.3,
+      "location_relevance_weight": 0.2,
+      "generic_floor_weight": 0.1
+    },
+    "hostility_delta_saturation": 6,
+    "hostility_signals_saturation": 3,
+    "belief_confidence_threshold": 0.8
+  },
+  "recall_policy": {
+    "limit": 5,
+    "min_score": 0.0,
+    "recent_first": true,
+    "ensure_recent_active": 2,
+    "protection_minutes": 30
+  }
+}

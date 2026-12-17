@@ -1,0 +1,293 @@
+{
+  "_test_meta": {
+    "generated": "phase9a",
+    "version": 1,
+    "desc": "通用行为容器 Action Schema — 外部化短模板，不写长文案"
+  },
+  "enabled": true,
+  "schemas": [
+    {
+      "action_key": "eat",
+      "category": "ingestive",
+      "label": "一起吃饭",
+      "required_participants": ["char", "user"],
+      "required_resources": ["碗筷", "食物"],
+      "location_hints": ["食堂", "307室"],
+      "preconditions": {
+        "relationship_stage_min": "stranger",
+        "behavior_allowed": null,
+        "consent_required": false,
+        "professional_context": false
+      },
+      "effects": {
+        "body": {"fatigue_delta": -10},
+        "relationship": {"intimacy_delta": 1, "behavior": "meal_together"},
+        "memory": {"tag": "action_eat", "importance": 0.5}
+      },
+      "render_allowed_template": "你们一起吃了饭，气氛轻松自然",
+      "render_refused_template": "{reason}",
+      "render_missing_resource_template": "好像没有{missing_resource}，暂时没法一起吃饭"
+    },
+    {
+      "action_key": "drink",
+      "category": "ingestive",
+      "label": "一起喝东西",
+      "required_participants": ["char", "user"],
+      "required_resources": ["杯", "水"],
+      "location_hints": ["水房", "走廊"],
+      "preconditions": {
+        "relationship_stage_min": "stranger",
+        "behavior_allowed": null,
+        "consent_required": false,
+        "professional_context": false
+      },
+      "effects": {
+        "body": {"fatigue_delta": -3},
+        "relationship": {"intimacy_delta": 1, "behavior": "drink_together"},
+        "memory": {"tag": "action_drink", "importance": 0.3}
+      },
+      "render_allowed_template": "你给对方递了杯水，关系近了一点",
+      "render_refused_template": "{reason}",
+      "render_missing_resource_template": "好像没有{missing_resource}"
+    },
+    {
+      "action_key": "hand_hold",
+      "category": "physical_contact",
+      "label": "牵手",
+      "required_participants": ["char", "user"],
+      "required_resources": [],
+      "location_hints": [],
+      "preconditions": {
+        "relationship_stage_min": "friend",
+        "behavior_allowed": "hand_hold",
+        "consent_required": true,
+        "professional_context": false
+      },
+      "effects": {
+        "contact": {"body_part": "hand", "pressure": "gentle", "warmth": "warm", "contact_type": "hand_hold", "duration_minutes": 2},
+        "relationship": {"intimacy_delta": 2, "behavior": "hand_hold"},
+        "body": {"heart_rate_delta": 4},
+        "memory": {"tag": "action_hand_hold", "importance": 0.6}
+      },
+      "render_allowed_template": "你牵住了对方的手",
+      "render_refused_template": "对方想牵手，但还没熟到那个程度，你礼貌地回避了",
+      "render_missing_resource_template": ""
+    },
+    {
+      "action_key": "hug",
+      "category": "physical_contact",
+      "label": "拥抱",
+      "required_participants": ["char", "user"],
+      "required_resources": [],
+      "location_hints": [],
+      "preconditions": {
+        "relationship_stage_min": "lover",
+        "behavior_allowed": "hug",
+        "consent_required": true,
+        "professional_context": false
+      },
+      "effects": {
+        "contact": {"body_part": "torso", "pressure": "gentle", "warmth": "warm", "contact_type": "hug", "duration_minutes": 3},
+        "relationship": {"intimacy_delta": 3, "behavior": "hug"},
+        "body": {"heart_rate_delta": 6},
+        "memory": {"tag": "action_hug", "importance": 0.7}
+      },
+      "render_allowed_template": "你和对方拥抱了一下",
+      "render_refused_template": "对方想拥抱你，但还没熟到那个程度，你保持了距离",
+      "render_missing_resource_template": ""
+    },
+    {
+      "action_key": "kiss",
+      "category": "physical_contact",
+      "label": "亲吻",
+      "required_participants": ["char", "user"],
+      "required_resources": [],
+      "location_hints": [],
+      "preconditions": {
+        "relationship_stage_min": "lover",
+        "behavior_allowed": "kiss",
+        "consent_required": true,
+        "professional_context": false
+      },
+      "effects": {
+        "contact": {"body_part": "lip", "pressure": "gentle", "warmth": "warm", "contact_type": "kiss", "duration_minutes": 1},
+        "relationship": {"intimacy_delta": 4, "behavior": "kiss"},
+        "body": {"heart_rate_delta": 8},
+        "memory": {"tag": "action_kiss", "importance": 0.9}
+      },
+      "render_allowed_template": "你和对方吻了一下",
+      "render_refused_template": "对方的亲吻请求在当前阶段显得很突兀，你退了半步",
+      "render_missing_resource_template": ""
+    },
+    {
+      "action_key": "pat_shoulder",
+      "category": "professional_contact",
+      "label": "拍肩",
+      "required_participants": ["char", "user"],
+      "required_resources": [],
+      "location_hints": ["办公室", "走廊", "训练场"],
+      "preconditions": {
+        "relationship_stage_min": "stranger",
+        "behavior_allowed": "professional_contact",
+        "consent_required": true,
+        "professional_context": true
+      },
+      "effects": {
+        "contact": {"body_part": "shoulder", "pressure": "firm", "warmth": "neutral", "contact_type": "pat_shoulder", "duration_minutes": 1},
+        "relationship": {"intimacy_delta": 1, "behavior": "professional_pat"},
+        "memory": {"tag": "action_pat_shoulder", "importance": 0.3}
+      },
+      "render_allowed_template": "你轻轻拍了拍对方的肩膀以示鼓励",
+      "render_refused_template": "{reason}",
+      "render_missing_resource_template": ""
+    },
+    {
+      "action_key": "greet",
+      "category": "social",
+      "label": "打招呼",
+      "required_participants": ["char", "user"],
+      "required_resources": [],
+      "location_hints": [],
+      "preconditions": {
+        "relationship_stage_min": "stranger",
+        "behavior_allowed": null,
+        "consent_required": false,
+        "professional_context": false
+      },
+      "effects": {
+        "relationship": {"intimacy_delta": 0, "behavior": "greet"},
+        "memory": {"tag": "action_greet", "importance": 0.1}
+      },
+      "render_allowed_template": "你朝对方点了点头",
+      "render_refused_template": "{reason}",
+      "render_missing_resource_template": ""
+    },
+    {
+      "action_key": "gift",
+      "category": "social",
+      "label": "送礼",
+      "required_participants": ["char", "user"],
+      "required_resources": ["礼物"],
+      "location_hints": [],
+      "preconditions": {
+        "relationship_stage_min": "acquaintance",
+        "behavior_allowed": null,
+        "consent_required": false,
+        "professional_context": false
+      },
+      "effects": {
+        "relationship": {"intimacy_delta": 2, "behavior": "gift"},
+        "memory": {"tag": "action_gift", "importance": 0.6}
+      },
+      "render_allowed_template": "你送给对方一件小礼物",
+      "render_refused_template": "现在送礼还太早了点，你作罢",
+      "render_missing_resource_template": "你好像没有合适的礼物"
+    },
+    {
+      "action_key": "confession",
+      "category": "social",
+      "label": "表白",
+      "required_participants": ["char", "user"],
+      "required_resources": [],
+      "location_hints": [],
+      "preconditions": {
+        "relationship_stage_min": "friend",
+        "behavior_allowed": null,
+        "consent_required": false,
+        "professional_context": false
+      },
+      "effects": {
+        "relationship": {"intimacy_delta": 2, "behavior": "confession"},
+        "memory": {"tag": "action_confession", "importance": 0.8}
+      },
+      "render_allowed_template": "对方的表白让你心跳加速，你认真地回应了",
+      "render_refused_template": "表白来得太突然，你一时语塞",
+      "render_missing_resource_template": ""
+    },
+    {
+      "action_key": "invite",
+      "category": "social",
+      "label": "相约",
+      "required_participants": ["char", "user"],
+      "required_resources": [],
+      "location_hints": [],
+      "preconditions": {
+        "relationship_stage_min": "acquaintance",
+        "behavior_allowed": null,
+        "consent_required": false,
+        "professional_context": false
+      },
+      "effects": {
+        "relationship": {"intimacy_delta": 1, "behavior": "invite"},
+        "memory": {"tag": "action_invite", "importance": 0.4}
+      },
+      "render_allowed_template": "你答应了对方的邀约",
+      "render_refused_template": "{reason}",
+      "render_missing_resource_template": ""
+    },
+    {
+      "action_key": "apologize",
+      "category": "social",
+      "label": "道歉",
+      "required_participants": ["char", "user"],
+      "required_resources": [],
+      "location_hints": [],
+      "preconditions": {
+        "relationship_stage_min": "stranger",
+        "behavior_allowed": null,
+        "consent_required": false,
+        "professional_context": false
+      },
+      "effects": {
+        "relationship": {"intimacy_delta": 0, "behavior": "apologize"},
+        "memory": {"tag": "action_apologize", "importance": 0.4}
+      },
+      "render_allowed_template": "你认真地道了歉",
+      "render_refused_template": "{reason}",
+      "render_missing_resource_template": ""
+    },
+    {
+      "action_key": "conflict",
+      "category": "social",
+      "label": "冲突",
+      "required_participants": ["char", "user"],
+      "required_resources": [],
+      "location_hints": [],
+      "preconditions": {
+        "relationship_stage_min": "stranger",
+        "behavior_allowed": null,
+        "consent_required": false,
+        "professional_context": false
+      },
+      "effects": {
+        "relationship": {"intimacy_delta": -1, "behavior": "conflict"},
+        "body": {"heart_rate_delta": 6},
+        "memory": {"tag": "action_conflict", "importance": 0.7}
+      },
+      "render_allowed_template": "你和对方发生了争执",
+      "render_refused_template": "{reason}",
+      "render_missing_resource_template": ""
+    },
+    {
+      "action_key": "professional_contact",
+      "category": "professional_contact",
+      "label": "职业接触",
+      "required_participants": ["char", "user"],
+      "required_resources": [],
+      "location_hints": [],
+      "preconditions": {
+        "relationship_stage_min": "stranger",
+        "behavior_allowed": "professional_contact",
+        "consent_required": true,
+        "professional_context": true
+      },
+      "effects": {
+        "relationship": {"intimacy_delta": 0, "behavior": "professional_contact"},
+        "memory": {"tag": "action_professional", "importance": 0.2}
+      },
+      "render_allowed_template": "你以职业身份和对方进行了接触",
+      "render_refused_template": "{reason}",
+      "render_missing_resource_template": ""
+    }
+  ]
+}

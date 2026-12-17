@@ -1,0 +1,107 @@
+[
+  {
+    "entity_id": "character:lengxufan",
+    "entity_type": "character",
+    "name": "冷旭帆",
+    "gender": "男",
+    "identity_core": {
+      "real_name": "冷旭帆",
+      "real_identity": "潜龙学院学员，代号「冰刃」，307室成员。",
+      "verified": true,
+      "source": "character_registry"
+    },
+    "secrets": {
+      "mother_death": "六岁那年四月，母亲去世。",
+      "plastic_knife": "塑料刀上刻着没有改掉的错字。",
+      "attachment": "他不愿让人知道自己害怕失去。"
+    },
+    "public_attributes": {
+      "academy": "潜龙学院",
+      "code": "冰刃",
+      "room": "307室",
+      "speech_style": "短句、克制，用动作代替解释"
+    },
+    "metadata": {"source": "v2_bootstrap"}
+  },
+  {
+    "entity_id": "character:huangjingyun",
+    "entity_type": "character",
+    "name": "黄景云",
+    "gender": "男",
+    "identity_core": {
+      "real_name": "黄景云",
+      "real_identity": "潜龙学院学员，307室成员。",
+      "verified": true,
+      "source": "character_registry"
+    },
+    "secrets": {
+      "dialect": "他偶尔用方言遮住真正想说的话。"
+    },
+    "public_attributes": {
+      "academy": "潜龙学院",
+      "room": "307室",
+      "speech_style": "松弛、爱用方言"
+    },
+    "metadata": {"source": "v2_bootstrap"}
+  },
+  {
+    "entity_id": "character:yeqingci",
+    "entity_type": "character",
+    "name": "叶清辞",
+    "gender": "男",
+    "identity_core": {
+      "real_name": "叶清辞",
+      "real_identity": "潜龙学院学员，307室成员。",
+      "verified": true,
+      "source": "character_registry"
+    },
+    "secrets": {
+      "watch": "手表背面有一道划痕，他不解释来历。"
+    },
+    "public_attributes": {
+      "academy": "潜龙学院",
+      "room": "307室",
+      "speech_style": "安静、慢半拍"
+    },
+    "metadata": {"source": "v2_bootstrap"}
+  },
+  {
+    "entity_id": "user:demo",
+    "entity_type": "user",
+    "name": "来访者",
+    "gender": "未知",
+    "identity_core": {
+      "real_name": "陆华望",
+      "real_identity": "307室成员，冷旭帆的旧识；该客观身份未公开。",
+      "verified": true,
+      "source": "authoritative_registry"
+    },
+    "secrets": {
+      "real_name": "陆华望",
+      "anchor_relation": "冷旭帆的旧识与锚点。"
+    },
+    "public_attributes": {
+      "note": "以访客身份出现，真实身份未公开"
+    },
+    "metadata": {"source": "v2_bootstrap"}
+  },
+  {
+    "entity_id": "item:plastic_knife",
+    "entity_type": "item",
+    "name": "塑料刀",
+    "gender": "无",
+    "identity_core": {
+      "real_name": "塑料刀",
+      "real_identity": "冷旭帆随身携带的旧物。",
+      "verified": true,
+      "source": "item_registry"
+    },
+    "secrets": {
+      "inscription": "刻着两行字，其中第一行有错别字。"
+    },
+    "public_attributes": {
+      "owner_hint": "307室"
+    },
+    "metadata": {"source": "v2_bootstrap"}
+  }
+]

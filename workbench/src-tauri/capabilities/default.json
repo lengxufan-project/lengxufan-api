@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "工作台桌面壳默认权限：核心能力 + 原生文件夹选择",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default"]
+}

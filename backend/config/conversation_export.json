@@ -1,0 +1,5 @@
+{
+  "include_memories": true,
+  "include_cognition": true,
+  "default_event_limit": 500
+}

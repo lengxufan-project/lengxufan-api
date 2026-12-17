@@ -1,0 +1,21 @@
+@page scope=d3 view=interactive within=viewport total_nodes=258 shown=20/20 title="my-showcase" url=http://127.0.0.1:5199/ viewport=1280.0x960.0
+n17 doc
+ n72 section "WORLD TERMINAL // HSC-12 众生探测仪 / 世界终端 高维标签检索 · 概念投" [y=0/116]
+  n73 button "DISCONNECT / 返回中枢"
+  n84 section
+   n92 button "读取 冷旭帆 的记忆锚点"
+  n103 main
+   n104 section
+    n111 searchbox "频段输入" [focused ph="输入代号 / 标签..."]
+     n572 box "冷" [edit]
+    n117 button "L10 个体 2 信号"
+    n118 button "危险 / 灰区 10 信号"
+    n119 button "深蓝财团 3 信号"
+    n120 button "边境地缘 3 信号"
+    n517 button "移除 L10 个体"
+    n518 button "清除全部"
+   n121 section
+    n519 header
+     n530 button "重置"
+    n134 button "打开 冷旭帆 的 HSC-12 档案"
+    n178 button "打开 温既明 的 HSC-12 档案"

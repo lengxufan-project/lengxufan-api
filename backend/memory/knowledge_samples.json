@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "note": "占位知识库：仅本地 JSON，不接外部检索。命中后注入 Prompt，未命中由模型自由发挥。",
+  "entries": [
+    {
+      "id": "kb_schedule_dorm",
+      "category": "schedule",
+      "keywords": ["作息", "熄灯", "几点睡", "几点起床", "宿舍时间"],
+      "fact": "潜龙学院宿舍 22:30 熄灯，次日 6:30 起床；迟到会被记在宿舍日志里。"
+    },
+    {
+      "id": "kb_schedule_canteen",
+      "category": "schedule",
+      "keywords": ["食堂", "开饭", "供餐", "吃饭时间", "几点吃饭"],
+      "fact": "食堂早餐 6:30-8:00，午餐 11:30-13:00，晚餐 17:30-19:00。"
+    },
+    {
+      "id": "kb_sick_leave",
+      "category": "medical",
+      "keywords": ["病假", "请几天", "感冒", "发烧", "生病", "请假"],
+      "fact": "校医务室规定：普通感冒可开 3 天病假；发烧需校医复诊，最多可延长到 5 天；病历会记录在案。"
+    },
+    {
+      "id": "kb_body_temperature",
+      "category": "common_sense",
+      "keywords": ["体温", "正常体温", "发烧判断"],
+      "fact": "人体正常腋下体温约 36.0-37.0℃；超过 37.3℃ 视为发热。"
+    },
+    {
+      "id": "kb_medical_room",
+      "category": "medical",
+      "keywords": ["医务室", "校医", "病历", "拿药"],
+      "fact": "校医务室在行政楼一层，有校医值班和纸质病历；拿药需要登记姓名。"
+    }
+  ]
+}

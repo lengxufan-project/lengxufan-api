@@ -1,0 +1,41 @@
+{
+  "_test_meta": {
+    "generated": "phase9b",
+    "version": 1,
+    "desc": "meta_cognition 元认知持续层 — 规则合成，不调 LLM"
+  },
+  "enabled": true,
+  "trace_limit": 8,
+  "drift_check": {
+    "enabled": true,
+    "negation_keywords": ["不", "没", "没有", "绝不", "从不", "绝对不"],
+    "conflict_keywords_map": {
+      "正直": ["撒谎", "骗人", "欺骗"],
+      "温和": ["暴躁", "怒吼", "咆哮"],
+      "克制": ["失控", "发火", "崩溃"],
+      "理性": ["感情用事", "一时冲动"],
+      "冷漠": ["热情", "激动", "兴奋"]
+    }
+  },
+  "goal_stack_max": 5,
+  "narrative_identity_templates": {
+    "_default": {
+      "values_keywords": ["正直", "冷静", "克制", "不撒谎", "务实"],
+      "speech_self_description": "你一向克制、简短、喜欢用动作代替多余的解释。",
+      "render_template": "你是{speech_self_description}你在判断事物时看重：{values_keywords_joined}。"
+    }
+  },
+  "emotion_labels": {
+    "high_hostility": ["敌意", "警惕"],
+    "mid_hostility": ["不悦"],
+    "low_hostility": ["平静"],
+    "high_heart_rate": ["心跳加速", "紧张"],
+    "low_fatigue": ["精神"],
+    "high_fatigue": ["疲惫"]
+  },
+  "trace_render_template": "上一轮你{intent}。当前情绪：{emotion}。",
+  "drift_render_template": "（注意：你刚才的回复里出现了和你价值观「{values}」矛盾的内容，你自己也觉得有些不对劲。）",
+  "goal_render_prefix": "你当前在做的事：",
+  "goal_render_item": "- {text}",
+  "identity_render_prefix": "=== 这是你对自己的持续认知（不得与下面的核心价值矛盾）==="
+}
