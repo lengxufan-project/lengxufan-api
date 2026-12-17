@@ -1,2 +1,0 @@
-INFO:{'url': 'http://127.0.0.1:5199/', 'title': 'my-showcase', 'w': 219, 'h': 521, 'sx': 0, 'sy': 0, 'pw': 219, 'ph': 521}
-SHOT:219x521

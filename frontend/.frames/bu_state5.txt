@@ -1,2 +1,0 @@
-CUR:{'targetId': 'd26a4394-9edd-4943-9969-3e115077ea85', 'url': 'http://127.0.0.1:5199/', 'title': 'my-showcase', 'target_id': 'd26a4394-9edd-4943-9969-3e115077ea85', 'id': 'd26a4394-9edd-4943-9969-3e115077ea85'}
-TABS:[{'targetId': 'd26a4394-9edd-4943-9969-3e115077ea85', 'url': 'http://127.0.0.1:5199/', 'title': 'my-showcase', 'status': 'Ready', 'target_id': 'd26a4394-9edd-4943-9969-3e115077ea85', 'id': 'd26a4394-9edd-4943-9969-3e115077ea85'}]

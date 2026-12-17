@@ -58,3 +58,12 @@ godot/scenes/*.tmp
 # 通用备份和临时文件
 *.bak
 *.tmp
+
+# --- 误提交清理 ---
+backend/_archived_v1/
+backend/_tmp_mem_test/
+frontend/.frames/
+frontend/.screenshots/
+workbench/.screenshots/
+data/.obsidian/
+*.log

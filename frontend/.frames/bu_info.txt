@@ -1,4 +1,0 @@
-SHOT exists=True size=145012
-ASSET_REQS:0
-
-CONSOLE_ERRORS:0
