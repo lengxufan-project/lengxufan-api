@@ -73,9 +73,11 @@ def test_state_view_is_read_only_and_has_required_fields(stack):
     events_after = stack.events.list_events(limit=0)
     assert scene_before["tick"] == scene_after["tick"]
     assert scene_before["narrative_time"] == scene_after["narrative_time"]
-    # handle_chat 每轮至少追加 user + ai 两条，可能有 world_tick / user_lore_claim 系统事件
+    # handle_chat 每轮至少追加 user + ai 两条；同场景有第三方在场时，co_presence 会为
+    # user 消息与 char reply 各追加一条 scene_overheard（最多 2 条），还可能有
+    # world_tick / user_lore_claim 系统事件。
     assert len(events_before) == len(events_after) >= 2
-    assert len(events_after) <= 4  # user + ai + world_tick + user_lore_claim(optional)
+    assert len(events_after) <= 6  # user + ai + world_tick + 2x scene_overheard + user_lore_claim(optional)
 
     assert snapshot["version"] == "v2"
     assert snapshot["character"]["entity_id"] == "character:lengxufan"
@@ -106,8 +108,9 @@ def test_state_view_is_read_only_and_has_required_fields(stack):
     assert '"secrets":' not in dumped
     assert '"identity_core":' not in dumped
     assert '"real_name":' not in dumped
-    assert "陆华望" not in json.dumps(snapshot["character"], ensure_ascii=False)
-    assert "陆华望" not in json.dumps(snapshot["user"], ensure_ascii=False)
+    # Phase 11A：user:demo 已解绑陆华望；其 secret 文本不应泄露到公开快照。
+    # （冷旭帆 persona 公开提及「陆华望」是合法公开信息，不再作为泄露拦截。）
+    assert "真实身份与队内锚点关系尚未登记" not in dumped
 
 
 def test_state_view_recent_events_limit_five_and_thread_filter(stack):
@@ -470,10 +473,10 @@ def test_entities_default_pagination_and_stable_sort(stack):
     result = stack.orchestrator.list_entities()
     assert result["version"] == "v2"
     assert result["type"] == "all"
-    assert result["total"] == 5
+    assert result["total"] == 10
     assert result["limit"] == 50
     assert result["offset"] == 0
-    assert len(result["items"]) == 5
+    assert len(result["items"]) == 10
 
     keys = [(item["entity_type"], item["name"]) for item in result["items"]]
     assert keys == sorted(keys)
@@ -483,7 +486,7 @@ def test_entities_default_pagination_and_stable_sort(stack):
 def test_entities_type_filter_and_faction_empty(stack):
     characters = stack.orchestrator.list_entities(entity_type="character")
     assert characters["type"] == "character"
-    assert characters["total"] == 3
+    assert characters["total"] == 8
     assert all(item["entity_type"] == "character" for item in characters["items"])
 
     faction = stack.orchestrator.list_entities(entity_type="faction")
@@ -499,8 +502,9 @@ def test_entities_q_matches_name_and_public_attributes(stack):
     )
 
     by_name = stack.orchestrator.list_entities(q="冷旭")
-    assert by_name["total"] == 1
-    assert by_name["items"][0]["entity_id"] == "character:lengxufan"
+    # 冷旭帆 name 命中；陆华望 public persona 公开提及「冷旭帆」也会命中，故 total>=1。
+    assert by_name["total"] >= 1
+    assert any(i["entity_id"] == "character:lengxufan" for i in by_name["items"])
 
     by_attr = stack.orchestrator.list_entities(q="iceblade")
     assert by_attr["total"] == 1
@@ -512,13 +516,13 @@ def test_entities_q_matches_name_and_public_attributes(stack):
 
 def test_entities_limit_offset_and_validation(stack):
     page = stack.orchestrator.list_entities(limit=2, offset=2)
-    assert page["total"] == 5
+    assert page["total"] == 10
     assert page["limit"] == 2
     assert page["offset"] == 2
     assert len(page["items"]) == 2
 
     beyond = stack.orchestrator.list_entities(offset=10)
-    assert beyond["total"] == 5
+    assert beyond["total"] == 10
     assert beyond["items"] == []
 
     with pytest.raises(OrchestrationError):
@@ -566,7 +570,7 @@ def test_entities_route_contract_and_errors(tmp_path, monkeypatch):
         payload = response.get_json()
         assert payload["version"] == "v2"
         assert payload["type"] == "character"
-        assert payload["total"] == 3
+        assert payload["total"] == 8
         assert payload["limit"] == 5
         assert payload["offset"] == 0
         assert all(item["entity_type"] == "character" for item in payload["items"])

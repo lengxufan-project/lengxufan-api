@@ -35,6 +35,15 @@ RULE_ATTRS = {
         "resource_demand": 2,
         "belief_core": "中立",
     },
+    # Phase 11A：8 角色入库后，rules_engine 要求所有 character 视图均具备必填字段，
+    # 否则整条规则被跳过。以下 5 人取中性占位值：唯一 resource_point（不与任何人同域）、
+    # moral_spectrum/belief_core 取「中立」、resource_demand=1（不触发 gte=4），
+    # 既满足「字段不缺失」，又不会产生额外匹配事件，保留原 3 条事件语义。
+    "character:luhuawang": {"moral_spectrum": "中立", "resource_point": "占位_luhuawang", "resource_demand": 1, "belief_core": "中立"},
+    "character:luhuaxi": {"moral_spectrum": "中立", "resource_point": "占位_luhuaxi", "resource_demand": 1, "belief_core": "中立"},
+    "character:qinhuxi": {"moral_spectrum": "中立", "resource_point": "占位_qinhuxi", "resource_demand": 1, "belief_core": "中立"},
+    "character:xiangyunzhou": {"moral_spectrum": "中立", "resource_point": "占位_xiangyunzhou", "resource_demand": 1, "belief_core": "中立"},
+    "character:ranzhaoran": {"moral_spectrum": "中立", "resource_point": "占位_ranzhaoran", "resource_demand": 1, "belief_core": "中立"},
 }
 
 

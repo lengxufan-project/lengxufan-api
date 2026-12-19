@@ -1,0 +1,79 @@
+{
+  "enabled": true,
+  "update_every_n_turns": 3,
+  "emit_event_on_change": false,
+  "allow_external_override": false,
+  "defaults": {
+    "season": "spring",
+    "weather": "sunny",
+    "temperature_band": "mild",
+    "time_period": "morning"
+  },
+  "weather_cycle": {
+    "spring": ["sunny", "cloudy", "overcast", "rainy", "windy", "sunny"],
+    "summer": ["sunny", "sunny", "overcast", "rainy", "windy", "sunny"],
+    "autumn": ["cloudy", "overcast", "windy", "sunny", "cloudy", "rainy"],
+    "winter": ["overcast", "snowy", "cloudy", "windy", "sunny", "overcast"]
+  },
+  "time_period_cycle": ["dawn", "morning", "noon", "afternoon", "dusk", "night"],
+  "season_temperature": {
+    "spring": "mild",
+    "summer": "hot",
+    "autumn": "cool",
+    "winter": "cold"
+  },
+  "weather_temperature_shift": {
+    "rainy": "cool",
+    "snowy": "cold",
+    "windy": "cool"
+  },
+  "location_modifiers": {
+    "307室": {"indoor_outdoor": "indoor", "tags": ["宿舍室内"]},
+    "图书馆": {"indoor_outdoor": "indoor", "tags": ["安静", "翻书声"]},
+    "食堂": {"indoor_outdoor": "indoor", "tags": ["嘈杂", "饭菜香"]},
+    "天台": {"indoor_outdoor": "outdoor", "tags": ["风大", "开阔"]},
+    "操场": {"indoor_outdoor": "outdoor", "tags": ["风大"]},
+    "校园户外": {"indoor_outdoor": "outdoor", "tags": ["露天"]}
+  },
+  "location_modifier_keywords": {
+    "307室": ["307", "宿舍", "室"],
+    "图书馆": ["图书馆", "自习室"],
+    "食堂": ["食堂", "餐厅", "饭堂"],
+    "天台": ["天台", "屋顶"],
+    "操场": ["操场", "球场"],
+    "校园户外": ["校园", "户外", "路上", "街"]
+  },
+  "render_templates": {
+    "outdoor": "外面{weather_label}，{temperature_label}，{time_period_label}，{description}",
+    "indoor": "屋里{temperature_label}，{time_period_label}，{description}"
+  },
+  "weather_labels": {
+    "sunny": "晴",
+    "cloudy": "多云",
+    "overcast": "阴沉",
+    "rainy": "下雨",
+    "windy": "有风",
+    "snowy": "下雪"
+  },
+  "temperature_labels": {
+    "cold": "有点冷",
+    "cool": "有点凉",
+    "mild": "不冷不热",
+    "warm": "暖和",
+    "hot": "有点热"
+  },
+  "season_labels": {
+    "spring": "春天",
+    "summer": "夏天",
+    "autumn": "秋天",
+    "winter": "冬天"
+  },
+  "time_period_labels": {
+    "dawn": "清晨",
+    "morning": "上午",
+    "noon": "中午",
+    "afternoon": "下午",
+    "dusk": "傍晚",
+    "night": "夜里"
+  }
+}

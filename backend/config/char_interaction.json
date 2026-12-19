@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "enabled": true,
+  "min_signal_score": 0.5,
+  "bidirectional_satisfaction": true,
+  "interaction_signals": {
+    "friendly": {
+      "keywords": [
+        "你好", "哈喽", "嗨", "早上好", "晚上好", "晚安", "好久不见",
+        "最近怎么样", "最近忙吗", "在吗", "在干嘛", "吃了吗", "吃了没",
+        "愿意聊", "聊聊", "挺好", "谢谢关心", "你呢"
+      ],
+      "intimacy_delta": 1,
+      "trust_delta": 0.5,
+      "connection_satisfaction": 3,
+      "requires_stage_min": null,
+      "conflict": false
+    },
+    "sharing": {
+      "keywords": [
+        "听说", "我跟你说", "你知道吗", "分享", "共同兴趣", "最近在学",
+        "我发现", "告诉你", "跟你讲", "给你看", "有个事"
+      ],
+      "intimacy_delta": 2,
+      "trust_delta": 1,
+      "connection_satisfaction": 4,
+      "requires_stage_min": null,
+      "conflict": false
+    },
+    "helping": {
+      "keywords": [
+        "一起去", "要不要一起", "我请你", "我帮你", "我帮", "我来",
+        "吃饭吧", "走吧", "我陪你", "需要帮忙", "帮你带", "送你回去"
+      ],
+      "intimacy_delta": 2,
+      "trust_delta": 1.5,
+      "connection_satisfaction": 5,
+      "requires_stage_min": "acquaintance",
+      "conflict": false
+    },
+    "intimate": {
+      "keywords": [
+        "想你", "喜欢你", "抱抱", "牵手", "靠近", "亲一下", "爱你",
+        "舍不得", "陪着你", "想见你"
+      ],
+      "intimacy_delta": 3,
+      "trust_delta": 2,
+      "connection_satisfaction": 6,
+      "requires_stage_min": "close_friend",
+      "conflict": false
+    },
+    "conflict": {
+      "keywords": [
+        "别烦我", "别烦", "闭嘴", "滚出去", "讨厌你", "烦死了",
+        "关你什么事", "不想理你", "走开", "别碰我", "恶心", "懒得理你"
+      ],
+      "intimacy_delta": -2,
+      "trust_delta": -1,
+      "connection_satisfaction": -2,
+      "requires_stage_min": null,
+      "conflict": true
+    }
+  }
+}

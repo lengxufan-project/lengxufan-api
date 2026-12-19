@@ -4,9 +4,9 @@
     "locations": {
         "307室": {
             "keywords": ["307", "307室", "宿舍", "回宿舍", "回寝室"],
-            "visible_items": ["书桌", "台灯", "床", "上铺", "下铺", "衣柜", "椅子", "书", "笔记本", "水杯"],
+            "visible_items": ["书桌", "台灯", "床", "上铺", "下铺", "衣柜", "椅子", "书", "笔记本", "水杯", "8张床", "1张空床"],
             "forbidden_items": ["借阅台", "借书卡", "管理员", "食堂窗口", "餐盘", "校医", "病历", "操场器材", "方向盘"],
-            "environment": "一间四人宿舍，靠窗两张上下铺，书桌靠墙。门外是走廊，走廊尽头有公告栏。",
+            "environment": "九人宿舍，八人核心团队 + 一位空缺的第9人名额，靠窗一侧多张上下铺，书桌靠墙。门外是走廊，走廊尽头有公告栏。",
             "info_channels": ["307室室友在场，可以询问室友", "宿舍走廊有公告栏"],
             "danger_words": [],
             "danger_level": 1,
@@ -95,6 +95,60 @@
             "info_channels": ["校门口保安对外来人员管控严格"],
             "danger_words": [],
             "danger_level": 2
+        },
+        "天台": {
+            "keywords": ["天台", "屋顶", "楼顶"],
+            "visible_items": ["护栏", "通风管道", "晾衣绳", "天空"],
+            "forbidden_items": [],
+            "environment": "宿舍楼顶层的露天平台，视野开阔，能看到学院全貌；风大，夜里常有人上来透气。",
+            "info_channels": ["风声", "远处训练场声响"],
+            "danger_words": [],
+            "danger_level": 0
+        },
+        "训练场": {
+            "keywords": ["训练场", "训练", "操场", "体能"],
+            "visible_items": ["训练器械", "靶位", "垫子", "计时器"],
+            "forbidden_items": ["未授权武器"],
+            "environment": "半露天的体能与战术训练场地，地面铺有软垫，墙边立着器械架，墙上有训练时刻表。",
+            "info_channels": ["教官", "训练时刻表", "队友"],
+            "danger_words": [],
+            "danger_level": 1
+        },
+        "档案室": {
+            "keywords": ["档案室", "档案", "资料室"],
+            "visible_items": ["档案柜", "索引卡", "阅读桌", "台灯"],
+            "forbidden_items": ["拍照设备", "未授权复制"],
+            "environment": "学院的档案资料库，成排的金属柜存放着历届学员与任务档案，需凭权限查阅。",
+            "info_channels": ["档案管理员", "索引卡"],
+            "danger_words": ["机密"],
+            "danger_level": 1
+        },
+        "影区": {
+            "keywords": ["影区", "影-09", "B1", "B2", "B3", "B4", "地下"],
+            "visible_items": ["通道指示牌", "门禁", "应急灯", "层级标识"],
+            "forbidden_items": ["未授权通行"],
+            "environment": "学院地下的影区，自上而下分为 B1 至 B4 四个层级：B1 为设备机房，B2 为训练与测试区，B3 为档案室与教官区，B4 为最深处的机密区域；307室成员的行动点位影-09 位于其中。",
+            "info_channels": ["门禁记录", "层级标识"],
+            "danger_words": ["越权"],
+            "danger_level": 2
+        },
+        "接待中心": {
+            "keywords": ["接待中心", "接待", "访客", "大厅"],
+            "visible_items": ["前台", "沙发", "访客登记本", "等候区"],
+            "forbidden_items": [],
+            "environment": "学院正门旁的访客接待大厅，负责外来人员登记与引导，装修简洁明亮。",
+            "info_channels": ["前台", "访客登记本"],
+            "danger_words": [],
+            "danger_level": 0
+        },
+        "潜龙学院": {
+            "keywords": ["潜龙学院", "学院", "学校"],
+            "visible_items": ["教学楼", "宿舍楼", "训练场", "指示牌"],
+            "forbidden_items": [],
+            "environment": "培养特殊人才的封闭学院，涵盖教学楼、宿舍楼、训练场、影区等多个区域，安保严格。",
+            "info_channels": ["公告栏", "教员", "同学"],
+            "danger_words": [],
+            "danger_level": 0
         }
     },
     "location_defaults": {

@@ -9,6 +9,7 @@ import uuid
 from typing import Any, Dict, List
 
 from entities import EntityNotFound, EntityService  # noqa: F401
+from events.models import InitiatorKind
 from events.mainline_rules import detect_task_start, is_mainline_complete, should_expire
 from events.scene_rules import (
     detect_location_intent,
@@ -116,6 +117,49 @@ def _run_proactive_recent(ctx: Any, orch: Any, mark: Any) -> None:
     )
 
 
+def _run_environment_sense(ctx: Any, orch: Any, mark: Any) -> None:
+    """scene 解析后、prompt 构建前：推进环境感知并把语义化 notes 注入 ctx。
+
+    trace: environment_sense（只给标签，不暴露精确数字）。
+    environment_override 仅当配置 allow_external_override=true 时生效（由 service 门控，不访问网络）。
+    """
+    from features.environment_sense.service import (
+        advance_environment,
+        get_environment,
+        render_environment_notes,
+    )
+
+    scene_state = ctx.scene_state or {}
+    turn = int(scene_state.get("tick") or 0)
+    data_dir = getattr(orch, "_data_dir", None)
+    override = getattr(ctx, "environment_override", None)
+    changed = False
+    env: Dict[str, Any] = {}
+    try:
+        env, changed = advance_environment(
+            scene_state=scene_state,
+            turn=turn,
+            data_dir=data_dir,
+            override=override,
+            events_service=getattr(orch, "_events", None),
+            thread_id=str(getattr(ctx, "effective_thread", "main") or "main"),
+        )
+    except Exception:
+        env = get_environment(scene_state, data_dir=data_dir, turn=turn)
+        changed = False
+    try:
+        ctx.environment_notes = render_environment_notes(env)
+    except Exception:
+        ctx.environment_notes = ""
+    mark(
+        "environment_sense",
+        weather=str(env.get("weather") or ""),
+        temperature_band=str(env.get("temperature_band") or ""),
+        changed=bool(changed),
+        source=str(env.get("source") or "config"),
+    )
+
+
 def _prepare_entities_and_scene(ctx: Any, orch: Any, mark: Any) -> None:
     """阶段 1: 实体 & 场景 —— trace: entities, scene, world_tick"""
     from .chat_pipeline import _Host
@@ -130,9 +174,34 @@ def _prepare_entities_and_scene(ctx: Any, orch: Any, mark: Any) -> None:
         ctx.character_view = orch._entities.public_view(ctx.char_entity_id)
     except EntityNotFound as exc:
         raise orch._unknown_character_error(ctx.char_id) from exc
-    ctx.user_entity_id = orch._ensure_user_entity(ctx.user_id)
-    ctx.user_view = orch._entities.public_view(ctx.user_entity_id)
-    mark("entities", character=ctx.character_view["name"], user=ctx.user_view["name"])
+
+    is_char_char = str(getattr(ctx, "dialog_type", "user_char") or "user_char") == "char_char"
+    if is_char_char:
+        # char-char 对话（10C-2）：target = ctx.char_id；speaker = ctx.speaker_char_id。
+        # 不创建 / 不依赖用户实体；把 speaker 角色复用到 user_entity_id / user_view 槽位，
+        # 以驱动关系 pair（char-char）、认知、co_presence 等现有逻辑，但语义上不是用户。
+        speaker_raw = str(ctx.speaker_char_id or "").strip()
+        if not speaker_raw:
+            from .orchestrator import OrchestrationError
+            raise OrchestrationError("speaker_char_id 不能为空", 400)
+        ctx.speaker_char_entity_id = orch._resolve_char_entity_id(speaker_raw)
+        if not orch._entities.has_entity(ctx.speaker_char_entity_id):
+            raise orch._unknown_character_error(speaker_raw)
+        ctx.speaker_char_view = orch._entities.public_view(ctx.speaker_char_entity_id)
+        ctx.user_entity_id = ctx.speaker_char_entity_id
+        ctx.user_view = ctx.speaker_char_view
+        ctx.speaker_type = "char"
+        mark(
+            "entities",
+            character=ctx.character_view["name"],
+            speaker=ctx.speaker_char_view["name"],
+            dialog_type="char_char",
+        )
+    else:
+        ctx.user_entity_id = orch._ensure_user_entity(ctx.user_id)
+        ctx.user_view = orch._entities.public_view(ctx.user_entity_id)
+        ctx.speaker_type = "user"
+        mark("entities", character=ctx.character_view["name"], user=ctx.user_view["name"])
 
     # ---- proactive_absence：在时间推进之前模拟用户缺席期间的主动行为 ----
     # 写独立的 proactive_actions.jsonl，不写 events.jsonl；不触发时不做任何事。
@@ -356,17 +425,39 @@ def _advance_body_and_contacts(ctx: Any, orch: Any, mark: Any) -> None:
 
 
 def _append_user_event(ctx: Any, orch: Any, mark: Any) -> None:
-    """写用户事件 —— trace: user_event"""
-    ctx.user_event = orch._events.append_user_message(
-        initiator=ctx.user_view["name"],
-        action=ctx.message,
-        thread_id=ctx.effective_thread,
-        payload={
-            "session_id": ctx.session_id,
-            "user_entity_id": ctx.user_entity_id,
-            "char_entity_id": ctx.char_entity_id,
-        },
-    )
+    """写"说话者"事件 —— trace: user_event。
+
+    user_char：用户发言，走 append_user_message（initiator_kind=user, action_type=say）。
+    char_char：说话者是另一个角色，initiator_kind 复用 ai（不新增枚举、不改 events.jsonl
+              字段/哈希链），在 payload 标注 speaker_role=char / dialog_type=char_char 以区分。
+    """
+    is_char_char = str(getattr(ctx, "dialog_type", "user_char") or "user_char") == "char_char"
+    if is_char_char:
+        ctx.user_event = orch._events.append_event(
+            initiator=ctx.speaker_char_view.get("name") or ctx.user_view["name"],
+            initiator_kind=InitiatorKind.AI,
+            action=ctx.message,
+            action_type="say",
+            thread_id=ctx.effective_thread,
+            payload={
+                "session_id": ctx.session_id,
+                "speaker_role": "char",
+                "dialog_type": "char_char",
+                "speaker_char_entity_id": ctx.speaker_char_entity_id,
+                "target_char_entity_id": ctx.char_entity_id,
+            },
+        )
+    else:
+        ctx.user_event = orch._events.append_user_message(
+            initiator=ctx.user_view["name"],
+            action=ctx.message,
+            thread_id=ctx.effective_thread,
+            payload={
+                "session_id": ctx.session_id,
+                "user_entity_id": ctx.user_entity_id,
+                "char_entity_id": ctx.char_entity_id,
+            },
+        )
     mark("user_event", event_id=ctx.user_event.event_id, event_time=ctx.user_event.event_time)
 
 
@@ -439,18 +530,24 @@ def _recall_memory_and_build_context(ctx: Any, orch: Any, mark: Any) -> Dict[str
         current_char_name=ctx.character_view["name"],
     )
 
-    ctx.user_lore_notes = get_user_lore_notes(
-        user_id=str(ctx.user_id or ""),
-        char_name=ctx.char_life_name,
-        data_dir=orch._data_dir or None,
-        current_seq=int(scene.tick or 0),
-    )
-    ctx.preferences_notes = get_preferences_notes(
-        user_id=str(ctx.user_id or ""),
-        entity_id=str(ctx.char_entity_id or "character"),
-        data_dir=orch._data_dir or None,
-    )
-    ctx.plans_notes = None  # plans_notes 在 plans stage 中附加
+    is_char_char = str(getattr(ctx, "dialog_type", "user_char") or "user_char") == "char_char"
+    if is_char_char:
+        # char-char 对话：针对 user 的 feature 全部 no-op——不读不写 user_lore / preferences。
+        ctx.user_lore_notes = []
+        ctx.preferences_notes = []
+    else:
+        ctx.user_lore_notes = get_user_lore_notes(
+            user_id=str(ctx.user_id or ""),
+            char_name=ctx.char_life_name,
+            data_dir=orch._data_dir or None,
+            current_seq=int(scene.tick or 0),
+        )
+        ctx.preferences_notes = get_preferences_notes(
+            user_id=str(ctx.user_id or ""),
+            entity_id=str(ctx.char_entity_id or "character"),
+            data_dir=orch._data_dir or None,
+        )
+    ctx.plans_notes = None  # plans_notes 在 plans stage 中附加（char-char 时该 stage 被跳过）
 
     ctx.expression_profile = {}
     if isinstance(ctx.char_life, dict):
@@ -464,20 +561,35 @@ def _recall_memory_and_build_context(ctx: Any, orch: Any, mark: Any) -> Dict[str
         "environment": scene_environment(ctx.resolved_location),
     }
 
-    # pending_concern notes：observer-only，只给 char 自己看（char 观察到 user 的关切）
-    from features.pending_concern.service import render_concern_notes as _pc_notes
-    try:
-        ctx.pending_concern_notes = _pc_notes(
-            observer_entity_id=str(ctx.char_entity_id or ""),
-            turn=int(scene.tick or 0),
-            data_dir=orch._data_dir or None,
-        )
-    except Exception:
+    # pending_concern notes：observer-only，只给 char 自己看（char 观察到 user 的关切）。
+    # char-char 对话中 no-op（这是针对 user 的 feature）。
+    if is_char_char:
         ctx.pending_concern_notes = []
+    else:
+        from features.pending_concern.service import render_concern_notes as _pc_notes
+        try:
+            ctx.pending_concern_notes = _pc_notes(
+                observer_entity_id=str(ctx.char_entity_id or ""),
+                turn=int(scene.tick or 0),
+                data_dir=orch._data_dir or None,
+            )
+        except Exception:
+            ctx.pending_concern_notes = []
+
+    # Phase 11A：用户第9人入场语义（仅 user_char 且调用方传了 user_codename 时注入，不读 secrets）
+    ninth_person_note = ""
+    if str(getattr(ctx, "user_codename", "") or "").strip() and ctx.dialog_type != "char_char":
+        ninth_person_note = (
+            f"用户是第9人，代号={ctx.user_codename}，真名未知，是团队空缺名额的新队友。"
+        )
 
     prompt_context: Dict[str, Any] = {
+        "ninth_person_note": ninth_person_note,
         "character": ctx.character_view,
         "user": ctx.user_view,
+        "speaker_type": ctx.speaker_type,
+        "dialog_type": ctx.dialog_type,
+        "speaker_char": ctx.speaker_char_view,
         "message": ctx.message,
         "beliefs": ctx.cognition_snapshot["active_beliefs"],
         "misconceptions": ctx.cognition_snapshot["misconceptions"],
@@ -505,6 +617,7 @@ def _recall_memory_and_build_context(ctx: Any, orch: Any, mark: Any) -> Dict[str
         "drive_pressure": getattr(ctx, "drive_pressure_char", None),
         "social_identity_notes": getattr(ctx, "social_identity_notes", []),
         "proactive_actions_notes": getattr(ctx, "proactive_actions_notes", []),
+        "environment_notes": getattr(ctx, "environment_notes", ""),
         "user_event": {
             "event_id": ctx.user_event.event_id,
             "event_time": ctx.user_event.event_time,
@@ -566,18 +679,28 @@ def _apply_consistency_gate(ctx: Any, orch: Any, mark: Any) -> None:
 
 
 def _append_ai_event(ctx: Any, orch: Any, mark: Any) -> None:
-    """写 AI 事件 —— trace: ai_event"""
+    """写 AI 事件 —— trace: ai_event。
+
+    char_char：target 角色的回复同样由 LLM 生成（initiator_kind 仍为 ai）；payload 加
+              dialog_type=char_char 标注，causal_parent 串联到说话者角色的发言事件。
+    """
+    payload: Dict[str, Any] = {
+        "session_id": ctx.session_id,
+        "user_event_id": ctx.user_event.event_id,
+        "belief_ids": [item["belief_id"] for item in ctx.cognition_snapshot["active_beliefs"]],
+        "memory_ids": [item["memory_id"] for item in ctx.memories],
+    }
+    is_char_char = str(getattr(ctx, "dialog_type", "user_char") or "user_char") == "char_char"
+    if is_char_char:
+        payload["dialog_type"] = "char_char"
+        payload["speaker_char_entity_id"] = ctx.speaker_char_entity_id
+        payload["target_char_entity_id"] = ctx.char_entity_id
     ctx.ai_event = orch._events.append_ai_reply(
         initiator=ctx.character_view["name"],
         action=ctx.reply,
         thread_id=ctx.effective_thread,
         causal_parent=ctx.user_event.event_id,
-        payload={
-            "session_id": ctx.session_id,
-            "user_event_id": ctx.user_event.event_id,
-            "belief_ids": [item["belief_id"] for item in ctx.cognition_snapshot["active_beliefs"]],
-            "memory_ids": [item["memory_id"] for item in ctx.memories],
-        },
+        payload=payload,
     )
     mark("ai_event", event_id=ctx.ai_event.event_id, sealed=ctx.ai_event.sealed)
 
@@ -588,6 +711,85 @@ def _run_backward_network(ctx: Any, mark: Any) -> None:
     # 复用原 stage 函数；host 已挂 ctx.host
     bwd_summary = _stage_knowledge_network_bwd(ctx.host, ctx)
     mark("knowledge_network_backward", **bwd_summary)
+
+
+def _known_character_names(host: Any) -> List[str]:
+    """从实体服务取全部已知角色名，供 co_presence 抽人名时匹配（最长优先）。"""
+    try:
+        views = host.entities.public_views() or []
+    except Exception:
+        return []
+    names: List[str] = []
+    for v in views:
+        eid = str((v or {}).get("entity_id") or "")
+        if not eid.startswith("character:"):
+            continue
+        nm = str((v or {}).get("name") or "").strip()
+        if nm and nm not in names:
+            names.append(nm)
+    return names
+
+
+def _run_co_presence_char_reply(ctx: Any, orch: Any, mark: Any) -> None:
+    """把当前 char 已定稿的 reply 作为公开行为，传播给同场景其他在场 char。
+
+    必须在 ai_event 之后（reply 定稿、ctx.ai_event 已生成）调用；与 user 消息的
+    前向 co_presence 传播分开，trace 复用 "co_presence" stage 名，标记 phase="char_reply"。
+    只对同场景传播；不同地点不传播；重复按 source_event_id(ai_event) dedup。
+
+    trace 字段语义：
+    - char_speaker_hits：本次为在场第三方新建的 char-char heard_of 边总数（= edges_created）。
+    - char_listener_hits：在场第三方数量（= co_present_found，即"听者"个数）。
+    """
+    from features.co_presence.propagate import discover_and_propagate
+
+    reply = str(getattr(ctx, "reply", "") or "").strip()
+    ai_event = getattr(ctx, "ai_event", None)
+    if not reply or ai_event is None:
+        mark("co_presence", phase="char_reply", char_speaker_hits=0, char_listener_hits=0,
+             found=0, edges_created=0)
+        return
+
+    scene_state = getattr(ctx, "scene_state", None) or {}
+    location = str(scene_state.get("location") or "")
+    present = scene_state.get("present_entities")
+    host = getattr(ctx, "host", None)
+    events_service = getattr(host, "events", None) if host is not None else getattr(orch, "_events", None)
+    data_dir = getattr(host, "data_dir", None) if host is not None else getattr(orch, "_data_dir", None)
+
+    char_name = str((getattr(ctx, "character_view", {}) or {}).get("name") or "")
+    known_names = _known_character_names(host) if host is not None else []
+
+    try:
+        result = discover_and_propagate(
+            scene_location=location,
+            speaker_entity_id=str(ctx.char_entity_id or ""),
+            current_char_entity_id=str(ctx.char_entity_id or ""),
+            user_entity_id=str(ctx.user_entity_id or ""),
+            user_message=reply,
+            user_event_id=str(getattr(ai_event, "event_id", "") or ""),
+            events_service=events_service,
+            data_dir=data_dir,
+            current_seq=int(scene_state.get("tick") or 0),
+            present_entities=present,
+            known_names=known_names,
+            speaker_name=char_name,
+            char_name=char_name,
+        )
+    except Exception:
+        result = {"co_present_found": [], "edges_created": []}
+
+    found = len(result.get("co_present_found", []))
+    created = len(result.get("edges_created", []))
+    mark(
+        "co_presence",
+        phase="char_reply",
+        char_speaker_hits=created,   # 新建的 heard_of 边总数
+        char_listener_hits=found,     # 在场第三方数（听者个数）
+        found=found,
+        edges_created=created,
+        edges_skipped_dedup=len(result.get("edges_skipped_dedup", [])),
+    )
 
 
 def _write_memory_and_hostility(ctx: Any, orch: Any, mark: Any) -> None:
@@ -682,15 +884,21 @@ def _write_memory_and_hostility(ctx: Any, orch: Any, mark: Any) -> None:
 def _build_response(ctx: Any, orch: Any, trace: Any, started: float) -> Dict[str, Any]:
     """组装最终返回值。"""
     cognition_after = orch._cognition.snapshot(ctx.user_entity_id)
-    return {
+    resp: Dict[str, Any] = {
         "version": "v2",
         "reply": ctx.reply,
         "secret_blocked": ctx.secret_blocked,
         "char_id": ctx.char_id,
         "user_id": ctx.user_id,
         "session_id": ctx.session_id,
+        "dialog_type": ctx.dialog_type,
         "character": ctx.character_view,
         "user": ctx.user_view,
+    }
+    if str(ctx.dialog_type or "user_char") == "char_char":
+        resp["speaker_char"] = ctx.speaker_char_view
+        resp["speaker_char_id"] = ctx.speaker_char_id
+    resp.update({
         "events": {
             "user": ctx.user_event.to_dict(),
             "ai": ctx.ai_event.to_dict(),
@@ -704,4 +912,5 @@ def _build_response(ctx: Any, orch: Any, trace: Any, started: float) -> Dict[str
         "scene": ctx.final_scene,
         "trace": trace,
         "elapsed_ms": round((time.perf_counter() - started) * 1000, 2),
-    }
+    })
+    return resp

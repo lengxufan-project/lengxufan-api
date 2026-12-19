@@ -67,3 +67,7 @@ frontend/.screenshots/
 workbench/.screenshots/
 data/.obsidian/
 *.log
+
+# --- QYC 原始小说/设定文档（体积大、含二进制、不适合公开）---
+docs/QYC_暗黑文/
+

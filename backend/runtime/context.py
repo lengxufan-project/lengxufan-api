@@ -24,12 +24,21 @@ class ChatContext:
     thread_id: str = "main"
     location: Optional[str] = None
     reply_engine: Optional[Any] = None
+    # 对话语义：user_char = 用户对角色（默认）；char_char = 角色对角色（10C-2）。
+    dialog_type: str = "user_char"
+    # char_char 时：说话者角色 id（target 是 char_id）。
+    speaker_char_id: str = ""
 
     # ---- 实体 & 场景 ----
     char_entity_id: str = ""
     user_entity_id: str = ""
     character_view: Dict[str, Any] = field(default_factory=dict)
     user_view: Dict[str, Any] = field(default_factory=dict)
+    # char_char 时：说话者角色实体。此时 user_entity_id / user_view 被复用为
+    # 说话者角色（以驱动关系 pair、认知、co_presence 等现有逻辑），但语义上不是用户。
+    speaker_char_entity_id: str = ""
+    speaker_char_view: Dict[str, Any] = field(default_factory=dict)
+    speaker_type: str = "user"  # "user" 或 "char"
     scene_state: Dict[str, Any] = field(default_factory=dict)
     effective_thread: str = "main"
     resolved_location: str = ""
@@ -63,6 +72,7 @@ class ChatContext:
     social_context_key: str = ""
     social_identity_notes: List[Dict[str, Any]] = field(default_factory=list)
     proactive_actions_notes: List[Dict[str, Any]] = field(default_factory=list)
+    environment_notes: str = ""
     behavior_intent_notes: List[str] = field(default_factory=list)
     subjective_notes: List[str] = field(default_factory=list)
     reflection_notes: List[str] = field(default_factory=list)

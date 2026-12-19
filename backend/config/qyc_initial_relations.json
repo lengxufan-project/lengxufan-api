@@ -1,0 +1,60 @@
+{
+  "team": "曲像艺偶",
+  "team_members": [
+    "character:lengxufan",
+    "character:huangjingyun",
+    "character:yeqingci",
+    "character:luhuawang",
+    "character:luhuaxi",
+    "character:qinhuxi",
+    "character:xiangyunzhou",
+    "character:ranzhaoran"
+  ],
+  "team_default": {
+    "stage": "friend",
+    "intimacy": 40,
+    "trust": 30,
+    "reason": "八人同属曲像艺偶核心团队，互为队友，默认保持朋友以上的基础信任，但不一上来就扁平亲密。"
+  },
+  "soft_pairs": [
+    {
+      "a": "character:luhuaxi",
+      "b": "character:qinhuxi",
+      "stage": "close_friend",
+      "intimacy": 60,
+      "trust": 50,
+      "reason": "七年默契，小指敲三下是两人的暗号。"
+    },
+    {
+      "a": "character:lengxufan",
+      "b": "character:luhuawang",
+      "stage": "close_friend",
+      "intimacy": 60,
+      "trust": 50,
+      "reason": "冷旭帆是陆华望叫哥的人，彼此是软肋。"
+    },
+    {
+      "a": "character:yeqingci",
+      "b": "character:huangjingyun",
+      "stage": "close_friend",
+      "intimacy": 60,
+      "trust": 50,
+      "reason": "23秒暗号，彼此愿意为对方破例。"
+    },
+    {
+      "a": "character:xiangyunzhou",
+      "b": "character:ranzhaoran",
+      "stage": "close_friend",
+      "intimacy": 60,
+      "trust": 50,
+      "reason": "红绳与等你回来，是彼此的软肋。"
+    }
+  ],
+  "onboarding_user": {
+    "user_entity_id": "user:demo",
+    "stage": "friend",
+    "intimacy": 40,
+    "trust": 30,
+    "reason": "团队凝聚力延伸到空缺名额：第9人作为新队友被接纳，但不预设潜意识偏向。"
+  }
+}

@@ -95,7 +95,7 @@ def test_world_bundle_markdown_excludes_drafts_and_is_stable(client):
         assert name in text
     assert "旧草稿人" not in text
     assert "未登记势力（未挂载）" in text
-    assert "统计：实体 10（势力 2 / 角色 6）" in text
+    assert "统计：实体 15（势力 2 / 角色 11）" in text
 
     assert not (data / "events.jsonl").exists()
     scene = data / "scene.json"
@@ -144,7 +144,7 @@ def test_relations_and_entity_facets_cover_graph_needs(client):
     entities = http.get("/api/v2/entities?limit=200")
     assert entities.status_code == 200
     efacets = entities.get_json()["facets"]
-    assert efacets["type_counts"]["character"] == 7
+    assert efacets["type_counts"]["character"] == 12
     assert efacets["type_counts"]["faction"] == 2
     assert efacets["type_counts"]["user"] == 1
     assert efacets["type_counts"]["item"] == 1

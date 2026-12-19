@@ -1,0 +1,13 @@
+{
+  "note": "镜像宿敌参考库：仅冲突事件需要时由调用方显式引入，默认不激活。不入 entities，不写 relationship_stages，不写 knowledge_network。",
+  "mirrors": [
+    {"mirror_id": "M-001", "name": "殷墨", "alias": "豺", "counterpart": "character:qinhuxi", "counterpart_name": "秦狐戏", "counterpart_code": "诡狐"},
+    {"mirror_id": "M-002", "name": "沈默", "alias": "蛇", "counterpart": "character:luhuaxi", "counterpart_name": "陆华希", "counterpart_code": "弈者"},
+    {"mirror_id": "M-003", "name": "严烈", "alias": "黑豹", "counterpart": "character:lengxufan", "counterpart_name": "冷旭帆", "counterpart_code": "冰刃"},
+    {"mirror_id": "M-004", "name": "周瑾言", "alias": "渡鸦", "counterpart": "character:luhuawang", "counterpart_name": "陆华望", "counterpart_code": "寒松"},
+    {"mirror_id": "M-005", "name": "钟砚", "alias": "钟摆", "counterpart": "character:yeqingci", "counterpart_name": "叶清辞", "counterpart_code": "时序"},
+    {"mirror_id": "M-006", "name": "苏晚", "alias": "夜莺", "counterpart": "character:huangjingyun", "counterpart_name": "黄景云", "counterpart_code": "启明"},
+    {"mirror_id": "M-007", "name": "石铁", "alias": "鼹鼠", "counterpart": "character:xiangyunzhou", "counterpart_name": "向云舟", "counterpart_code": "天衡"},
+    {"mirror_id": "M-008", "name": "纪澜", "alias": "深渊", "counterpart": "character:ranzhaoran", "counterpart_name": "冉昭然", "counterpart_code": "永昼"}
+  ]
+}

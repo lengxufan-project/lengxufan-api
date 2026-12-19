@@ -25,6 +25,7 @@
     "pending_concern_created",
     "pending_concern_resolved",
     "drive_state_changed",
-    "social_context_changed"
+    "social_context_changed",
+    "env_changed"
   ]
 }

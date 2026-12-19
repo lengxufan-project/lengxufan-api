@@ -60,7 +60,16 @@ def list_entities_impl(
 def seed_defaults_impl(orch: Any) -> int:
     dicts = load_seed_entities()
     records = [EntityRecord.from_dict(item) for item in dicts]
-    return orch._entities.ensure_seed(records)
+    count = orch._entities.ensure_seed(records)
+    # Phase 11A：种子实体落库后，按配置初始化曲像艺偶 8 人内部关系 + 第9人入场关系。
+    # 不写 events.jsonl；幂等（已存在的 pair 不覆盖）；失败不阻断 seed。
+    try:
+        from features.qyc_seed.relation_init import apply_qyc_initial_relations
+        apply_qyc_initial_relations(getattr(orch, "_data_dir", None))
+    except Exception:
+        import logging
+        logging.getLogger(__name__).exception("[qyc_seed] 初始关系初始化失败（已忽略，不阻断 seed）")
+    return count
 
 
 def _entity_facets(items: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:

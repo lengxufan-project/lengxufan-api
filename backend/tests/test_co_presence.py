@@ -113,7 +113,7 @@ def test_discover_and_propagate_creates_edges(kn_store, tmp_path):
         speaker_entity_id="character:lengxufan",
         current_char_entity_id="character:lengxufan",
         user_entity_id="user:demo",
-        user_message="一起去吃饭吧",
+        user_message="黄景云，一起去吃饭吧",
         user_event_id="evt_001",
         events_service=events,
         data_dir=str(tmp_path),
@@ -132,6 +132,8 @@ def test_discover_and_propagate_creates_edges(kn_store, tmp_path):
     assert edge["source_entity_id"] == "character:huangjingyun"  # 被传播者
     assert edge["speaker_entity_id"] == "character:lengxufan"   # 说话者
     assert edge["visibility"] == "public"
+    assert edge["target_name"] == "黄景云"  # 只写人名，不写整句
+    assert "一起去吃饭吧" in edge["quote"]   # 整句原文进 quote
 
 
 def test_discover_and_propagate_no_third_party(kn_store, tmp_path):
@@ -159,6 +161,7 @@ def test_propagate_dedup_by_source_event(tmp_path):
     discover_and_propagate(
         scene_location="食堂",
         speaker_entity_id="character:lengxufan",
+        user_message="黄景云在吗",
         user_event_id="evt_001",
         events_service=events,
         data_dir=str(tmp_path),
@@ -197,6 +200,7 @@ def test_propagate_different_source_event_creates_new(tmp_path):
     discover_and_propagate(
         scene_location="食堂",
         speaker_entity_id="character:lengxufan",
+        user_message="黄景云在吗",
         user_event_id="evt_A",
         events_service=events,
         data_dir=str(tmp_path),
@@ -204,6 +208,7 @@ def test_propagate_different_source_event_creates_new(tmp_path):
     discover_and_propagate(
         scene_location="食堂",
         speaker_entity_id="character:lengxufan",
+        user_message="黄景云在吗",
         user_event_id="evt_B",  # 不同 event_id
         events_service=events,
         data_dir=str(tmp_path),
@@ -225,6 +230,7 @@ def test_not_in_same_scene(tmp_path):
     discover_and_propagate(
         scene_location="操场",
         speaker_entity_id="character:lengxufan",
+        user_message="黄景云在吗",
         user_event_id="evt_001",
         events_service=events,
         data_dir=str(tmp_path),
@@ -232,6 +238,7 @@ def test_not_in_same_scene(tmp_path):
     discover_and_propagate(
         scene_location="食堂",
         speaker_entity_id="character:lengxufan",
+        user_message="黄景云在吗",
         user_event_id="evt_002",
         events_service=events,
         data_dir=str(tmp_path),
@@ -270,6 +277,7 @@ def test_get_co_presence_notes_visible_only(tmp_path):
     discover_and_propagate(
         scene_location="食堂",
         speaker_entity_id="character:lengxufan",
+        user_message="黄景云在吗",
         user_event_id="evt_001",
         events_service=events,
         data_dir=str(tmp_path),
@@ -346,7 +354,7 @@ def test_co_presence_event_only_appended(full_stack):
 def test_scene_overheard_event_emitted(full_stack):
     """同场景有第三方时应追加 scene_overheard 系统事件。"""
     full_stack.orchestrator.handle_chat(
-        user_id="demo", char_id="lengxufan", message="一起去吃饭吧",
+        user_id="demo", char_id="lengxufan", message="黄景云，一起去吃饭吧",
     )
     all_events = full_stack.events.list_events(limit=0)
     overheard_events = [e for e in all_events if e.get("action_type") == "scene_overheard"]

@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "preset": "fox",
+  "duties": ["情报观察与盲区走位", "文化课与心算推演", "调动团队气氛", "用直觉看穿破绽", "护住陆华希的侧翼"],
+  "schedule": {
+    "morning": "起床嚼口香糖，染银灰短发懒得打理",
+    "daytime": "上课、观察训练、文化课（数学多种解法）",
+    "evening": "拉宿舍练盲区走位，或食堂分享牛肉干",
+    "night": "熄灯后走廊练习常触发警报写检讨，趴着睡、偶尔磨牙"
+  },
+  "goals": ["我选的路，就算死也要走完，但不能让队友跟着死。"],
+  "resource_constraints": {
+    "money": "父亲军工工程师，家境尚可，口袋常备牛肉干",
+    "time": "课外观察与加练多，自由支配被训练切碎",
+    "energy": "精力充沛，但用笑容硬撑时消耗大"
+  },
+  "info_boundaries": {
+    "knows": ["队友的微表情与破绽", "三种以上心算弹道", "陆华希不爱吃蛋黄"],
+    "does_not_know": ["第9人真实身份", "母亲去世的完整内情", "陆华希会否先他而去"]
+  },
+  "personality_type": "张扬清醒的诡狐型",
+  "dependency_level": 2,
+  "objective_triggers": ["发现对手破绽", "规则被死板执行", "陆华希在场", "气氛沉闷"],
+  "subjective_impulses": ["想开玩笑掩饰", "想挑战规则", "想确认自己会被记得"],
+  "restraint_style": "玩世不恭掩护柔软，底线不动；关键时刻一句话让全场安静",
+  "life_cost": 1.2,
+  "cooldown_baseline": 0.25,
+  "expression_profile": {
+    "action_detail_level": "medium",
+    "speech_length_tendency": "long",
+    "verbal_style_tags": ["语速快", "反问句", "挑衅/调侃", "关键时刻一句话定场"],
+    "action_patterns": ["思考时无意识转笔", "生死关头用小指敲三下确认对方活着", "紧张时吹口香糖泡泡再戳破"],
+    "forbidden_patterns": ["在队友面前展露真实脆弱", "主动说怕被遗忘", "对陆华希用冷硬口气", "一句里堆三种以上方言"]
+  }
+}

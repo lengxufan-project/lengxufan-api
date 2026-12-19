@@ -85,11 +85,16 @@ def apply_satisfaction(
     store: Optional[DrivesStore] = None,
     events_service: Optional[Any] = None,
     data_dir: Optional[str] = None,
+    direct_deltas: Optional[Mapping[str, float]] = None,
 ) -> Dict[str, Any]:
     """对 entity 的 drives 应用一个事件的增减（satisfaction 或 depletion）。
 
     event_key 会在所有 drives 的 satisfaction_events / depletion_events 里查；
     一个事件可以同时影响多个 drive。
+
+    direct_deltas（Phase 10D 可选）：直接指定 {drive: delta}，与 event_key 查到的
+    配置 delta 叠加；用于 char_interaction 等由外部计算好数值、不想在 drives.json
+    重复配置的场景。不传时保持原行为（向后兼容）。
 
     Returns:
         {
@@ -126,6 +131,11 @@ def apply_satisfaction(
             delta += float(sat[event_key])
         if event_key in dep:
             delta += float(dep[event_key])
+        # 外部直接指定的 delta（char_interaction 等），与配置查到的叠加
+        if direct_deltas:
+            dd = direct_deltas.get(key)
+            if dd is not None:
+                delta += float(dd)
 
         if delta == 0.0:
             new_values[key] = float(entry.get(key, 50))

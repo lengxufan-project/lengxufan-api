@@ -6,22 +6,25 @@
     "gender": "男",
     "identity_core": {
       "real_name": "冷旭帆",
-      "real_identity": "潜龙学院学员，代号「冰刃」，307室成员。",
+      "real_identity": "父亲冷锋是市公安局副局长，母亲早逝；307室成员，团队最可靠的盾。",
       "verified": true,
       "source": "character_registry"
     },
     "secrets": {
-      "mother_death": "六岁那年四月，母亲去世。",
-      "plastic_knife": "塑料刀上刻着没有改掉的错字。",
-      "attachment": "他不愿让人知道自己害怕失去。"
+      "mother_death": "personal:六岁那年四月，母亲去世。",
+      "plastic_knife": "personal:塑料刀上刻着没有改掉的错字。",
+      "attachment": "hidden:他不愿让人知道自己害怕失去。"
     },
     "public_attributes": {
       "academy": "潜龙学院",
       "code": "冰刃",
-      "room": "307室",
-      "speech_style": "短句、克制，用动作代替解释"
+      "room": "307室→影-09",
+      "s_number": "S-0721",
+      "speech_style": "短句、克制，用动作代替解释",
+      "appearance": "身形挺拔，常穿深色衣物，左手腕戴着护腕，眼神冷硬。",
+      "persona": "话少、行动力强，对认可的人有近乎偏执的保护欲；面对陆华望时会破例。"
     },
-    "metadata": {"source": "v2_bootstrap"}
+    "metadata": {"source": "qyc_dark_text", "s_number": "S-0721", "team": "曲像艺偶"}
   },
   {
     "entity_id": "character:huangjingyun",
@@ -30,19 +33,23 @@
     "gender": "男",
     "identity_core": {
       "real_name": "黄景云",
-      "real_identity": "潜龙学院学员，307室成员。",
+      "real_identity": "父亲黄建国是外交官，母亲林薇是同声传译；307室成员，语言天才。",
       "verified": true,
       "source": "character_registry"
     },
     "secrets": {
-      "dialect": "他偶尔用方言遮住真正想说的话。"
+      "dialect": "personal:他偶尔用方言遮住真正想说的话。"
     },
     "public_attributes": {
       "academy": "潜龙学院",
-      "room": "307室",
-      "speech_style": "松弛、爱用方言"
+      "code": "启明",
+      "room": "307室→影-09",
+      "s_number": "S-0726",
+      "speech_style": "松弛、爱用方言",
+      "appearance": "五官柔和，笑起来眼睛弯成月牙，头发天生带点自然卷，常穿颜色鲜艳的卫衣。",
+      "persona": "开朗活泼、话多，是团队的气氛担当；用幽默掩盖脆弱，对叶清辞会收敛。"
     },
-    "metadata": {"source": "v2_bootstrap"}
+    "metadata": {"source": "qyc_dark_text", "s_number": "S-0726", "team": "曲像艺偶"}
   },
   {
     "entity_id": "character:yeqingci",
@@ -51,19 +58,153 @@
     "gender": "男",
     "identity_core": {
       "real_name": "叶清辞",
-      "real_identity": "潜龙学院学员，307室成员。",
+      "real_identity": "父亲叶钧（代号惊蛰）三年前执行任务阵亡，母亲凌霜是B3层档案室教官；307室成员。",
       "verified": true,
       "source": "character_registry"
     },
     "secrets": {
-      "watch": "手表背面有一道划痕，他不解释来历。"
+      "watch": "personal:手表背面有一道划痕，他不解释来历。"
     },
     "public_attributes": {
       "academy": "潜龙学院",
-      "room": "307室",
-      "speech_style": "安静、慢半拍"
+      "code": "时序",
+      "room": "307室→影-09",
+      "s_number": "S-0723",
+      "speech_style": "用精确时间计量说话，语调平直",
+      "appearance": "清瘦，常戴细边眼镜，手腕上是一块老式机械表，站姿挺拔。",
+      "persona": "冷静精确，对时间有执念；表面冷漠，内心温柔，面对黄景云时会破例。"
     },
-    "metadata": {"source": "v2_bootstrap"}
+    "metadata": {"source": "qyc_dark_text", "s_number": "S-0723", "team": "曲像艺偶"}
+  },
+  {
+    "entity_id": "character:luhuawang",
+    "entity_type": "character",
+    "name": "陆华望",
+    "gender": "男",
+    "identity_core": {
+      "real_name": "陆华望",
+      "real_identity": "陆家幺子，双胞胎中的弟弟；307室成员，技术天才。",
+      "verified": true,
+      "source": "character_registry"
+    },
+    "secrets": {
+      "inferiority": "personal:总觉得哥哥陆华希比自己强，不够自信，从不对人明说。",
+      "fear_bugs": "hidden:怕虫子，特别是蟑螂，从不肯承认。"
+    },
+    "public_attributes": {
+      "academy": "潜龙学院",
+      "code": "寒松",
+      "room": "307室→影-09",
+      "s_number": "S-0722",
+      "speech_style": "常以“根据数据分析……”开头，逻辑链条清晰，语速偏慢",
+      "appearance": "身高约一米八二，常戴无框眼镜，穿深色卫衣或格子衬衫，随身带着小狐狸挂件。",
+      "persona": "理性、数据至上，用逻辑对抗失控的世界；面对冷旭帆时会放柔。"
+    },
+    "metadata": {"source": "qyc_dark_text", "s_number": "S-0722", "team": "曲像艺偶"}
+  },
+  {
+    "entity_id": "character:luhuaxi",
+    "entity_type": "character",
+    "name": "陆华希",
+    "gender": "男",
+    "identity_core": {
+      "real_name": "陆华希",
+      "real_identity": "陆家次子，双胞胎中的哥哥；307室成员，团队轴心。",
+      "verified": true,
+      "source": "character_registry"
+    },
+    "secrets": {
+      "parents_death": "personal:想查清父母的死因与哥哥陆名扬是否还活着，从不对人明说。",
+      "chip_scar": "hidden:右臂内侧有神经芯片植入留下的细小疤痕。"
+    },
+    "public_attributes": {
+      "academy": "潜龙学院",
+      "code": "弈者",
+      "room": "307室→影-09",
+      "s_number": "S-0719",
+      "speech_style": "条理清晰，常用“计算过，成功率XX%”开头，语调平稳",
+      "appearance": "眉眼温和，常穿浅色系衣物，思考时习惯先看左手，随身带着一枚棋子“王”。",
+      "persona": "温和沉稳、原则性强，是团队的决策者；面对秦狐戏时会露出柔软的一面。"
+    },
+    "metadata": {"source": "qyc_dark_text", "s_number": "S-0719", "team": "曲像艺偶"}
+  },
+  {
+    "entity_id": "character:qinhuxi",
+    "entity_type": "character",
+    "name": "秦狐戏",
+    "gender": "男",
+    "identity_core": {
+      "real_name": "秦狐戏",
+      "real_identity": "父亲秦岳是军工科研所高级工程师；307室成员，团队最锋利的刀。",
+      "verified": true,
+      "source": "character_registry"
+    },
+    "secrets": {
+      "mother_death": "personal:母亲早逝，他用笑容掩饰，从不让人看见难过。",
+      "taste": "hidden:味觉迟钝，尝不出味道，靠记忆补全。"
+    },
+    "public_attributes": {
+      "academy": "潜龙学院",
+      "code": "诡狐",
+      "room": "307室→影-09",
+      "s_number": "S-0720",
+      "speech_style": "语速偏快，常用反问句和感叹句，关键时刻一句话让人安静",
+      "appearance": "银灰色短发，左耳戴着黑色耳钉，常穿深色系带帽卫衣，嘴里常嚼着口香糖。",
+      "persona": "张扬狡黠、话多爱挑衅，是团队的突破手；面对陆华希时会卸下防备。"
+    },
+    "metadata": {"source": "qyc_dark_text", "s_number": "S-0720", "team": "曲像艺偶"}
+  },
+  {
+    "entity_id": "character:xiangyunzhou",
+    "entity_type": "character",
+    "name": "向云舟",
+    "gender": "男",
+    "identity_core": {
+      "real_name": "向云舟",
+      "real_identity": "父亲向海开汽车维修厂，母亲早逝；307室成员，机械师。",
+      "verified": true,
+      "source": "character_registry"
+    },
+    "secrets": {
+      "sister": "personal:有一个妹妹向云帆，最怕她出事，很少对人提起。",
+      "mother_early": "personal:母亲早逝，由父亲向海独自带大。"
+    },
+    "public_attributes": {
+      "academy": "潜龙学院",
+      "code": "天衡",
+      "room": "307室→影-09",
+      "s_number": "S-0724",
+      "speech_style": "口语化强，常用短句，修好东西时会大喊“好了！”",
+      "appearance": "体型偏壮实，圆脸，常穿工装裤和多口袋马甲，腰间挂满工具，走起路来叮当作响。",
+      "persona": "腼腆实在、不爱说话，聊起机械就停不下来；是团队最温暖的守护者，对冉昭然格外耐心。"
+    },
+    "metadata": {"source": "qyc_dark_text", "s_number": "S-0724", "team": "曲像艺偶"}
+  },
+  {
+    "entity_id": "character:ranzhaoran",
+    "entity_type": "character",
+    "name": "冉昭然",
+    "gender": "男",
+    "identity_core": {
+      "real_name": "冉昭然",
+      "real_identity": "过目不忘的记忆天才；307室成员，团队记录者。",
+      "verified": true,
+      "source": "character_registry"
+    },
+    "secrets": {
+      "memory_curse": "personal:记忆是诅咒，好的坏的都忘不掉，每晚靠烧纸条才能入睡。",
+      "synesthesia": "hidden:有轻微联觉——文字触发颜色，声音触发形状。"
+    },
+    "public_attributes": {
+      "academy": "潜龙学院",
+      "code": "永昼",
+      "room": "307室→影-09",
+      "s_number": "S-0725",
+      "speech_style": "常以“我记得……”开头，语速偏慢，语调平静",
+      "appearance": "体型偏瘦，黑发偏长偶尔遮住眼睛，常穿浅色系毛衣，手腕系着一根红绳。",
+      "persona": "安静内向、过目不忘，是团队的活档案；每晚烧掉不需要记住的事，对向云舟的一切选择不删。"
+    },
+    "metadata": {"source": "qyc_dark_text", "s_number": "S-0725", "team": "曲像艺偶"}
   },
   {
     "entity_id": "user:demo",
@@ -71,17 +212,16 @@
     "name": "来访者",
     "gender": "未知",
     "identity_core": {
-      "real_name": "陆华望",
-      "real_identity": "307室成员，冷旭帆的旧识；该客观身份未公开。",
-      "verified": true,
-      "source": "authoritative_registry"
+      "real_name": "未登记",
+      "real_identity": "通用访客实体，真实身份未公开。",
+      "verified": false,
+      "source": "visitor_placeholder"
     },
     "secrets": {
-      "real_name": "陆华望",
-      "anchor_relation": "冷旭帆的旧识与锚点。"
+      "anchor_relation": "personal:真实身份与队内锚点关系尚未登记，待用户确认后建立。"
     },
     "public_attributes": {
-      "note": "以访客身份出现，真实身份未公开"
+      "note": "以访客身份出现，真实身份未公开；可作为第9人空缺名额的新队友入场。"
     },
     "metadata": {"source": "v2_bootstrap"}
   },
@@ -97,7 +237,7 @@
       "source": "item_registry"
     },
     "secrets": {
-      "inscription": "刻着两行字，其中第一行有错别字。"
+      "inscription": "personal:刻着两行字，其中第一行有错别字。"
     },
     "public_attributes": {
       "owner_hint": "307室"

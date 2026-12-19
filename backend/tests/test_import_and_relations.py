@@ -122,7 +122,7 @@ def test_rule_import_merges_entities_and_is_idempotent(app_client):
         assert item["source_anchor"]["quote"]
         assert item["source_anchor"]["heading"].startswith("#")
 
-    assert entities_by_name["冷旭帆"]["public_attributes"]["room"] == "307室"
+    assert entities_by_name["冷旭帆"]["public_attributes"]["room"] == "307室→影-09"
     assert entities_by_name["冷旭帆"]["public_attributes"]["学号"] == "A-01"
     assert entities_by_name["冷旭帆"]["public_attributes"]["moral_spectrum"] == "守序"
 

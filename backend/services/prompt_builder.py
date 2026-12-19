@@ -66,10 +66,11 @@ _BUILTIN_SYSTEM_TEMPLATE = (
     "【场景】\n地点：{{SCENE_LOCATION}}\n叙事时间：{{SCENE_TIME}}{{SCENE_EXTRAS}}\n"
     "【在场者】{{PRESENT_LIST}}\n"
     "【对话对象】{{USER_NAME}}（公开身份）\n"
+    "{{NINTH_PERSON_LINE}}"
     "【角色当前状态】\n- 敌意指数：{{HOSTILITY_DESC}}\n- 说话风格：{{SPEECH_STYLE}}\n"
     "【最近对话】\n{{RECENT_DIALOGUE}}\n"
     "【铁律】\n"
-    "1. 你只能使用下面列出的公开档案、主观认知和记忆；禁止声称知道任何隐藏秘密。\n"
+    "1. 你只能使用下面列出的公开档案、主观认知和记忆；personal/hidden 级别的秘密绝不可说出，team_known 级别的团队公开事实可自然提及但不会主动每轮重述。\n"
     "2. 对方自报的身份只是\"自称\"，除非另有证据，不得写成客观事实。\n"
     "3. 没有记忆依据的内容不要编造，不要在台词里引用 event_id / 记忆 ID / 档案键名。\n"
     "4. 以自然对白为主，动作描写可按角色风格自然出现且不强制每句；台词长度与语气跟随角色片段。\n"
@@ -289,8 +290,16 @@ def build_v2_system_prompt(context: Mapping[str, Any]) -> str:
     proactive_actions_notes = list(context.get("proactive_actions_notes") or [])
     proactive_actions_line = _build_proactive_block(proactive_actions_notes)
 
+    # 环境感知（environment_sense：角色对当前场景的氛围感知，语义化，无精确温度/天气数字）
+    environment_notes = str(context.get("environment_notes") or "")
+    environment_line = _build_environment_block(environment_notes)
+
     # 道具/环境约束：无物品数据时明确禁止虚构具体道具
     prop_constraint = _build_prop_constraint(scene, context)
+
+    # Phase 11A：用户第9人入场语义（仅当调用方在 context 注入 ninth_person_note 时渲染）
+    ninth_note = str(context.get("ninth_person_note") or "").strip()
+    ninth_line = (f"【第9人】{ninth_note}\n" if ninth_note else "")
 
     # 身体状态（body_state）
     body_notes = list(context.get("body_notes") or [])
@@ -353,7 +362,7 @@ def build_v2_system_prompt(context: Mapping[str, Any]) -> str:
 
     # 渲染（占位符式 {{VAR}}）
     template = _load_system_template()
-    return (
+    rendered = (
         template
         .replace("{{CHAR_NAME}}", str(character.get("name") or "角色"))
         .replace("{{CHAR_GENDER}}", str(character.get("gender") or "未知"))
@@ -363,6 +372,7 @@ def build_v2_system_prompt(context: Mapping[str, Any]) -> str:
         .replace("{{SCENE_EXTRAS}}", scene_extras_text)
         .replace("{{PRESENT_LIST}}", "、".join(present_lines) if present_lines else "（只你一人）")
         .replace("{{USER_NAME}}", str(user.get("name") or "访客"))
+        .replace("{{NINTH_PERSON_LINE}}", ninth_line)
         .replace("{{HOSTILITY_DESC}}", hostility_desc)
         .replace("{{SPEECH_STYLE}}", speech_style)
         .replace("{{RECENT_DIALOGUE}}", recent_dialogue)
@@ -377,6 +387,7 @@ def build_v2_system_prompt(context: Mapping[str, Any]) -> str:
         .replace("{{SOCIAL_IDENTITY_LINE}}", social_identity_line)
         .replace("{{PENDING_CONCERN_LINE}}", pending_concern_line)
         .replace("{{PROACTIVE_ACTIONS_LINE}}", proactive_actions_line)
+        .replace("{{ENVIRONMENT_LINE}}", environment_line)
         .replace("{{PROP_CONSTRAINT}}", prop_constraint)
         .replace("{{BODY_LINE}}", body_line)
         .replace("{{CONTACT_LINE}}", contact_line)
@@ -394,6 +405,17 @@ def build_v2_system_prompt(context: Mapping[str, Any]) -> str:
         # 兜底：把残余双花括号占位符清掉（模板里若有拼写错误不致 prompt 直接坏掉）
         .replace("{{", "").replace("}}", "")
     )
+    # 10C-2 char-char：在 prompt 顶部明确标注「{{USER_NAME}} 此时是另一个角色，不是用户」，
+    # 避免 target 角色把 speaker 当成用户（不得假设用户权限/档案/默认关系）。
+    if str(context.get("speaker_type") or "") == "char":
+        speaker_name = str(user.get("name") or "另一角色")
+        notice = (
+            f"【说话者身份提示】本轮与你对话的「{speaker_name}」是另一个角色，不是用户。"
+            "请以角色之间的关系阶段、职业边界与场合规则回应；不得假设对方拥有用户权限或用户档案，"
+            "也不得把对方当作你的默认对话用户。\n"
+        )
+        rendered = notice + rendered
+    return rendered
 
 
 def _confidence_label(conf: float) -> str:
@@ -461,6 +483,11 @@ def _build_network_block(edges: List[Mapping[str, Any]]) -> str:
             if speaker != "不知来源":
                 line += f"（来源：{speaker}说）"
             line += f" · {conf_tag}"
+            # 若边带 quote（公开对话/转述的原文片段），一并语义化展示，
+            # 让听者知道"具体听到了什么"。仅在 quote 非空时追加，不影响无 quote 的关系边。
+            quote = str(e.get("quote") or "").strip()
+            if quote:
+                line += f"：{quote}"
             lines.append(line)
     lines.append("铁律：本段未列出的人/关系一律不得声称知晓；不得猜测他人的秘密或过往；不得编造本段未提供的细节。")
     return "\n".join(lines) + "\n"
@@ -654,6 +681,25 @@ def _build_proactive_block(notes: List[Mapping[str, Any]]) -> str:
     if len(lines) == 1:
         return ""
     lines.append("铁律：这些是你自己的经历，不是对方告诉你的；不得编造未列出的行动；不得假设对方知道你做了什么。")
+    return "\n".join(lines) + "\n"
+
+
+def _build_environment_block(notes: str) -> str:
+    """渲染【环境感知（你所在场景的氛围）】段。
+
+    notes 来自 environment_sense.render_environment_notes，语义化、无精确温度/天气数字。
+    空 notes → 返回空字符串（不渲染该段）。
+    铁律：只感知自己所在场景，不知道用户现实所在地实时天气；不得编造数值；不得当天气播报员。
+    """
+    text = str(notes or "").strip()
+    if not text:
+        return ""
+    lines: List[str] = ["【环境感知（你所在场景的氛围）】", f"- {text}"]
+    lines.append(
+        "铁律：你只知道自己所在场景的环境氛围，不知道用户现实所在地的实时天气；"
+        "不得编造精确温度/天气数值；不得把环境描述当作对方告知的信息；"
+        "环境只影响你的语气与细节，不得变成天气播报员。"
+    )
     return "\n".join(lines) + "\n"
 
 

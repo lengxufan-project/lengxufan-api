@@ -64,6 +64,7 @@ def adjust_intimacy(
     user_entity_id: str,
     *,
     delta: int,
+    trust_delta: Optional[float] = None,
     reason: str = "",
     event_id: str = "",
     data_dir: Optional[str] = None,
@@ -104,10 +105,19 @@ def adjust_intimacy(
     new_intimacy = max(0, min(100, old_intimacy + d))
     pair["intimacy"] = new_intimacy
 
-    # trust 随 delta 同向但幅度减半（每轮 clamp 独立）
-    old_trust = int(pair.get("trust", 0))
-    trust_delta = max(-max_delta, min(max_delta, int(d / 2)))
-    new_trust = max(0, min(100, old_trust + trust_delta))
+    # trust：显式传入 trust_delta 时用之（支持 0.5 等小数累积，保持旧值精度），
+    # 否则随 delta 同向减半（每轮 clamp 独立）。get_stage 读取时 int() 截断用于展示，
+    # 原始累积值仍保留在存储中。
+    try:
+        old_trust = float(pair.get("trust", 0))
+    except (TypeError, ValueError):
+        old_trust = 0.0
+    if trust_delta is not None:
+        td = float(trust_delta)
+    else:
+        td = float(int(d / 2))
+    td = max(-max_delta, min(max_delta, td))
+    new_trust = max(0.0, min(100.0, old_trust + td))
     pair["trust"] = new_trust
 
     # 3) hysteresis 阶段切换判定
@@ -284,16 +294,25 @@ def advance_intimacy_from_behavior(
     cfg: Optional[Dict[str, Any]] = None,
     events_service: Optional[Any] = None,
     memory_service: Optional[Any] = None,
+    delta: Optional[int] = None,
+    trust_delta: Optional[float] = None,
 ) -> Dict[str, Any]:
-    """根据 behavior 查 behavior_to_intimacy_delta 表，然后调 adjust_intimacy。"""
+    """根据 behavior 查 behavior_to_intimacy_delta 表，然后调 adjust_intimacy。
+
+    可选 delta / trust_delta 覆盖（Phase 10D char_interaction 用）：传入则跳过配置表
+    查表，直接用给定值推进；不传时保持原行为（向后兼容）。
+    """
     cfg = cfg or load_relationship_config()
-    b2d = cfg.get("behavior_to_intimacy_delta") or {}
-    delta = int(b2d.get(str(behavior or ""), 0))
-    if delta == 0:
+    if delta is None:
+        b2d = cfg.get("behavior_to_intimacy_delta") or {}
+        delta = int(b2d.get(str(behavior or ""), 0))
+    delta = int(delta)
+    if delta == 0 and trust_delta is None:
         return {"pair": None, "changed": False, "delta_applied": 0}
     return adjust_intimacy(
         char_entity_id, user_entity_id,
         delta=delta,
+        trust_delta=trust_delta,
         reason=reason or f"behavior:{behavior}",
         event_id=event_id,
         data_dir=data_dir,

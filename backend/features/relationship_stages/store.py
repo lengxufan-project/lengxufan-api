@@ -43,6 +43,27 @@ class RelationshipStageStore:
                     self._data = {"pairs": raw}
             except (OSError, json.JSONDecodeError):
                 pass
+            # 防御性归一化：若历史 pair_id 与规范（两端字典序 + "|"）不一致，一次性修正并写回，
+            # 保留 history / intimacy / trust 等全部字段，不丢数据。
+            if self._normalize_pair_ids():
+                self._save()
+
+    def _normalize_pair_ids(self) -> bool:
+        """修正 pair_id 不规范的历史记录（仅在不一致时改动）。返回是否发生了改动。"""
+        changed = False
+        for p in self._data.get("pairs", []):
+            if not isinstance(p, dict):
+                continue
+            a = str(p.get("char_entity_id") or "")
+            b = str(p.get("user_entity_id") or "")
+            if not a or not b:
+                continue
+            expected = self._pair_id(a, b)
+            if str(p.get("pair_id") or "") != expected:
+                p["pair_id"] = expected
+                p["updated_at"] = utcnow_iso()
+                changed = True
+        return changed
 
     def _save(self) -> None:
         with self._lock:

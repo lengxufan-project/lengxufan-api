@@ -244,6 +244,10 @@ def _stage_plans(host: _Host, ctx: ChatContext) -> Dict[str, Any]:
 
 
 def _stage_co_presence(host: _Host, ctx: ChatContext) -> Dict[str, Any]:
+    from .stages import _known_character_names
+
+    speaker_name = str((getattr(ctx, "user_view", {}) or {}).get("name") or "")
+    char_name = str((getattr(ctx, "character_view", {}) or {}).get("name") or "")
     copresence_result = process_co_presence(
         scene_location=str(ctx.scene_state.get("location") or ""),
         speaker_entity_id=str(ctx.user_entity_id or ""),
@@ -254,6 +258,10 @@ def _stage_co_presence(host: _Host, ctx: ChatContext) -> Dict[str, Any]:
         events_service=host.events,
         data_dir=host.data_dir or None,
         current_seq=int(ctx.scene_state.get("tick") or 0),
+        present_entities=ctx.scene_state.get("present_entities"),
+        known_names=_known_character_names(host),
+        speaker_name=speaker_name,
+        char_name=char_name,
     )
     return {
         "found": len(copresence_result.get("co_present_found", [])),
@@ -546,16 +554,28 @@ def _map_context_to_drive_event_keys(ctx) -> List[str]:
 
 
 def _stage_knowledge_network_fwd(host: _Host, ctx: ChatContext) -> Dict[str, Any]:
-    propagate_fwd_result = propagate_forward(
-        user_message=ctx.message,
-        char_entity_id=str(ctx.char_entity_id),
-        user_entity_id=str(ctx.user_entity_id),
-        user_event_id=ctx.user_event.event_id,
-        events_service=host.events,
-        data_dir=host.data_dir or None,
-        entities=host.entities,
-        current_seq=int(ctx.scene_state.get("tick") or 0),
-    )
+    is_char_char = str(getattr(ctx, "dialog_type", "user_char") or "user_char") == "char_char"
+    if is_char_char:
+        # char-char：跳过 user 侧的 social_propagation forward（其语义是"user 声称"，
+        # 不应把 char 发言当作用户声明去建 user_lore/heard_of）。仍取 target 角色的可见边。
+        propagate_fwd_result: Dict[str, Any] = {
+            "new_edges": [],
+            "new_shadows": [],
+            "mentions_count": 0,
+            "shadow_events": [],
+            "edge_events": [],
+        }
+    else:
+        propagate_fwd_result = propagate_forward(
+            user_message=ctx.message,
+            char_entity_id=str(ctx.char_entity_id),
+            user_entity_id=str(ctx.user_entity_id),
+            user_event_id=ctx.user_event.event_id,
+            events_service=host.events,
+            data_dir=host.data_dir or None,
+            entities=host.entities,
+            current_seq=int(ctx.scene_state.get("tick") or 0),
+        )
     char_network_edges = get_visible_edges_for(
         entity_id=str(ctx.char_entity_id),
         limit=8,
@@ -606,6 +626,51 @@ def _stage_seed_entities_noop(host: _Host, ctx: ChatContext) -> Dict[str, Any]:
     return {"seeded_this_run": created}
 
 
+def _apply_char_interaction(ctx: ChatContext, orch: Any, mark: Callable[..., None]) -> None:
+    """char-char 对话的关系演化 + drives 满足（Phase 10D）。
+
+    在 ai_event 与 co_presence char_reply 之后执行；仅 dialog_type=char_char。
+    复用 relationship_stage_changed / drive_state_changed 事件，不新增事件类型。
+    """
+    from features.char_interaction.service import apply_interaction
+
+    try:
+        host = getattr(ctx, "host", None)
+        events_service = getattr(host, "events", None) if host is not None else getattr(orch, "_events", None)
+        data_dir = getattr(host, "data_dir", None) if host is not None else getattr(orch, "_data_dir", None)
+        memory_service = getattr(orch, "_memory", None)
+        scene_state = getattr(ctx, "scene_state", None) or {}
+        turn = int(scene_state.get("tick") or 0)
+
+        result = apply_interaction(
+            char_a=str(getattr(ctx, "speaker_char_entity_id", "") or ""),
+            char_b=str(getattr(ctx, "char_entity_id", "") or ""),
+            speaker_msg=str(getattr(ctx, "message", "") or ""),
+            target_reply=str(getattr(ctx, "reply", "") or ""),
+            data_dir=data_dir,
+            events_service=events_service,
+            turn=turn,
+            memory_service=memory_service,
+        )
+        mark(
+            "char_interaction",
+            applied=bool(result.get("applied")),
+            signals_hit=list(result.get("signals_hit", []) or []),
+            dominant=str(result.get("dominant", "")),
+            intimacy_delta=int(result.get("intimacy_delta", 0)),
+            trust_delta=round(float(result.get("trust_delta", 0)), 3),
+            connection_satisfaction=round(float(result.get("connection_satisfaction", 0)), 3),
+            conflict=bool(result.get("conflict")),
+            score=round(float(result.get("score", 0)), 3),
+            stage_changed=bool(result.get("stage_changed")),
+            from_stage=result.get("from_stage"),
+            to_stage=result.get("to_stage"),
+        )
+    except Exception as exc:
+        logger.exception("[char_interaction] 异常：%s", exc)
+        mark("char_interaction", applied=False, error=str(exc)[:200])
+
+
 # ============================================================
 # 默认 registry 构造
 # ============================================================
@@ -652,6 +717,8 @@ def run_chat_pipeline(orch: Any, **kwargs: Any) -> Dict[str, Any]:
         _prepare_entities_and_scene,
         _recall_memory_and_build_context,
         _run_backward_network,
+        _run_co_presence_char_reply,
+        _run_environment_sense,
         _run_proactive_recent,
         _run_world_tick,
         _write_memory_and_hostility,
@@ -684,13 +751,26 @@ def run_chat_pipeline(orch: Any, **kwargs: Any) -> Dict[str, Any]:
     ctx.thread_id = str(kwargs.get("thread_id") or "main")
     ctx.location = kwargs.get("location")
     ctx.reply_engine = kwargs.get("reply_engine")
+    # 10C-2 char-char 对话：dialog_type / speaker_char_id 由 handle_char_chat 显式传入。
+    ctx.dialog_type = str(kwargs.get("dialog_type") or "user_char")
+    ctx.speaker_char_id = str(kwargs.get("speaker_char_id") or "")
+    ctx.speaker_type = "char" if ctx.dialog_type == "char_char" else "user"
+    if ctx.dialog_type == "char_char" and not kwargs.get("session_id"):
+        ctx.session_id = f"{ctx.speaker_char_id}:{ctx.char_id}"
     # 显式触发点：调用方传入 simulate_absence_turns（>0）才模拟缺席期间的主动行为；
     # 不传（默认 0）则不触发，避免每次对话都跑。
     ctx.simulate_absence_turns = int(kwargs.get("simulate_absence_turns") or 0)
+    # 显式触发点：调用方可传 environment_override（仅当配置 allow_external_override=true 时生效，否则被 service 忽略）。
+    ctx.environment_override = kwargs.get("environment_override")
+    # Phase 11A：用户第9人入场代号（可选；缺省时用户仍显示为来访者）
+    ctx.user_codename = str(kwargs.get("user_codename") or "").strip()
 
     # ---- 阶段 1: 实体 & 场景 ----
     # simulate_absence 在 _prepare_entities_and_scene 内部、时间推进之前执行。
     _prepare_entities_and_scene(ctx, orch, mark)
+
+    # ---- environment_sense：scene 解析后、prompt 构建前推进环境感知（语义化 notes 注入 ctx） ----
+    _run_environment_sense(ctx, orch, mark)
 
     # ---- world_tick ----
     _run_world_tick(ctx, orch, mark)
@@ -706,16 +786,29 @@ def run_chat_pipeline(orch: Any, **kwargs: Any) -> Dict[str, Any]:
     _run_proactive_recent(ctx, orch, mark)
 
     # ---- FeatureRegistry 执行：forward stages ----
-    forward_registry = FeatureRegistry([
-        FeatureStage("user_lore", _stage_user_lore),
-        FeatureStage("preferences", _stage_preferences),
-        FeatureStage("plans", _stage_plans),
-        FeatureStage("co_presence", _stage_co_presence),
-        FeatureStage("item_lifecycle", _stage_item_lifecycle),
-        FeatureStage("knowledge_network", _stage_knowledge_network_fwd),
-        FeatureStage("pending_concern", _stage_pending_concern),
-        FeatureStage("drives", _stage_drives),
-    ])
+    # char-char 对话（10C-2）：针对 user 的 feature（user_lore / preferences / plans /
+    # pending_concern）全部 no-op——不读不写 user 侧数据。co_presence / drives /
+    # item_lifecycle / knowledge_network 保留（knowledge_network 的 forward 传播在
+    # _stage_knowledge_network_fwd 内部按 dialog_type 跳过 propagate，但仍取 target 可见边）。
+    if ctx.dialog_type == "char_char":
+        forward_stages = [
+            FeatureStage("co_presence", _stage_co_presence),
+            FeatureStage("item_lifecycle", _stage_item_lifecycle),
+            FeatureStage("knowledge_network", _stage_knowledge_network_fwd),
+            FeatureStage("drives", _stage_drives),
+        ]
+    else:
+        forward_stages = [
+            FeatureStage("user_lore", _stage_user_lore),
+            FeatureStage("preferences", _stage_preferences),
+            FeatureStage("plans", _stage_plans),
+            FeatureStage("co_presence", _stage_co_presence),
+            FeatureStage("item_lifecycle", _stage_item_lifecycle),
+            FeatureStage("knowledge_network", _stage_knowledge_network_fwd),
+            FeatureStage("pending_concern", _stage_pending_concern),
+            FeatureStage("drives", _stage_drives),
+        ]
+    forward_registry = FeatureRegistry(forward_stages)
     forward_registry.run(ctx.host, ctx, mark)
 
     # ---- 阶段 2: 认知更新 ----
@@ -738,6 +831,16 @@ def run_chat_pipeline(orch: Any, **kwargs: Any) -> Dict[str, Any]:
 
     # ---- knowledge_network backward ----
     _run_backward_network(ctx, mark)
+
+    # ---- co_presence：当前 char 已定稿 reply 作为公开行为，传播给同场景其他在场 char ----
+    # 必须在 ai_event 之后；与前向 user 消息传播分开，trace 复用 "co_presence"（phase=char_reply）。
+    _run_co_presence_char_reply(ctx, orch, mark)
+
+    # ---- char_interaction：char-char 对话的关系演化 + drives 满足（Phase 10D）----
+    # 仅 char-char 执行；user-char 不受影响。在 ai_event + co_presence char_reply 之后，
+    # 与 char_reply 同级（不进 forward_registry），trace 新增 "char_interaction"。
+    if ctx.dialog_type == "char_char":
+        _apply_char_interaction(ctx, orch, mark)
 
     # ---- 阶段 8: hostility + memory 写回 ----
     _write_memory_and_hostility(ctx, orch, mark)

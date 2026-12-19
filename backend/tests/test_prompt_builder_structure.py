@@ -123,3 +123,39 @@ def test_resolve_capability_tier_aliases():
 def test_recent_dialogue_falls_back_to_when_empty():
     prompt = build_v2_system_prompt(_context(recent_dialogue=""))
     assert "无最近对话" in prompt
+
+
+def _char_chat_context():
+    """char-char 对话的最小 context：target=黄景云，speaker=冷旭帆。"""
+    ctx = _context(char_id="huangjingyun", recent_dialogue="**冷旭帆**：你好\n**黄景云**：嗯。")
+    ctx["character"] = {
+        "name": "黄景云",
+        "gender": "女",
+        "entity_id": "character:huangjingyun",
+        "public_attributes": {"hostility": 20},
+    }
+    ctx["user"] = {"name": "冷旭帆"}  # 渲染层把 speaker char 放进 user 字段
+    ctx["speaker_type"] = "char"
+    ctx["dialog_type"] = "char_char"
+    ctx["speaker_char"] = {
+        "name": "冷旭帆",
+        "entity_id": "character:lengxufan",
+        "public_attributes": {"hostility": 20},
+    }
+    ctx["speaker_char_entity_id"] = "character:lengxufan"
+    return ctx
+
+
+def test_char_chat_speaker_notice_present():
+    """char-char 对话：prompt 顶部必须有说话者身份提示，明确 speaker 不是用户。"""
+    prompt = build_v2_system_prompt(_char_chat_context())
+    assert "说话者身份提示" in prompt
+    assert "冷旭帆" in prompt          # speaker char 名（占位符渲染为 speaker）
+    assert "不是用户" in prompt
+    assert prompt.startswith("【说话者身份提示】")
+
+
+def test_user_chat_no_speaker_notice():
+    """user-char 对话：prompt 不应出现 char-char 说话者提示。"""
+    prompt = build_v2_system_prompt(_context())
+    assert "说话者身份提示" not in prompt

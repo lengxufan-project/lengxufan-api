@@ -123,6 +123,46 @@ class VirtualBeingOrchestrator:
         from .chat_pipeline import run_chat_pipeline
         return run_chat_pipeline(self, **kwargs)
 
+    def handle_char_chat(
+        self,
+        *,
+        speaker_char_id: str,
+        target_char_id: str,
+        message: str,
+        session_id: Optional[str] = None,
+        thread_id: Optional[str] = None,
+        location: Optional[str] = None,
+        reply_engine: Optional[Any] = None,
+    ) -> Dict[str, Any]:
+        """10C-2：角色 A 对角色 B 说话（char-char 对话入口）。
+
+        与 handle_chat 共享底层 run_chat_pipeline，但语义是 char→char，不是 user→char：
+        - 不注入 user 相关逻辑（user_lore / preferences / plans / pending_concern 全部 no-op）；
+        - 关系 pair 用 char-char pair；行为意图按 char-char 关系阶段/职业边界判定；
+        - 事件 initiator_kind 复用 ai（不新增枚举），payload 标注 speaker_role=char /
+          dialog_type=char_char；不动 events.jsonl 字段/哈希链格式。
+        缺 speaker_char_id / target_char_id / message 任一则 400。
+        """
+        from .chat_pipeline import run_chat_pipeline
+
+        if not str(speaker_char_id or "").strip():
+            raise OrchestrationError("speaker_char_id 不能为空", 400)
+        if not str(target_char_id or "").strip():
+            raise OrchestrationError("target_char_id 不能为空", 400)
+        if not str(message or "").strip():
+            raise OrchestrationError("message 不能为空", 400)
+        return run_chat_pipeline(
+            self,
+            dialog_type="char_char",
+            speaker_char_id=str(speaker_char_id).strip(),
+            char_id=str(target_char_id).strip(),
+            message=str(message).strip(),
+            session_id=session_id,
+            thread_id=thread_id,
+            location=location,
+            reply_engine=reply_engine,
+        )
+
     def verify_integrity(self) -> bool:
         return self._events.verify_integrity()
 
@@ -582,7 +622,17 @@ class VirtualBeingOrchestrator:
         merged: Dict[str, str] = {}
         for entity_id in entity_ids:
             for field_name, value in self._entities.secret_values(entity_id).items():
-                merged[f"{entity_id}:{field_name}"] = value
+                text = str(value or "")
+                # Phase 11A：secrets 可见度分层（核心 secret_guard 逻辑不动，只在此过滤入参）。
+                # team_known: —— 团队公开事实，不进脱敏拦截；
+                # personal: / hidden: —— 去掉前缀后仍拦截；
+                # 无前缀的历史值保持原行为（拦截）。
+                if text.startswith("team_known:"):
+                    continue
+                if text.startswith(("personal:", "hidden:")):
+                    text = text.split(":", 1)[1]
+                if text:
+                    merged[f"{entity_id}:{field_name}"] = text
         return merged
 
     @staticmethod
