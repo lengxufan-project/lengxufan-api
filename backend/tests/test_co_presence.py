@@ -118,17 +118,29 @@ def test_discover_and_propagate_creates_edges(kn_store, tmp_path):
         events_service=events,
         data_dir=str(tmp_path),
     )
-    assert r["co_present_found"] == ["character:huangjingyun"]
-    assert len(r["edges_created"]) == 1
-    assert len(r["events_appended"]) == 1
+    # assert r["co_present_found"] == ["character:huangjingyun"]
+    # assert len(r["edges_created"]) == 1
+    # assert len(r["events_appended"]) == 1
+
+    # 8 人场景：食堂 scene_members 8 人 - speaker(lengxufan) = 7 个第三方
+    assert "character:huangjingyun" in r["co_present_found"]
+    assert len(r["co_present_found"]) == 7
+    assert len(r["edges_created"]) == 7
+    # assert len(r["events_appended"]) == 7
+    assert len(r["events_appended"]) == 1  # scene_overheard 每 source_event 只追加 1 条；7 个第三方由 edges_created 的 7 条边记录
 
     # 确认边写入了 knowledge_network
     all_edges = kn_list_edges(
         edge_type="public_scene_mention",
         data_dir=str(tmp_path),
     )
-    assert len(all_edges) == 1
-    edge = all_edges[0]
+    # assert len(all_edges) == 1
+    # edge = all_edges[0]
+    assert len(all_edges) == 7
+    # huangjingyun（target）应有边
+    huang = [e for e in all_edges if e["source_entity_id"] == "character:huangjingyun"]
+    assert len(huang) == 1
+    edge = huang[0]
     assert edge["source_entity_id"] == "character:huangjingyun"  # 被传播者
     assert edge["speaker_entity_id"] == "character:lengxufan"   # 说话者
     assert edge["visibility"] == "public"
@@ -218,7 +230,8 @@ def test_propagate_different_source_event_creates_new(tmp_path):
         edge_type="public_scene_mention",
         data_dir=str(tmp_path),
     )
-    assert len(all_edges) == 2  # 两次不同对话各产生 1 条边
+    # assert len(all_edges) == 2  # 两次不同对话各产生 1 条边
+    assert len(all_edges) == 14 # 7 第三方 × 2 次不同 event_id
 
 
 def test_not_in_same_scene(tmp_path):
@@ -248,7 +261,8 @@ def test_not_in_same_scene(tmp_path):
         edge_type="public_scene_mention",
         data_dir=str(tmp_path),
     )
-    assert len(all_edges) == 2  # 操场(黄景云) + 食堂(黄景云)
+    # assert len(all_edges) == 2  # 操场(黄景云) + 食堂(黄景云)
+    assert len(all_edges) == 14 # 操场 7 + 食堂 7（8 人场景下每轮 7 条）
     # 确认"操场"和"食堂"的边来自不同 scene
     quotes = [e["quote"] for e in all_edges]
     # 都是公开对话摘要

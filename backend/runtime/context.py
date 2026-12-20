@@ -28,6 +28,8 @@ class ChatContext:
     dialog_type: str = "user_char"
     # char_char 时：说话者角色 id（target 是 char_id）。
     speaker_char_id: str = ""
+    # Phase 12C：channel = public（默认，co_presence 公开传播）或 private（私聊，跳过 co_presence）。
+    channel: str = "public"
 
     # ---- 实体 & 场景 ----
     char_entity_id: str = ""

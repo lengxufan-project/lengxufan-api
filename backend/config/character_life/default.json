@@ -1,6 +1,8 @@
 {
     "version": 2,
     "preset": "neutral",
+    "wake_time": "06:30",
+    "sleep_time": "22:30",
     "duties": ["日常活动"],
     "schedule": {
         "morning": "起床",

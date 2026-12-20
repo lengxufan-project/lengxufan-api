@@ -246,6 +246,16 @@ def _stage_plans(host: _Host, ctx: ChatContext) -> Dict[str, Any]:
 def _stage_co_presence(host: _Host, ctx: ChatContext) -> Dict[str, Any]:
     from .stages import _known_character_names
 
+    # Phase 12C：private channel（私聊）不跑 co_presence 公开传播
+    if getattr(ctx, "channel", "public") != "public":
+        return {
+            "found": 0,
+            "edges_created": 0,
+            "edges_skipped_dedup": 0,
+            "events_appended": [],
+            "skipped": True,
+        }
+
     speaker_name = str((getattr(ctx, "user_view", {}) or {}).get("name") or "")
     char_name = str((getattr(ctx, "character_view", {}) or {}).get("name") or "")
     copresence_result = process_co_presence(
@@ -755,6 +765,8 @@ def run_chat_pipeline(orch: Any, **kwargs: Any) -> Dict[str, Any]:
     ctx.dialog_type = str(kwargs.get("dialog_type") or "user_char")
     ctx.speaker_char_id = str(kwargs.get("speaker_char_id") or "")
     ctx.speaker_type = "char" if ctx.dialog_type == "char_char" else "user"
+    # Phase 12C：channel = public（默认，co_presence 公开传播）或 private（私聊，跳过 co_presence）。
+    ctx.channel = str(kwargs.get("channel") or "public").strip().lower() or "public"
     if ctx.dialog_type == "char_char" and not kwargs.get("session_id"):
         ctx.session_id = f"{ctx.speaker_char_id}:{ctx.char_id}"
     # 显式触发点：调用方传入 simulate_absence_turns（>0）才模拟缺席期间的主动行为；
@@ -834,7 +846,11 @@ def run_chat_pipeline(orch: Any, **kwargs: Any) -> Dict[str, Any]:
 
     # ---- co_presence：当前 char 已定稿 reply 作为公开行为，传播给同场景其他在场 char ----
     # 必须在 ai_event 之后；与前向 user 消息传播分开，trace 复用 "co_presence"（phase=char_reply）。
-    _run_co_presence_char_reply(ctx, orch, mark)
+    # Phase 12C：仅 channel=public 时执行；private channel（私聊）跳过 co_presence 公开传播。
+    if getattr(ctx, "channel", "public") == "public":
+        _run_co_presence_char_reply(ctx, orch, mark)
+    else:
+        mark("co_presence", phase="char_reply", skipped=True, channel=getattr(ctx, "channel", "private"))
 
     # ---- char_interaction：char-char 对话的关系演化 + drives 满足（Phase 10D）----
     # 仅 char-char 执行；user-char 不受影响。在 ai_event + co_presence char_reply 之后，

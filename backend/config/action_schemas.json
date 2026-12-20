@@ -8,6 +8,7 @@
   "schemas": [
     {
       "action_key": "eat",
+      "duration_minutes": 30,
       "category": "ingestive",
       "label": "一起吃饭",
       "required_participants": ["char", "user"],
@@ -30,6 +31,7 @@
     },
     {
       "action_key": "drink",
+      "duration_minutes": 5,
       "category": "ingestive",
       "label": "一起喝东西",
       "required_participants": ["char", "user"],
@@ -52,6 +54,7 @@
     },
     {
       "action_key": "hand_hold",
+      "duration_minutes": 5,
       "category": "physical_contact",
       "label": "牵手",
       "required_participants": ["char", "user"],
@@ -75,6 +78,7 @@
     },
     {
       "action_key": "hug",
+      "duration_minutes": 3,
       "category": "physical_contact",
       "label": "拥抱",
       "required_participants": ["char", "user"],
@@ -98,6 +102,7 @@
     },
     {
       "action_key": "kiss",
+      "duration_minutes": 3,
       "category": "physical_contact",
       "label": "亲吻",
       "required_participants": ["char", "user"],
@@ -121,6 +126,7 @@
     },
     {
       "action_key": "pat_shoulder",
+      "duration_minutes": 2,
       "category": "professional_contact",
       "label": "拍肩",
       "required_participants": ["char", "user"],
@@ -143,6 +149,7 @@
     },
     {
       "action_key": "greet",
+      "duration_minutes": 1,
       "category": "social",
       "label": "打招呼",
       "required_participants": ["char", "user"],
@@ -164,6 +171,7 @@
     },
     {
       "action_key": "gift",
+      "duration_minutes": 1,
       "category": "social",
       "label": "送礼",
       "required_participants": ["char", "user"],
@@ -185,6 +193,7 @@
     },
     {
       "action_key": "confession",
+      "duration_minutes": 3,
       "category": "social",
       "label": "表白",
       "required_participants": ["char", "user"],
@@ -206,6 +215,7 @@
     },
     {
       "action_key": "invite",
+      "duration_minutes": 1,
       "category": "social",
       "label": "相约",
       "required_participants": ["char", "user"],
@@ -227,6 +237,7 @@
     },
     {
       "action_key": "apologize",
+      "duration_minutes": 2,
       "category": "social",
       "label": "道歉",
       "required_participants": ["char", "user"],
@@ -248,6 +259,7 @@
     },
     {
       "action_key": "conflict",
+      "duration_minutes": 1,
       "category": "social",
       "label": "冲突",
       "required_participants": ["char", "user"],
@@ -270,6 +282,7 @@
     },
     {
       "action_key": "professional_contact",
+      "duration_minutes": 5,
       "category": "professional_contact",
       "label": "职业接触",
       "required_participants": ["char", "user"],

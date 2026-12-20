@@ -43,6 +43,7 @@ def char_chat():
     session_id = data.get("session_id")
     thread_id = str(data.get("thread_id") or "main")
     location = data.get("location")
+    channel = str(data.get("channel") or "public").strip().lower() or "public"
 
     use_llm = data.get("use_llm")
     if use_llm is None:
@@ -68,6 +69,7 @@ def char_chat():
             thread_id=thread_id,
             location=location,
             reply_engine=reply_engine,
+            channel=channel,
         )
         return jsonify(result)
     except OrchestrationError as exc:

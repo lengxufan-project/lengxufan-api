@@ -1,6 +1,8 @@
 {
   "version": 2,
   "preset": "warm_spark",
+  "wake_time": "06:30",
+  "sleep_time": "22:30",
   "duties": ["语言情报与方言沟通", "用七种方言调节气氛", "随身医疗包急救", "学习新的语言", "做团队的开心果"],
   "schedule": {
     "morning": "起床抓自然卷的头发，用不同方言自言自语",

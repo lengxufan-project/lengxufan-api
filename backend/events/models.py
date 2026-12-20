@@ -161,6 +161,9 @@ class SceneState:
     # 在场者与可获取信息渠道；旧 scene.json 缺字段时按空列表兼容。
     present_entities: List[Dict[str, Any]] = field(default_factory=list)
     info_channels: List[str] = field(default_factory=list)
+    # world_clock 状态标记；旧 scene.json 缺字段时按 False 兼容。
+    world_started: bool = False
+    world_sleeping: bool = False
 
     def advance(self, minutes: int = 1) -> "SceneState":
         if minutes < 0:
@@ -188,6 +191,8 @@ class SceneState:
             "mainline_turns": self.mainline_turns,
             "present_entities": copy.deepcopy(list(self.present_entities)),
             "info_channels": list(self.info_channels),
+            "world_started": bool(self.world_started),
+            "world_sleeping": bool(self.world_sleeping),
         }
 
     @classmethod
@@ -206,4 +211,6 @@ class SceneState:
             mainline_turns=int(data.get("mainline_turns", 0)),
             present_entities=list(data.get("present_entities") or []),
             info_channels=[str(item) for item in (data.get("info_channels") or [])],
+            world_started=bool(data.get("world_started", False)),
+            world_sleeping=bool(data.get("world_sleeping", False)),
         )

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "enabled": true,
+  "idle_minutes": 5,
+  "sleep_speed_multiplier": 12,
+  "default_wake_time": "06:30",
+  "default_sleep_time": "22:30"
+}

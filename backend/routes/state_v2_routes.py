@@ -187,3 +187,56 @@ def update_entity_v2(entity_id):
     except Exception as exc:
         error(f"[StateV2] 实体更新异常: {exc}")
         return jsonify({"error": "内部实体更新异常"}), 500
+
+
+@state_v2_bp.route("/v2/interpretations", methods=["GET"])
+def list_interpretations_v2():
+    """内心独白读接口 —— 读 paths.V2_DATA_DIR/interpretations.jsonl。
+
+    query: entity_id（可选，过滤指定角色），limit（默认 20，最大 200）。
+    文件不存在时返回空 items，不报错；不读 secrets。
+    """
+    import json as _json
+    import os
+
+    import paths
+
+    entity_id = request.args.get("entity_id") or None
+    raw_limit = request.args.get("limit", "20")
+    try:
+        limit = int(str(raw_limit).strip())
+    except ValueError:
+        return jsonify({"error": "limit 必须是整数"}), 400
+    if limit < 1:
+        limit = 1
+    limit = min(limit, 200)
+
+    path = os.path.join(paths.V2_DATA_DIR, "interpretations.jsonl")
+    items = []
+    try:
+        if os.path.isfile(path):
+            with open(path, "r", encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = _json.loads(line)
+                    except _json.JSONDecodeError:
+                        continue
+                    if entity_id and str(rec.get("entity_id") or "") != entity_id:
+                        continue
+                    items.append(rec)
+    except Exception as exc:
+        error(f"[StateV2] interpretations 读取异常: {exc}")
+        return jsonify({"error": "内部读取异常"}), 500
+
+    # 按 created_at 降序
+    items.sort(key=lambda r: r.get("created_at") or "", reverse=True)
+    total = len(items)
+    items = items[:limit]
+    return jsonify({
+        "version": "v2",
+        "total": total,
+        "items": items,
+    })

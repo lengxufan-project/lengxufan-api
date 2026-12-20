@@ -41,6 +41,7 @@ class ActionSchema:
     action_key: str
     category: str = ""
     label: str = ""
+    duration_minutes: int = 1
     required_participants: List[str] = field(default_factory=list)
     required_resources: List[str] = field(default_factory=list)
     location_hints: List[str] = field(default_factory=list)
@@ -52,10 +53,16 @@ class ActionSchema:
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "ActionSchema":
+        try:
+            dur = int(d.get("duration_minutes", 1) or 1)
+        except (TypeError, ValueError):
+            dur = 1
+        dur = max(0, dur)
         return cls(
             action_key=str(d.get("action_key") or ""),
             category=str(d.get("category") or ""),
             label=str(d.get("label") or ""),
+            duration_minutes=dur,
             required_participants=list(d.get("required_participants") or []),
             required_resources=list(d.get("required_resources") or []),
             location_hints=list(d.get("location_hints") or []),

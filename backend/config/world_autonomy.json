@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "enabled": true,
+  "max_turns_per_session": 5,
+  "cooldown_turns": 3,
+  "connection_low_threshold": 35,
+  "curiosity_high_threshold": 70,
+  "topic_templates": {
+    "connection": ["{target}，最近怎么样？", "一起说说话？"],
+    "curiosity": ["听说{target}最近在忙的事？", "刚想到一件事，{target}"]
+  }
+}

@@ -1,6 +1,8 @@
 {
   "version": 2,
   "preset": "axis_keeper",
+  "wake_time": "06:30",
+  "sleep_time": "22:30",
   "duties": ["团队决策与战术推演", "训练场加练", "照顾队友感受与状态", "复盘任务数据", "维护团队默契"],
   "schedule": {
     "morning": "起床洗漱，整理浅色系衣物，先确认队友都在",

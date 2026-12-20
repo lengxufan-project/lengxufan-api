@@ -69,6 +69,10 @@ class EventService:
     def scene(self) -> SceneState:
         return self._repository.load_scene()
 
+    def save_scene(self, scene: SceneState) -> None:
+        """持久化 SceneState（供 world_clock 等模块修改 world_started/world_sleeping 等字段后保存）。"""
+        self._repository.save_scene(scene)
+
     def scene_snapshot(self) -> Dict[str, Any]:
         return self.scene().to_dict()
 

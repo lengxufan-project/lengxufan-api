@@ -281,6 +281,10 @@ def discover_and_propagate(
         cfg=cfg,
         present_entities=present_entities,
     )
+    # 排除 speaker 自身（避免"自己听到自己说话"的自环边）
+    if speaker_entity_id:
+        speaker_s = str(speaker_entity_id)
+        co_present = [eid for eid in co_present if eid != speaker_s]
 
     if not co_present:
         return {

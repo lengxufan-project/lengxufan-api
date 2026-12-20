@@ -26,6 +26,11 @@
     "pending_concern_resolved",
     "drive_state_changed",
     "social_context_changed",
-    "env_changed"
+    "env_changed",
+    "world_started",
+    "world_stopped",
+    "character_woke_up",
+    "character_fell_asleep",
+    "world_autonomy_decision"
   ]
 }

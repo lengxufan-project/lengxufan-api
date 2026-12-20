@@ -206,6 +206,25 @@ def run_action(
 
     note = schema.render_allowed_template or f"执行了{schema.label or action_key}"
 
+    # --- world_clock tick：duration_minutes > 0 时推进叙事时间 ---
+    duration = int(getattr(schema, "duration_minutes", 1) or 1)
+    if duration > 0:
+        scene_state = ctx.get("scene_state")
+        if scene_state is not None:
+            try:
+                from features.world_clock import tick as world_clock_tick
+                char_life_map = ctx.get("char_life_map")
+                world_clock_tick(
+                    scene_state,
+                    minutes=duration,
+                    events_service=events_service,
+                    char_life_map=char_life_map,
+                    thread_id=str(ctx.get("thread_id") or "main"),
+                    source=f"action:{action_key}",
+                )
+            except Exception as exc:
+                warnings.append(f"world_clock_tick_failed:{exc}")
+
     return {
         "action_key": action_key,
         "allowed": True,

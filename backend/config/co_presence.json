@@ -6,11 +6,47 @@
   "confidence": 0.35,
   "confidence_bump": 0.1,
   "dedup_by_source_event": true,
-  "max_edges_per_propagation": 5,
+  "max_edges_per_propagation": 10,
   "scene_members": {
-    "食堂": ["character:huangjingyun"],
-    "307室": ["character:yeqingci"],
-    "图书馆": ["character:huangjingyun", "character:yeqingci"],
-    "操场": ["character:huangjingyun"]
+    "食堂": [
+      "character:lengxufan",
+      "character:huangjingyun",
+      "character:luhuawang",
+      "character:luhuaxi",
+      "character:qinhuxi",
+      "character:ranzhaoran",
+      "character:xiangyunzhou",
+      "character:yeqingci"
+    ],
+    "307室": [
+      "character:lengxufan",
+      "character:huangjingyun",
+      "character:luhuawang",
+      "character:luhuaxi",
+      "character:qinhuxi",
+      "character:ranzhaoran",
+      "character:xiangyunzhou",
+      "character:yeqingci"
+    ],
+    "图书馆": [
+      "character:lengxufan",
+      "character:huangjingyun",
+      "character:luhuawang",
+      "character:luhuaxi",
+      "character:qinhuxi",
+      "character:ranzhaoran",
+      "character:xiangyunzhou",
+      "character:yeqingci"
+    ],
+    "操场": [
+      "character:lengxufan",
+      "character:huangjingyun",
+      "character:luhuawang",
+      "character:luhuaxi",
+      "character:qinhuxi",
+      "character:ranzhaoran",
+      "character:xiangyunzhou",
+      "character:yeqingci"
+    ]
   }
 }

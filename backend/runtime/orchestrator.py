@@ -133,6 +133,7 @@ class VirtualBeingOrchestrator:
         thread_id: Optional[str] = None,
         location: Optional[str] = None,
         reply_engine: Optional[Any] = None,
+        channel: str = "public",
     ) -> Dict[str, Any]:
         """10C-2：角色 A 对角色 B 说话（char-char 对话入口）。
 
@@ -141,6 +142,7 @@ class VirtualBeingOrchestrator:
         - 关系 pair 用 char-char pair；行为意图按 char-char 关系阶段/职业边界判定；
         - 事件 initiator_kind 复用 ai（不新增枚举），payload 标注 speaker_role=char /
           dialog_type=char_char；不动 events.jsonl 字段/哈希链格式。
+        - channel（Phase 12C）：public（默认，co_presence 公开传播）或 private（私聊，跳过 co_presence）。
         缺 speaker_char_id / target_char_id / message 任一则 400。
         """
         from .chat_pipeline import run_chat_pipeline
@@ -161,6 +163,7 @@ class VirtualBeingOrchestrator:
             thread_id=thread_id,
             location=location,
             reply_engine=reply_engine,
+            channel=str(channel or "public").strip().lower() or "public",
         )
 
     def verify_integrity(self) -> bool:

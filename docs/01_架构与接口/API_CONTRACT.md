@@ -2922,3 +2922,23 @@ POST /api/v2/chat
    - 响应结构：`orchestrator.py` 的 `handle_chat` 返回字典（`version` / `reply` / `secret_blocked` / `events` / `cognition` / `memory` / `scene` / `trace`）
    - 子结构序列化：`events/models.py` 的 `EventRecord.to_dict()`、`cognition/models.py` 的 `Belief.to_dict()`、`memory/service.py` 的召回输出
    - 注意：`events` 是对象 `{user, ai}`（非数组）；`secret_blocked` 由 `orchestrator.py` 的 `secret_guard` 阶段产出；v2 不支持流式
+
+
+
+
+
+## /api/v2/world/*（Phase 12A/B）
+
+| 方法 | 路径                       | 说明                                                         |
+| ---- | -------------------------- | ------------------------------------------------------------ |
+| POST | /api/v2/world/start        | 开始世界（world_started=true，已过 wake_time 者 awake）      |
+| POST | /api/v2/world/stop         | 结束（world_sleeping=true，全员睡）                          |
+| POST | /api/v2/world/tick         | 推进时间；body: {minutes?: int, source?: "idle"\|"action"}；返回含 autonomy 字段（12B） |
+| GET  | /api/v2/world/state        | 当前 narrative_time / world_started / world_sleeping / 8 人 awake/sleeping |
+| POST | /api/v2/world/autonomy/run | 手动触发自主决策（12B 调试用）                               |
+
+## /api/v2/char_chat（Phase 10C-2 / 12C）
+
+| 方法 | 路径              | 说明                                                         |
+| ---- | ----------------- | ------------------------------------------------------------ |
+| POST | /api/v2/char_chat | char-char 对话。body: {speaker_char_id, target_char_id, message, location?, channel?="public"\|"private"}。private 时不走 co_presence 公开传播 |

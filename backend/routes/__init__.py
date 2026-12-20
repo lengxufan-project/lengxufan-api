@@ -12,6 +12,7 @@ from .import_routes import import_bp
 from .rules_routes import rules_bp
 from .matrix_routes import matrix_bp
 from .world_routes import world_bp
+from .world_clock_routes import world_clock_bp
 # [V1 已归档] from .history_routes import history_bp
 # [V1 已归档] from .character_routes import char_bp
 # [V1 已归档] from .notification_routes import notif_bp
@@ -31,6 +32,7 @@ def register_routes(app):
     app.register_blueprint(import_bp, url_prefix='/api')
     app.register_blueprint(matrix_bp, url_prefix='/api')
     app.register_blueprint(world_bp, url_prefix='/api')
+    app.register_blueprint(world_clock_bp, url_prefix='/api')
     # [V1 已归档] app.register_blueprint(history_bp, url_prefix='/api')
     # [V1 已归档] app.register_blueprint(char_bp, url_prefix='/api')
     # [V1 已归档] app.register_blueprint(notif_bp, url_prefix='/api')
