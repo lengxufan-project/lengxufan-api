@@ -1,78 +1,88 @@
-> 当前阶段：Phase 12B 完成（686 passed），12C/12D 进行中
-
 # 项目文档索引
 
-> 2026-12-12 重构后索引。文档按「核心指南 / 架构说明 / 工程报告 / 操作手册 / 历史归档」分组。
-> 如需了解 V1 → V2 迁移全貌，请从 **V2_ARCHITECTURE.md** 起步，再对照 **00_项目总览与修改指南.md**。
+> 对齐基准：2026-12-21，V2 微内核，后端回归 **694 passed**。
+> 阅读顺序：项目总览 → V2 架构 → API 契约 → 数据文件说明。标记为“权威”的文档描述当前代码；“历史”仅供溯源。
 
----
+## 00 · 核心指南
 
-## 一、核心指南（必读）
+| 文档 | 状态 | 一句话摘要 |
+|---|---|---|
+| [00_项目总览与修改指南.md](00_核心指南/00_项目总览与修改指南.md) | 当前权威 | 汇总当前目录职责、34 个 feature、统一数据树、修改入口和 694 项测试基线。 |
+| [01_项目用途与目标说明.md](00_核心指南/01_项目用途与目标说明.md) | 当前权威 | 说明 AI 角色世界模拟引擎的长期愿景及 12A–12D 后的完成度。 |
+| [02_前端页面与逻辑咬合清单.md](00_核心指南/02_前端页面与逻辑咬合清单.md) | 当前权威 | 明确旧前端不再是验收基线，并列出当前最小 API 观测面。 |
+| [03_后端接口与推演逻辑说明.md](00_核心指南/03_后端接口与推演逻辑说明.md) | 当前权威 | 解释 runtime 装配、ChatPipeline 阶段、角色间对话和世界自主推进。 |
+| [04_数据文件结构与变动影响.md](00_核心指南/04_数据文件结构与变动影响.md) | 当前权威 | 区分配置文件、当前已有的 16 份运行时文件及按需创建的状态文件。 |
+| [05_文件夹构件说明.md](00_核心指南/05_文件夹构件说明.md) | 当前权威 | 逐项目录说明职责，并为每个 feature 给出一句话定义。 |
+| [99_即时叙事与开发方向.md](00_核心指南/99_即时叙事与开发方向.md) | 当前权威 | 记录 12A–12D 已完成能力和前端、公网、博客、SOP 等待办。 |
+
+## 01 · 架构与接口
+
+| 文档 | 状态 | 一句话摘要 |
+|---|---|---|
+| [V2_ARCHITECTURE.md](01_架构与接口/V2_ARCHITECTURE.md) | 当前权威 | 描述四域、runtime 装配、FeatureRegistry/Stages 和各功能接入方式。 |
+| [BACKEND_MAP.md](01_架构与接口/BACKEND_MAP.md) | 当前权威 | 按当前 Flask 注册与运行时依赖说明 backend/ 的真实目录地图。 |
+| [API_CONTRACT.md](01_架构与接口/API_CONTRACT.md) | 当前权威 | 按已注册蓝图列出 44 个 API 的方法、参数、响应要点和边界。 |
+| [ADD_NEW_CHARACTER.md](01_架构与接口/ADD_NEW_CHARACTER.md) | 当前权威 | 给出从角色配置、种子、提示词到共场、关系和测试的新增角色流程。 |
+| [PROJECT_GUIDE.md](01_架构与接口/PROJECT_GUIDE.md) | 当前操作入口 | 保留启动、验证、排错的最短操作步骤，详细规则链接到权威文档。 |
+
+## 02 · 模块地图
+
+| 文档 | 状态 | 一句话摘要 |
+|---|---|---|
+| [TOOLS_MAP.md](02_模块地图/TOOLS_MAP.md) | 当前状态 | 如实盘点少量开发脚本，并标明多数仍面向 V1、需先核实入口。 |
+| [GODOT_MAP.md](02_模块地图/GODOT_MAP.md) | 骨架 / 未验证 | 说明 Godot 目录仅为集成骨架，不代表已有可运行客户端。 |
+| [SDK_MAP.md](02_模块地图/SDK_MAP.md) | 骨架 / 未验证 | 说明 SDK 的现有边界、历史残留和未验证的独立分发状态。 |
+| [WORKBENCH_ARCH.md](02_模块地图/WORKBENCH_ARCH.md) | 当前状态 | 简述独立 Markdown 工作台及它与 Flask V2 权威数据树的边界。 |
+
+## 03 · 工程与报告
+
+| 文档 | 状态 | 一句话摘要 |
+|---|---|---|
+| [BUILD.md](03_工程与报告/BUILD.md) | 当前权威 | 给出后端、可选前端和测试的实际构建/启动命令及产物边界。 |
+| [TROUBLESHOOTING.md](03_工程与报告/TROUBLESHOOTING.md) | 当前权威 | 汇总 PowerShell 中文编码、旧运行时污染、重启、路由前缀和测试断言问题。 |
+| [ENGINEERING_STATUS_REPORT.md](03_工程与报告/ENGINEERING_STATUS_REPORT.md) | 当前状态 | 汇总 12A–12D、44 个 API、34 个 feature 和 694 passed 的工程现状。 |
+| [SYSTEM_AUDIT_REPORT.md](03_工程与报告/SYSTEM_AUDIT_REPORT.md) | 当前状态 | 记录本次只读审计的范围、已核实事实、限制与技术债。 |
+
+## 04 · 开发日记
+
+| 文档/目录 | 状态 | 一句话摘要 |
+|---|---|---|
+| [2026-12-21.md](04_开发日记/2026-12-21.md) | 当前记录 | 记录 12A–12D、后期修复收尾及 694 passed 验证结果。 |
+| [2026-12-20.md](04_开发日记/2026-12-20.md) | 历史日记 | 保留当日原始开发事实，不回写覆盖。 |
+| [INDEX.md](04_开发日记/INDEX.md) | 历史索引 | 旧日记索引原样保留；最新记录以本文档入口为准。 |
+| `04_开发日记/2026-08-31.md` 至 `2026-10-07.md` | 历史日记 | 逐日保留早期 V1/V2 迁移与开发过程，不用于判断当前行为。 |
+| [_facts/facts_v1.md](04_开发日记/_facts/facts_v1.md) | 历史事实 | 保存 V1 阶段事实记录，仅作溯源。 |
+
+## 原始素材与状态快照
+
+| 路径 | 状态 | 说明 |
+|---|---|---|
+| `QYC_暗黑文/` | 原始创作素材 | 小说、人物、世界观与游戏化资料原样保留，不是代码架构权威。 |
+| `_status/` | 受保护快照 | 保存历史状态快照；本次文档整理未修改。 |
+
+## _legacy · 历史归档
+
+> 归档采用移动而非删除。以下文档可能描述 V1、旧 HTML 前端、旧双数据树或尚未实施的设计，**新开发不要据此修改代码**。
 
 | 文档 | 一句话摘要 |
 |---|---|
-| [V2_ARCHITECTURE.md](V2_ARCHITECTURE.md) | **V2 微内核架构总览**：四域模块（实体/认知/事件/记忆）+ 编排器 + 路由的目录结构与职责边界 |
-| [00_项目总览与修改指南.md](00_项目总览与修改指南.md) | 项目骨架全景与修改前必读：顶层目录职责、双数据树、workbench 独立工具定位 |
-| [01_项目用途与目标说明.md](01_项目用途与目标说明.md) | 一句话定位 + 三种消费形态（互动叙事 / 世界观生产 / 游戏 NPC）+ 核心理念 |
-
-## 二、项目文档（_项目文档/ 原址归集）
-
-| 文档 | 一句话摘要 |
-|---|---|
-| [02_前端页面与逻辑咬合清单.md](02_前端页面与逻辑咬合清单.md) | 前端 feature 与后端路由的 1:1 对照表：哪个页面调哪个 API |
-| [03_后端接口与推演逻辑说明.md](03_后端接口与推演逻辑说明.md) | Flask 路由 /api/* 全量清单 + V1 / V2 两套推演链路差异 |
-| [04_数据文件结构与变动影响.md](04_数据文件结构与变动影响.md) | 四域 JSON 字段定义 + 写入者 + 变更影响 + 数据双树（运行时 vs 迁移）说明 |
-| [05_文件夹构件说明.md](05_文件夹构件说明.md) | backend / frontend / workbench / tools 目录逐目录职责拆解 |
-| [99_即时叙事与开发方向.md](99_即时叙事与开发方向.md) | 开发节奏记录 + 近期迭代方向备忘 |
-
-## 三、架构说明
-
-| 文档 | 一句话摘要 |
-|---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | 早期架构草图（与 V2 已不完全一致，读时以 V2_ARCHITECTURE 为准） |
-| [BACKEND_MAP.md](BACKEND_MAP.md) | backend/ 目录逐文件职责地图：每个模块做什么、谁依赖谁 |
-| [WORLD_ENGINE_ARCHITECTURE.md](WORLD_ENGINE_ARCHITECTURE.md) | 世界引擎底层规则体系（规则引擎 / 理念矩阵 / MD 双向同步） |
-| [WORKBENCH_ARCH.md](WORKBENCH_ARCH.md) | workbench/ 本地 Markdown 工作台架构：Vite + TS + IndexedDB 三态编辑器 |
-| [building-ai-npc-hybrid-architecture.md](building-ai-npc-hybrid-architecture.md) | AI NPC 混合架构理念：规则兜底 + LLM 措辞的"代码管里子，AI 管面子"设计 |
-
-## 四、工程报告
-
-| 文档 | 一句话摘要 |
-|---|---|
-| [ENGINEERING_STATUS_REPORT.md](ENGINEERING_STATUS_REPORT.md) | 工程状态报告：V1/V2 链路现状 + 待办 + 技术债清单 |
-| [SYSTEM_AUDIT_REPORT.md](SYSTEM_AUDIT_REPORT.md) | 系统审计报告：模块依赖图 + 循环依赖 + 静态扫描结果 |
-| [NIGHT_BACKEND_REPORT.md](NIGHT_BACKEND_REPORT.md) | 夜班后端开发记录（2026-11-03）：具体改了哪些文件 |
-| [NIGHT_SHIFT_REPORT.md](NIGHT_SHIFT_REPORT.md) | 夜班总体报告：前后端联动问题 + 修复记录 |
-| [CHAT_E2E_FIX.md](CHAT_E2E_FIX.md) | Chat 端到端修复记录：V1 chat_api → V2 chat_v2_routes 的迁移细节 |
-| [_NightRun_ErrorLog.md](_NightRun_ErrorLog.md) | 夜班报错速查：V1/V2 混跑期的典型错误与解决方案 |
-
-## 五、操作手册
-
-| 文档 | 一句话摘要 |
-|---|---|
-| [PROJECT_GUIDE.md](PROJECT_GUIDE.md) | 项目入门指南：从 clone 到跑通全链路的 step-by-step |
-| [API_CONTRACT.md](API_CONTRACT.md) | API 契约书：所有 /api/* 端点的 request/response schema |
-| [BUILD.md](BUILD.md) | 构建说明：前后端 build + SDK 打包 + Godot 集成 |
-| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | 常见错误排查清单：端口占用 / 数据库锁 / ChromaDB 初始化 |
-| [ADD_NEW_CHARACTER.md](ADD_NEW_CHARACTER.md) | 添加新角色 step-by-step：从 MD 档案到前端聊天框可见 |
-
-## 六、历史归档（_legacy/）
-
-> 旧时代文档，描述 V1 架构或已废弃的前端。仅供溯源，**新开发不要参照**。
-
-| 文档 | 说明 |
-|---|---|
-| PROJECT_MAP.md | 旧版项目地图（描述 frontend_old/） |
-| PROJECT_OVERVIEW.md | 旧版项目总览（V1 时代） |
-| DOCS_INDEX.md | 旧版 docs 索引（已被本文件取代） |
-| DOCS_MAP.md | 旧版 docs 地图 |
-| frontend/docs/ARCHITECTURE.md | 旧前端架构文档（HTML/CSS/JS 时代） |
-| frontend/docs/ARCHITECTURE_GUIDE.md | 旧前端架构指南 |
-
----
-
-## 已知偏差（文档描述与当前工作区不一致）
-
-- `00_项目总览` 提到的 `data/source/worldview/_Old_Draft` 200 篇 MD 档案：**当前工作区不存在**。迁移未执行或数据未入库。
-- `sdk/lengxufan_engine/` 仍包含 V1 残留（event_bus / world_state），但 SDK 独立打包不阻塞主链路。
-- Godot 场景骨架（`godot/scenes/Room.tscn` / `scripts/`）仅为最小验证集，未接入运行时。
+| [PROJECT_MAP.md](_legacy/PROJECT_MAP.md) | 旧项目地图，含已失效的前端与目录描述。 |
+| [PROJECT_OVERVIEW.md](_legacy/PROJECT_OVERVIEW.md) | V1 时代项目总览。 |
+| [DOCS_INDEX.md](_legacy/DOCS_INDEX.md) | 已被本文件取代的旧文档索引。 |
+| [DOCS_MAP.md](_legacy/DOCS_MAP.md) | 旧文档关系图。 |
+| [ARCHITECTURE.md](_legacy/ARCHITECTURE.md) | 旧前端/早期架构说明。 |
+| [ARCHITECTURE_GUIDE.md](_legacy/ARCHITECTURE_GUIDE.md) | 旧前端架构指南。 |
+| [FRONTEND_MAP.md](_legacy/FRONTEND_MAP.md) | 旧 HTML 前端文件地图。 |
+| [FRONTEND_FILES.md](_legacy/FRONTEND_FILES.md) | 旧 HTML 前端构件清单。 |
+| [_NightRun_ErrorLog.md](_legacy/_NightRun_ErrorLog.md) | V1/V2 混跑时期的夜班报错记录。 |
+| [ARCHITECTURE_EARLY.md](_legacy/ARCHITECTURE_EARLY.md) | 早期后端架构草图，已由 V2_ARCHITECTURE 取代。 |
+| [WORLD_ENGINE_ARCHITECTURE.md](_legacy/WORLD_ENGINE_ARCHITECTURE.md) | 旧规则引擎与理念矩阵方案，非当前微内核总图。 |
+| [DATA_MAP.md](_legacy/DATA_MAP.md) | 旧双数据树与数据文件地图。 |
+| [building-ai-npc-hybrid-architecture.md](_legacy/building-ai-npc-hybrid-architecture.md) | AI NPC 混合架构理念稿，保留作设计背景。 |
+| [NIGHT_BACKEND_REPORT.md](_legacy/NIGHT_BACKEND_REPORT.md) | 2026-11-03 夜班后端改动记录。 |
+| [NIGHT_SHIFT_REPORT.md](_legacy/NIGHT_SHIFT_REPORT.md) | 历史前后端联动修复报告。 |
+| [CHAT_E2E_FIX.md](_legacy/CHAT_E2E_FIX.md) | V1 chat_api 向 V2 路由迁移的阶段性修复记录。 |
+| [UX问题诊断报告.md](_legacy/UX问题诊断报告.md) | 旧前端体验诊断，不描述当前验收面。 |
+| [test_report_100.md](_legacy/test_report_100.md) | 100 项测试时期的历史报告，已被 694 passed 基线取代。 |
+| [SDK_MANUAL_LEGACY.md](_legacy/SDK_MANUAL_LEGACY.md) | 旧 SDK 手册副本，当前 SDK 状态以 SDK_MAP 为准。 |
+| [WORKBENCH_ARCH_DESIGN.md](_legacy/WORKBENCH_ARCH_DESIGN.md) | 工作台原始设计预案；当前状态看 02_模块地图/WORKBENCH_ARCH。 |

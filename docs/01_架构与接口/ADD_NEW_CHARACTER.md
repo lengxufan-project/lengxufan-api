@@ -1,287 +1,149 @@
-# 如何添加一个新角色
+# ADD_NEW_CHARACTER · 新增角色流程
 
-## 1. 创建角色目录
-在 `characters/` 下新建文件夹，例如 `characters/yeqingci/`，并在其中创建 `data/` 子目录。
+> 当前流程以 `backend/config/`、runtime seed 和 V2 测试为准。旧 `backend/characters/roster.py`、`character.json` 和前端自动出现角色按钮的描述已归档。
 
-## 2. 准备数据文件
-复制现有角色（如 `characters/lengxufan/data/`）的所有 `.py` 文件到新角色 `data/`，然后逐个修改内容：
-- `persona.py`：新角色的名字、性格、System Prompt
-- `autobiographical.py`：背景故事
-- `event_templates.py`：随机事件
-- `fallback_actions.py`：动作库
-- `feeling_translations.py`：情绪翻译
-- `intent_templates.py`：主动意愿
-- `memory_rules.py`：记忆规则
-- `milestones.py`：关系里程碑
-- `monologue_styles.py`：独白模板
-- `relationship_stages.py`：关系阶段
-- `scene_templates.py`：场景描写（可共用）
-- `scheduled_memories.py`：定时解锁记忆
-- `trust_rules.py`：信任规则（黄景云可留空）
-- `context_patterns.py`：意图分类规则（可共用）
+## 1. 先确定角色 ID
 
-## 3. 创建角色包标识
-在新角色目录下创建 `__init__.py`，内容为角色名注释。
+使用稳定的小写 ASCII ID，例如 `new_character`：
 
-## 4. 注册角色
-打开 `characters/__init__.py`，确认 `CharacterRegistry.load_all()` 会自动扫描 `characters/` 下的目录。无需手动添加，只要目录结构正确即可。
+- 实体 ID：`character:new_character`
+- 生活卡：`backend/config/character_life/new_character.json`
+- 角色提示词：`backend/config/prompts/characters/new_character.md`
+- API 的 `char_id`：`new_character`
 
-## 5. 测试
-重启 Flask，访问 `/api/characters` 查看新角色是否出现。  
-或运行 CLI：`python run.py --cli`，用新角色 ID 进行对话。
+实体 ID、文件名、共场成员和关系配置必须使用同一 ID。角色显示名放在 JSON 的 `name`，不要用中文显示名代替内部 ID。
 
-## 6. 前端角色按钮
-在 `frontend/index.html` 和 `demo.html` 的底部角色按钮区，复制现有按钮代码，将 `onclick="switchChar('新id')"` 和显示名称改为新角色。同时更新角色立绘占位符。
+## 2. 添加 character_life 生活卡
 
----
+新建 `backend/config/character_life/<char_id>.json`，至少按现有角色生活卡结构核对：
 
-**注意**：  
-- 数据文件只包含数据，不要写函数（除了已约定的纯辅助函数）。  
-- 修改后需确保 `CharacterRegistry.load_all()` 能正确加载，如报错检查文件路径。
+- `duties`、`schedule`、`goals`
+- `resource_constraints`、`info_boundaries`
+- `relationship_stage_defaults`
+- `personality_type`、`dependency_level`
+- `objective_triggers`、`subjective_impulses`
+- `restraint_style`、`life_cost`、`cooldown_baseline`
+- 可选 `preset` 与 `expression_profile`
 
+加载器会先合并 `_presets.json` 中相应 preset 的 `expression_profile`，再用角色字段覆盖。专属文件缺失会回退 `default.json`，但新增角色不应把“能回退”当成“已完成人设”。
 
+生活卡是只读配置，不写运行时状态，也不读取 secrets。
 
-# ==数据提取模板：==
+## 3. 加入 seed_entities.json
 
-# 角色：
+在 `backend/config/seed_entities.json` 数组中新增实体，字段与现有角色保持一致：
 
-## 一、先回答你的疑虑
+| 字段 | 要求 |
+|---|---|
+| `entity_id` | `character:<char_id>`，全局唯一 |
+| `entity_type` | `character` |
+| `name`、`gender` | 公开显示信息 |
+| `identity_core` | 身份核心；不得出现在公开视图 |
+| `secrets` | 仅放确需保密的内容，按现有分级格式 |
+| `public_attributes` | 可进入公开档案和受控 prompt 的属性 |
+| `metadata` | 来源等内部元数据 |
 
-**这个模板可以承载一个现实的人，但确实还不够全。**  
-比如现实的人还有“教育背景”“经济状况”“社交账号”“决策模式”“信仰”等，这些在之前的模板里没有。现在补进去。
+`seed_entities` 在 orchestrator 构建后的 `seed_defaults()` 中加载。使用**全新临时数据目录**验证首次 seed；已有运行时目录不会因为修改配置就自动重写成全新世界。
 
-**注释一定要保留。** 这次每个字段后都加注释，方便你自己看。
+当前种子包含 8 个 AI、`user:demo` 和 `item:plastic_knife`。新增角色时应明确是在扩展这套 QYC 世界，还是另建独立种子/数据目录，避免把不同作品混进同一默认世界。
 
-**文件命名用角色名拼音。**  
-比如冷旭帆 → `lengxufan`，黄景云 → `huangjingyun`。  
-最终文件路径统一为：
+## 4. 添加角色提示词片段
 
-```
-data/source/characters/<角色拼音>/actor.json
-```
+新建 `backend/config/prompts/characters/<char_id>.md`，写该角色稳定的说话风格和动作倾向。
 
-这样以后找关联文件、分文件夹都很清楚。
+当前加载顺序：
 
----
+1. `characters/<char_id>.md`
+2. `characters/default.md`
+3. 代码内置最小角色片段
 
-## 二、角色面板提取指令（完整版，带注释，可直接复制）
+当前目录实际只有 `default.md`、`lengxufan.md`、`huangjingyun.md`，其他 6 人依靠 default/内置回退。不要宣称已有 8 份独立提示词。
 
-```
-你现在是我的叙事数据提取器。我会给你已经了解过的素材。你的任务是把素材中关于“角色”的全部信息提取出来，按下面的 JSON 模板输出。
+系统模板为 `backend/config/prompts/v2_system.md`。角色片段只负责人设表达，不应把运行时身体、记忆、关系或秘密硬编码进去。
 
-【总原则】
-1. 只输出 JSON，不要输出解释、分析、故事
-2. 模板里每个字段都必须出现，即使素材里没有，也用 null 或空字符串/空数组占位
-3. 不要自己编造素材里不存在的内容
-4. 素材里同一个信息有多个版本时，在该字段后加 "_note" 说明差异
-5. 所有动态数值字段，标清范围（如 0-100）
+## 5. 配置共场与场景
 
-【角色提取维度（必须全部覆盖）】
-基础信息、外貌、生理、心理、情感、社会、能力、所有物、语言、价值观、时间感、背景、教育、经济、信仰、决策模式、记忆、行为模式、关系
+### 5.1 `co_presence.json`
 
-【JSON 模板】
+把 `character:<char_id>` 加入需要公开传播的 `scene_members` 列表。当前配置了：
 
-{
-  "id": "",                              # 角色唯一ID，英文小写，用角色名拼音，如 "lengxufan"
-  "name": "",                            # 角色名，中文
-  "code_name": "",                       # 代号，如"冰刃"，没有则 null
-  "gender": "",                          # 性别：男/女/其他
-  "age": null,                           # 年龄，数字
-  "birthday": "",                        # 生日，格式如"2月20日"
+- `307室`
+- `食堂`
+- `图书馆`
+- `操场`
 
-  "appearance": {                        # 外貌特征
-    "height": "",                        # 身高
-    "hair": "",                          # 发型/发色
-    "eyes": "",                          # 眼睛
-    "face": "",                          # 面部特征（如眼尾红痣）
-    "body": "",                          # 体型
-    "dress": "",                         # 日常穿着
-    "accessories": [],                   # 配饰（耳钉、眼镜、护腕等）
-    "distinguishing_marks": []           # 身体印记：疤、痣、纹身等
-  },
+8 个现有 AI 均在上述成员列表中。未加入列表的角色不会被该配置视为同场公开传播成员。
 
-  "physiology": {                        # 生理维度
-    "sleep_habit": "",                   # 作息习惯
-    "pain_history": [],                  # 疼痛史
-    "allergies": [],                     # 过敏
-    "habitual_actions": [],              # 习惯性动作（摩挲护腕、转手腕等）
-    "stamina_base": 0,                   # 基础体力 0-100
-    "health_status": ""                  # 健康状态
-  },
+### 5.2 `scenes.json`
 
-  "psychology": {                        # 心理维度
-    "traits": [],                        # 核心性格标签
-    "mbti": "",                          # MBTI，没有则 null
-    "fears": [],                         # 恐惧/禁忌
-    "desires": [],                       # 渴望/追求
-    "contradictions": []                 # 性格矛盾
-  },
+若新增角色只进入已有场景，核对地点资料即可；若新增地点，再补充场景定义。`scenes.json` 是静态地点资料，`co_presence.json` 的 `scene_members` 是公开同场成员，两者不能只改一个就假定所有传播语义都已更新。
 
-  "emotion_system": {                    # 情感维度
-    "triggers": [],                      # 情绪触发点
-    "crash_threshold": "",               # 崩溃阈值
-    "attachment_style": "",              # 依恋类型
-    "emotional_expression": ""           # 情绪表达方式
-  },
+## 6. 配置初始关系
 
-  "social": {                            # 社会维度
-    "circle": [],                        # 社交圈层
-    "group_position": "",                # 群体位置
-    "network_strength": {},              # 关系网络强度，如 {"冷旭帆": 0.8}
-    "social_accounts": []                # 社交账号/平台身份（如果角色有）
-  },
+编辑 `backend/config/qyc_initial_relations.json`：
 
-  "abilities": {                         # 能力维度
-    "skills": [],                        # 技能/特长
-    "weaknesses": [],                    # 弱点
-    "failure_modes": []                  # 失败模式
-  },
+1. 若属于曲像艺偶团队，把 `character:<char_id>` 加入 `team_members`。
+2. 核对 `team_default` 是否适用于新角色。
+3. 如需特殊软肋/亲密 pair，加入 `soft_pairs`。
+4. 核对 `onboarding_user`，当前默认用户为 `user:demo`。
 
-  "possessions": {                       # 所有物维度
-    "exclusive_items": [],               # 专属物品
-    "meaningful_items": []               # 有意义的物品（记忆载体）
-  },
+初始化顺序：特殊 soft pairs → 团队成员两两组合 → 用户入场 pair。当前 8 人世界是 C(8,2)=28 个团队 pair，加 8 个用户 pair；增加成员后组合数应按新成员列表重新计算，不要继续写死 28+8。
 
-  "language_system": {                   # 语言维度
-    "catchphrases": [],                  # 口头禅
-    "sentence_pattern": "",              # 句式特点
-    "tone": "",                          # 语气
-    "silence_habit": "",                 # 沉默习惯（如"常以'嗯'回应"）
-    "laugh_style": "",                   # 笑声特点
-    "scene_specific_language": {}        # 特定场景用语，如 {"训练场": "..."}
-  },
+`qyc_seed` 只创建缺失 pair：**幂等、不覆盖已有运行时关系、不写 events.jsonl**。因此：
 
-  "values": {                            # 价值观维度
-    "core_beliefs": [],                  # 核心信念
-    "bottom_lines": [],                  # 底线
-    "principle_conflicts": []            # 原则冲突
-  },
+- 全新临时目录可验证完整初始关系。
+- 已有目录再次 seed 只能补缺失 pair，不能用于测试“覆盖已有关系”。
+- 若新角色不属于 QYC 团队，不要盲目加入这份配置，应为对应世界建立独立初始化策略。
 
-  "time_sense": {                        # 时间感维度
-    "attitude_to_time": "",              # 对时间的态度
-    "punctuality": "",                   # 守时/迟到倾向
-    "time_related_habits": []            # 与时间相关的习惯
-  },
+## 7. 检查仍含角色名单的代码入口
 
-  "background": {                        # 背景经历
-    "family": {                          # 家庭
-      "parents": [],                     # 父母信息
-      "siblings": [],                    # 兄弟姐妹
-      "family_status": ""                # 家庭状态
-    },
-    "growth": [],                        # 成长经历，按时间
-    "traumas": [],                       # 重大创伤
-    "key_events": [],                    # 关键事件（带时间）
-    "secrets": []                        # 秘密
-  },
+`backend/routes/world_clock_routes.py` 当前有 `_ALL_CHAR_ENTITY_IDS` 的 8 人显式列表，用于构造醒睡判断所需的生活卡映射。新增角色若要进入同一世界时钟/醒睡体系，实际开发时必须同步处理该列表或改为配置驱动，并增加测试。
 
-  "education": {                         # 教育背景
-    "schools": [],                       # 就读学校/学院
-    "majors": [],                        # 专业/方向
-    "achievements": []                   # 学业成就/竞赛
-  },
+这意味着“只加 JSON 和 prompt”可以完成实体 seed，但**不保证新角色已完整进入所有世界时钟与自主行为路径**。还应检查自主候选、场景规则和相关测试中的显式角色名单。
 
-  "economy": {                           # 经济状况
-    "income_source": "",                 # 收入来源
-    "financial_status": "",              # 经济状况描述
-    "money_attitude": ""                 # 对金钱的态度
-  },
+## 8. 可选 Markdown 世界档案
 
-  "beliefs": {                           # 信仰/世界观
-    "religion": "",                      # 宗教/信仰
-    "life_philosophy": "",               # 人生哲学
-    "political_stance": ""               # 政治倾向（若设定存在）
-  },
+实体 seed 不等于已经创建 Markdown 世界正文。若该角色还需要 Codex/世界树档案，通过当前实体/Markdown 服务或导入流程创建，并核对：
 
-  "decision_patterns": {                 # 决策模式
-    "risk_preference": "",               # 风险偏好
-    "decision_speed": "",                # 决策速度：快/慢
-    "typical_choices": []                # 典型选择模式
-  },
+- `GET /api/v2/entities/<entity_id>/markdown`
+- `GET /api/world/entity/<entity_id>`
+- 文件位于当前 `VB_WORLD_DIR` 指向的世界目录
 
-  "memories": {                          # 记忆库
-    "factual": [],                       # 事实记忆，如["用户说过讨厌下雨"]
-    "episodic": [],                      # 情景记忆，[{summary, timestamp, tags}]
-    "autobiographical": [],              # 自传体记忆碎片
-    "short_term": []                     # 短期记忆
-  },
+不要在另一棵旧 runtime 树手工放一份 MD 就认为服务可见。
 
-  "behavior_patterns": {                 # 行为模式
-    "daily_routines": [],                # 日常活动偏好
-    "reaction_rules": [],                # 对不同事件的反应
-    "goals_priority": []                 # 目标优先级
-  },
+## 9. 验证清单
 
-  "static_state": {                      # 静态初始值
-    "trust": 0,                          # 信任值 0-100
-    "affection": 0,                      # 好感度 0-100
-    "body_base": "",                     # 基础身体状态
-    "mind_base": ""                      # 基础心理状态
-  },
+### 9.1 静态检查
 
-  "dynamic_state": {                     # 动态实时值
-    "current_mood": null,                # 当前情绪
-    "mood_value": null,                  # 情绪数值 0-100
-    "stamina": null,                     # 体力 0-100
-    "health_status": null,               # 健康状态
-    "location": null,                    # 当前所在位置
-    "current_action": null,              # 当前动作
-    "updated_at": null                   # 更新时间
-  },
+- [ ] 角色 ID 在生活卡、seed、prompt、共场和关系中一致。
+- [ ] JSON 可解析，无重复 entity_id。
+- [ ] public_attributes 不含秘密。
+- [ ] 新地点同时核对 scenes 与 co_presence。
+- [ ] world_clock 等显式名单已纳入实际开发改动范围。
 
-  "initial_relationships": [             # 初始关系（单向有向）
-    {
-      "to_id": "",                       # 对方ID
-      "type": "",                        # 关系类型：母子/朋友/情敌/室友等
-      "stage": "",                       # 阶段：陌生人/熟人/亲密/疏远
-      "trust": 0,                        # 我对对方的信任值 0-100
-      "affection": 0,                    # 我对对方的好感度 0-100
-      "attitude": "",                    # 初始态度：喜欢/讨厌/无感
-      "shared_memories": []              # 共同记忆
-    }
-  ],
+### 9.2 隔离运行验证
 
-  "activity_feed_examples": []           # 该角色可能发布的动态文案
-}
+1. 使用全新临时 `VB_V2_DATA_DIR` 构建 orchestrator。
+2. 确认新角色实体已 seed，旧角色和用户仍存在。
+3. 确认首次关系数符合新配置，再次 seed 不重复、不覆盖。
+4. 用 `/api/v2/chat` 验证回复和角色 ID。
+5. 用公开与私聊 `/api/v2/char_chat` 验证共场边界。
+6. 用 `/api/v2/world/tick`、`state` 验证醒睡名单；需要时验证 autonomy。
+7. 若建立 MD 档案，验证正文读取和世界树位置。
 
-【输出方式】
-一次只处理一个角色。先输出一行标记：
-角色_角色ID_角色名_基础信息
+### 9.3 完整回归
 
-然后输出该角色的完整 JSON。
-
-缺失字段用 null 或空数组，不要省略字段，不要删除注释。
-
-确认后，回复“请提供第一个角色的素材”。
+```powershell
+cd backend
+python -m pytest tests/ -q -p no:cacheprovider
 ```
 
----
+本次文档基线是 **694 passed**。真正新增角色和测试后，总数可能增加，必须以当次实测为准，不能机械保留 694。
 
-## 三、文件命名与文件夹规则
+## 10. 不再使用的旧流程
 
-| 项       | 规则                                         |
-| -------- | -------------------------------------------- |
-| 角色 ID  | 角色名拼音小写，如冷旭帆 → `lengxufan`       |
-| 文件名   | `actor.json`                                 |
-| 保存路径 | `data/source/characters/<角色ID>/actor.json` |
-
-例：
-
-```
-data/source/characters/lengxufan/actor.json
-data/source/characters/huangjingyun/actor.json
-data/source/characters/yeqingci/actor.json
-```
-
-这样以后找角色资料、加关联文件，都很清楚。
-
----
-
-## 四、你现在该做什么
-
-1. 复制上面的指令，发给那个完全了解你叙事的 AI
-2. 让它先处理“冷旭帆”
-3. 它输出 JSON 后，你检查注释是否保留、字段是否够全
-4. 如果 OK，保存到 `data/source/characters/lengxufan/actor.json`
-
-如果冷旭帆跑通，再继续黄景云、叶清辞，然后我们再来设计“场景模板”“关系模板”“事件模板”。
+- 不创建 `backend/characters/<角色>/data/character.json`。
+- 不修改 `backend/characters/roster.py`。
+- 不依赖旧 `/api/characters` 或 `/api/chat`。
+- 不把“前端按钮自动出现”作为接入完成证据。
+- 不在正式 runtime 中反复删除文件来测试 seed。

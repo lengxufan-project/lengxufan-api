@@ -1,92 +1,101 @@
-﻿# 从零重建指南
+# BUILD · 当前构建与启动说明
 
-> 适用场景：所有文件丢失，只有这份文档和 GitHub 仓库。
+> 对齐 2026-12-21 工作区。本文只给当前可执行入口；未验证的 SDK、Godot、Tauri 不写成已走通构建。
 
-## 1. 环境准备
+## 1. 后端
 
-- Python 3.11+
-- Git
-- 腾讯云服务器（或任何 Ubuntu 22.04 服务器）
-
-## 2. 克隆代码
-
-```bash
-git clone https://github.com/lengxufan-project/lengxufan-api.git
-cd lengxufan-api
-```
-
-## 3. 安装依赖
-
-```bash
-pip install -r requirements.txt
-```
-
-## 4. 设置 API Key
-
-| 平台 | 环境变量名 | 获取方式 |
-|------|------|------|
-| 阿里云百炼 | `ALIBABA_API_KEY` | 阿里云百炼控制台 |
-| 智谱 AI | `GLM_API_KEY` | 智谱开放平台 |
-| DeepSeek | `DEEPSEEK_API_KEY` | DeepSeek 控制台 |
+### 安装与启动
 
 ```powershell
-[Environment]::SetEnvironmentVariable("ALIBABA_API_KEY", "你的Key", "User")
-[Environment]::SetEnvironmentVariable("GLM_API_KEY", "你的Key", "User")
-[Environment]::SetEnvironmentVariable("DEEPSEEK_API_KEY", "你的Key", "User")
+cd backend
+pip install -r requirements.txt
+python run.py
 ```
 
-设置后需重启终端。
+- 默认地址：`http://127.0.0.1:5000`。
+- `PORT` 可修改端口。
+- `app.run(..., debug=False)`，无热重载；Python 修改后需重启。
+- `python run.py --cli` 只打印 V1 CLI 已废弃的提示并退出，不是另一套调试模式。
+- 模型密钥通过环境配置提供，不要写入文档、JSON 世界状态或 Git。
 
-## 5. 初始化数据库
+### 数据目录
 
-首次运行时自动创建 `data/lengxufan.db`，无需手动操作。
+| 环境变量 | 用途 |
+|---|---|
+| `VB_V2_DATA_DIR` | 覆盖 orchestrator 的 V2 运行时数据目录 |
+| `VB_WORLD_DIR` | 覆盖 Markdown 世界档案目录 |
 
-## 6. 启动
+默认数据目录是 `backend/data/runtime/virtual_being_v2/`，默认 world 是其下 `world/`。实验应使用全新临时目录；注意 `/api/v2/interpretations` 当前直接读取 `paths.V2_DATA_DIR`，自定义目录联调时需单独核对，详见 API_CONTRACT。
 
-```bash
-python run.py          # Web 模式，访问 http://127.0.0.1:5000
-python run.py --cli    # CLI 调试模式
+### 测试
+
+```powershell
+cd backend
+python -m pytest tests/ -q -p no:cacheprovider
 ```
 
-## 7. 部署到服务器
+2026-12-21 实测：**694 passed in 315.69s**。不要从仓库根目录无参数执行全树 pytest，以免误收 `_archived_v1` 历史测试。
 
-```bash
-# 上传代码
-scp -r . ubuntu@你的服务器IP:/opt/lengxufan/
+## 2. 可选 React 前端
 
-# 创建虚拟环境
-ssh ubuntu@你的服务器IP
-cd /opt/lengxufan
-python3.11 -m venv venv
-venv/bin/pip install -r requirements.txt
-
-# 配置 Supervisor
-sudo nano /etc/supervisor/conf.d/lengxufan.conf
+```powershell
+cd frontend
+npm install
+npm run dev
 ```
 
-Supervisor 配置：
-```ini
-[program:lengxufan]
-command=/opt/lengxufan/venv/bin/python run.py
-directory=/opt/lengxufan
-user=ubuntu
-autostart=true
-autorestart=true
-environment=ALIBABA_API_KEY="你的Key",GLM_API_KEY="你的Key"
+生产构建与本地预览：
+
+```powershell
+cd frontend
+npm run build
+npm run preview
 ```
 
-```bash
-sudo supervisorctl reread
-sudo supervisorctl update
-sudo supervisorctl start lengxufan
+代码检查：
+
+```powershell
+cd frontend
+npm run lint
 ```
 
-## 8. 验证
+Flask 只服务 `frontend/dist/`。没有 `dist/index.html` 时会返回“前端尚未构建”提示页，不会直接回退到源码 `index.html`。本次文档工作未重新执行 npm 安装、lint、build 或前端 E2E；这些状态不能由后端 694 项测试推导。
 
-```bash
-curl -X POST http://127.0.0.1:5000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"username":"test","password":"123456"}'
+## 3. workbench
+
+`workbench/package.json` 当前声明：
+
+```powershell
+cd workbench
+npm install
+npm run typecheck
+npm run build
+npm run smoke
 ```
 
-预期返回：`{"message":"注册成功","user_id":1,"username":"test"}`
+`npm run dev` 和 `npm run preview` 也可用于 Vite 开发/预览。上述是可用脚本入口，不表示本次已执行并通过。
+
+`workbench/src-tauri/` 需要额外 Rust/Tauri 工具链；本次未验证桌面构建。workbench 与 Flask 主应用分开构建、分开验收。
+
+## 4. SDK 与 Godot
+
+| 模块 | 当前状态 | 构建说明 |
+|---|---|---|
+| `sdk/` | 骨架 / 未验证 | 有历史 wheel/sdist，但 `setup.py` 读取的 `sdk/README.md` 当前缺失；不能宣称干净环境可重建 |
+| `godot/` | 骨架 / 未验证 | 需 Godot 编辑器验证；`api_client.gd` 仍请求未注册的 `/api/chat`，尚不是当前 V2 客户端 |
+
+不要因为存在 `dist/`、`.tscn` 或素材就把它们列为生产构建完成。
+
+## 5. 当前发布前检查
+
+1. 确认 Python 依赖安装到实际运行解释器。
+2. 确认模型密钥只存在环境/安全配置中。
+3. 确认运行时使用预期隔离目录，测试不污染正式数据。
+4. 从 `backend/` 运行完整测试并记录真实结果。
+5. 若发布前端，执行 lint/build，并单独做用户路径联调。
+6. 核对 44 个 API 的实际注册与契约，不启用旧 V1 路由凑兼容。
+7. 公网发布前另补认证授权、路径写接口治理、并发、备份、限流、HTTPS、监控和回滚；当前构建说明不等于公网就绪。
+
+## 6. 本次文档任务的验证范围
+
+已在此前代码基线上运行后端完整测试并得到 694 passed。本次后续操作只修改/移动 Markdown 文档，没有修改代码、配置、测试或运行时数据，也没有重复执行全量测试。
