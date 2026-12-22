@@ -6,7 +6,14 @@
   "connection_low_threshold": 35,
   "curiosity_high_threshold": 70,
   "topic_templates": {
-    "connection": ["{target}，最近怎么样？", "一起说说话？"],
-    "curiosity": ["听说{target}最近在忙的事？", "刚想到一件事，{target}"]
-  }
+    "connection": [
+      "{target}，最近怎么样？",
+      "一起说说话？"
+    ],
+    "curiosity": [
+      "听说{target}最近在忙的事？",
+      "刚想到一件事，{target}"
+    ]
+  },
+  "min_motivation": 0.5
 }

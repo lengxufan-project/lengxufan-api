@@ -975,4 +975,5 @@ def _build_prop_constraint(scene: Mapping[str, Any], context: Mapping[str, Any])
         return "道具约束：" + "；".join(parts)
 
     # 无任何配置 → 通用禁止虚构
-    return "道具约束：禁止虚构场景中未存在的具体道具（匕首、书页、霜痕、刻刀、茶杯等），只基于在场者和公开档案对话。"
+    extra_wear = "；角色自己身上的穿戴、挂件、随身物品，除非在公开档案/记忆/角色片段里明确提到，否则不得虚构。"
+    return extra_wear + "道具约束：禁止虚构场景中未存在的具体道具（匕首、书页、霜痕、刻刀、茶杯等），只基于在场者和公开档案对话。"

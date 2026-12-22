@@ -82,13 +82,21 @@ def _extract_recent_speakers(events_service: Any, cooldown_turns: int) -> List[s
         initiator = str(rec.get("initiator") or "").strip()
         if not initiator:
             continue
-        # 尝试用 initiator 的名字后缀匹配 ALL_CHAR_IDS
-        matched = None
-        for eid in ALL_CHAR_IDS:
-            suffix = eid.split(":", 1)[1]
-            if initiator == suffix or initiator in suffix or suffix in initiator:
-                matched = eid
-                break
+        # 优先用 entities 的 name -> entity_id 反查（initiator 是中文名）
+        try:
+            from orchestrator import get_orchestrator as _go
+            _orch = _go()
+            _name_map = {str(v.get("name") or ""): str(v.get("entity_id") or "")
+                        for v in _orch._entities.public_views() if v.get("entity_type") == "character"}
+        except Exception:
+            _name_map = {}
+        matched = _name_map.get(initiator)
+        if not matched:
+            for eid in ALL_CHAR_IDS:
+                suffix = eid.split(":", 1)[1]
+                if initiator == suffix or initiator.lower() == suffix.lower():
+                    matched = eid
+                    break
         if matched and matched not in speakers:
             speakers.append(matched)
     return speakers
@@ -167,6 +175,17 @@ def decide_next(
 
     # 3. speaker = 最高分；target：优先 SOFT_PAIRS 配对
     top_motivation, speaker, speaker_drives = scored[0]
+    conn_low_check = float(cfg.get("connection_low_threshold", 35) or 35)
+    curio_high_check = float(cfg.get("curiosity_high_threshold", 70) or 70)
+    any_uncomfortable = False
+    for _mot, _eid, _drv in scored:
+        _c = float((_drv or {}).get("connection", 50))
+        _u = float((_drv or {}).get("curiosity", 50))
+        if _c < conn_low_check or _u > curio_high_check:
+            any_uncomfortable = True
+            break
+    if not any_uncomfortable:
+        return None  # 所有驱力都在舒适区，没人想开口
 
     target: Optional[str] = _soft_pair_of(speaker)
     if target is None or target not in candidates:
@@ -286,19 +305,29 @@ def run_once(
     picker = random_choice or random.choice
     template = picker(list(pool))
     # target display name：简化处理（用 char_id）
-    target_display = _char_id(target)
+    try:
+        target_display = str(orch._entities.public_view(target).get("name") or _char_id(target))
+    except Exception:
+        target_display = _char_id(target)
     try:
         message = str(template).format(target=target_display)
     except (KeyError, IndexError, ValueError):
         message = f"{target_display}"
 
-    # 6. 调 handle_char_chat
+    # 6. 调 handle_char_chat（注入 LLM reply_engine）
+    reply_engine = None
+    try:
+        from services.v2_reply_engine import get_llm_reply_engine
+        reply_engine = get_llm_reply_engine()
+    except Exception:
+        reply_engine = None
     try:
         result = orch.handle_char_chat(
             speaker_char_id=speaker,
             target_char_id=target,
             message=message,
             location=str(scene_dict.get("location") or ""),
+            reply_engine=reply_engine,
         )
         reply = str(result.get("reply", "") or "")
     except Exception as exc:

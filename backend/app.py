@@ -1,4 +1,4 @@
-import os, sys
+﻿import os, sys
 from flask import Flask, jsonify, send_from_directory
 from flask_cors import CORS
 from config import Config
@@ -43,6 +43,7 @@ def create_app():
     app = Flask(__name__,
                 static_folder=None)  # 前端文件通过 send_from_directory 显式路由
     app.config.from_object(Config)
+    app.json.ensure_ascii = False
 
     CORS(app, supports_credentials=True)
     db.init_app(app)

@@ -1,4 +1,4 @@
-"""world_clock 路由：start / stop / tick / state。
+﻿"""world_clock 路由：start / stop / tick / state。
 
 硬约束：不启动后台线程；不读 secrets；UTF-8 输出通过 Flask 默认配置。
 """
@@ -42,7 +42,7 @@ def _svc(orch):
     return svc
 
 
-@world_clock_bp.route("/world/start", methods=["POST"])
+@world_clock_bp.route("/v2/world/start", methods=["POST"])
 def world_start():
     try:
         orch = get_orchestrator()
@@ -55,7 +55,7 @@ def world_start():
         return jsonify({"error": str(exc)}), 500
 
 
-@world_clock_bp.route("/world/stop", methods=["POST"])
+@world_clock_bp.route("/v2/world/stop", methods=["POST"])
 def world_stop():
     try:
         orch = get_orchestrator()
@@ -68,7 +68,7 @@ def world_stop():
         return jsonify({"error": str(exc)}), 500
 
 
-@world_clock_bp.route("/world/tick", methods=["POST"])
+@world_clock_bp.route("/v2/world/tick", methods=["POST"])
 def world_tick_route():
     body = request.get_json(silent=True) or {}
     minutes = int(body.get("minutes") or 5)
@@ -115,7 +115,7 @@ def world_tick_route():
         return jsonify({"error": str(exc)}), 500
 
 
-@world_clock_bp.route("/world/autonomy/run", methods=["POST"])
+@world_clock_bp.route("/v2/world/autonomy/run", methods=["POST"])
 def world_autonomy_manual_run():
     """手动触发一次 world_autonomy（方便测试和调试）。"""
     try:
@@ -134,7 +134,7 @@ def world_autonomy_manual_run():
         return jsonify({"error": str(exc)}), 500
 
 
-@world_clock_bp.route("/world/state", methods=["GET"])
+@world_clock_bp.route("/v2/world/state", methods=["GET"])
 def world_state():
     try:
         orch = get_orchestrator()

@@ -253,7 +253,11 @@ def test_prompt_environment_line_injection():
     assert "不知道用户现实所在地的实时天气" in prompt
     # 环境段内不得出现数字
     idx = prompt.find("【环境感知")
-    seg = prompt[idx:idx + 200] if idx >= 0 else ""
+    if idx >= 0:
+        end = prompt.find("铁律", idx)
+        seg = prompt[idx:end if end >= 0 else idx + 200]
+    else:
+        seg = ""
     assert not re.search(r"\d", seg), seg
 
     # 无 notes → 不渲染该段，占位符也被清掉
