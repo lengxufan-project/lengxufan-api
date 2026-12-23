@@ -99,6 +99,7 @@ npm run dev
 - 当前项目与修改入口：`docs/00_核心指南/00_项目总览与修改指南.md`
 - V2 权威架构：`docs/01_架构与接口/V2_ARCHITECTURE.md`
 - 后端目录地图：`docs/01_架构与接口/BACKEND_MAP.md`
+- 文件级索引（每个文件做什么、属于哪一层）：`docs/01_架构与接口/FILE_INDEX.md`
 - 新角色接入：`docs/01_架构与接口/ADD_NEW_CHARACTER.md`
 - 最新开发记录：`docs/04_开发日记/2026-12-21.md`
 - V1、旧前端与过时方案：仅保留在 `docs/_legacy/`，不作为新开发依据

@@ -103,6 +103,10 @@ python -m pytest tests/ -q -p no:cacheprovider
 
 根目录全树 pytest 可能误收 `backend/_archived_v1/`，旧 tools 的 `check_project.ps1` 也指向旧测试路径。两者都不是当前标准回归。
 
+**单文件运行的额外坑**：多数 `tests/*.py` 在模块顶部自行把仓库根和 `backend/` 插入 `sys.path`，而部分文件（如 `tests/test_v2_backend_features.py`）没有这段引导。因此单独运行这种文件会报 `ModuleNotFoundError: No module named 'paths'`，只能随整轮收集中其它文件的引导副作用一起通过。判断依据是“整轮 `python -m pytest tests/` 结果”，不要把单文件收集失败当成代码回归（是否补 `conftest.py` 统一引导，待人工确认）。
+
+**测试会碰默认运行时目录**：多数用例用 `VB_V2_DATA_DIR`/`tmp_path` 隔离，但 2026-12-23 复核发现整轮回归仍刷新了 `backend/data/runtime/virtual_being_v2/` 中 `body_state.json`、`drives.json`、`plans.json`、`reflections.json`、`interpretations.jsonl`、`meta_traces.jsonl`、`knowledge_edges.jsonl`、`social_identity.json`、`user_lore.json`、`environment_sense.json` 的 mtime。跑全量测试前先备份该目录，不要把“跑过测试”当成数据未被触碰的证据。
+
 ## 10. 测试断言范围过宽
 
 **反例**：
@@ -128,3 +132,26 @@ python -m pytest tests/ -q -p no:cacheprovider
 - Godot 当前请求 `/api/chat`，与 V2 不兼容；状态为骨架/未验证。
 - SDK 是独立旧式引擎，不共享 V2 runtime；既有 wheel 不是当前集成验证。
 - workbench 的 npm/Tauri 构建与 Flask 测试是独立链路，状态待核实。
+
+## 13. 测试中途 `PermissionError: [WinError 5]`（`os.replace` 失败）
+
+**现象**（2026-12-23 复核时实际出现过一次）：
+
+```text
+E   PermissionError: [WinError 5] 拒绝访问。:
+  ...\pytest-of-<user>\pytest-254\...\v2_features\entities.json.tmp ->
+  ...\pytest-of-<user>\pytest-254\...\v2_features\entities.json
+entities\repository.py:55: PermissionError
+693 passed, 1 error
+```
+
+**原因**：`entities/repository.py` 采用“写临时文件 + `os.replace` 原子替换”。Windows 上目标文件被杀软、搜索索引或未退出的 python 进程短暂持有句柄时，替换会失败。它发生在系统临时目录，属于环境性偶发，不是断言或业务逻辑失败。
+
+**处理**：
+
+1. 先重跑整轮 `python -m pytest tests/ -q -p no:cacheprovider`，确认是否稳定复现。
+2. 检查是否有残留 python/pytest 进程占用临时目录；必要时清理 `%TEMP%\pytest-of-*`。
+3. 把 `%TEMP%` 与仓库目录加入安全软件排除项。
+4. **不要**为了让结果变绿而放宽断言或改成非原子写入。
+
+判断标准：若重跑后仍固定在同一个测试点失败，才按代码问题排查持久化实现；只是偶发一次则记录环境噪声。

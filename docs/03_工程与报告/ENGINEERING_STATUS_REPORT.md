@@ -14,7 +14,7 @@
 | 可观测性 | state、world/state、interpretations、chat trace、JSON/JSONL 状态 |
 | 数据 | 默认统一为 `backend/data/runtime/virtual_being_v2/`；当前扫描 16 份运行时文件 |
 | 配置 | 34 份根级 JSON + `character_life/` 10 份 JSON；角色提示词片段当前 3 份 |
-| 测试 | `694 passed in 315.69s`，从 `backend/` 限定 `tests/` 执行 |
+| 测试 | `694 passed`：2026-12-21 基线 315.69s，2026-12-23 复核 337.34s；均从 `backend/` 限定 `tests/` 执行 |
 | 前端 | React 源码/dist 存在，是可选外壳；前端 E2E 和本轮构建未验证 |
 | SDK/Godot | 骨架/未验证；Godot 仍指向旧 `/api/chat` |
 | workbench | 独立 Markdown 工作台；构建/smoke/Tauri 状态待核实 |
@@ -54,6 +54,7 @@ V1 路由文件保留但未注册；旧 HTML、旧 24 容器和旧 `/api/chat` �
 | 跨文件一致性 | 多 JSON/JSONL 写入不是单一数据库事务，需要备份、完整性检查和故障恢复 SOP |
 | 公网安全 | 认证、授权、用户数据隔离、路径写接口、并发、限流和密钥治理未完成生产验证 |
 | 测试覆盖 | 694 项是后端证据，不覆盖前端、SDK、Godot、workbench 或真实公网环境 |
+| 测试隔离 | 多数用例注入临时目录，但整轮回归仍会刷新默认 `virtual_being_v2/` 若干状态文件；跑测试前先备份 |
 | 辅助脚本 | tools 多数仍调用 V1；不能作为当前回归入口 |
 | SDK 打包 | setup.py 依赖的 sdk/README.md 当前缺失；历史产物不等于可重建 |
 | Godot 集成 | 仍请求旧 API，未做当前 V2 联调 |
@@ -62,10 +63,12 @@ V1 路由文件保留但未注册；旧 HTML、旧 24 容器和旧 `/api/chat` �
 ## 5. 文档治理状态
 
 - 当前权威入口已集中到根 README、docs/README、00 核心指南和 01 架构接口。
+- 01 架构与接口新增 [FILE_INDEX.md](../01_架构与接口/FILE_INDEX.md)：按目录列出每个文件的一句话职责、所属层与现役/历史状态；新窗口只读文档即可定位修改入口。
 - 11 份重复/过时文档移入 `docs/_legacy/`，未删除历史内容。
 - 历史开发日记只新增 2026-12-21，不改旧文件。
 - `docs/QYC_暗黑文/` 与 `docs/_status/` 未修改。
 - SDK/Godot/workbench/tools 文档已改为真实状态，不再把设计稿当完成报告。
+- 2026-12-23 文档收尾修正：`backend/matrix/`、`backend/relations/` 实为空占位包（仅 `__init__.py`），实现位于 services 与 runtime facades；已在 BACKEND_MAP 与 FILE_INDEX 更正。
 
 ## 6. 下一步优先级
 
@@ -84,4 +87,6 @@ cd backend
 python -m pytest tests/ -q -p no:cacheprovider
 ```
 
-本次文档整理未改代码、配置、测试或运行时数据，因此沿用此前同一基线的 694 passed 实测记录；后续任何代码变更都必须重新实测。
+2026-12-23 复核实测 **694 passed in 337.34s**。此前同一天的一轮曾出现 `693 passed, 1 error`（`entities/repository.py` 的 `os.replace` 抛 `PermissionError: [WinError 5]`，临时目录被占用），重跑即恢复 694；这是 Windows 环境噪声而非代码回归，详见 [TROUBLESHOOTING.md](TROUBLESHOOTING.md) §13。
+
+本次文档整理未改代码、配置、测试或运行时数据，因此沿用同一代码基线的 694 passed 实测记录；后续任何代码变更都必须重新实测。

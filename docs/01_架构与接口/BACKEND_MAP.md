@@ -85,9 +85,11 @@
 | `services/world_decompose.py` | 宏观词汇/设定分解 |
 | `api/` | 模型注册、适配和模型路由 |
 | `engine/` | 规则引擎 |
-| `matrix/` | 理念矩阵服务 |
-| `relations/` | 关系台账服务 |
+| `matrix/` | 当前**仅 `__init__.py`（空占位）**；矩阵组合/生成实现位于 `runtime/facades/matrix_rules_facade.py` 与 `services/world_decompose.py` 等 |
+| `relations/` | 当前**仅 `__init__.py`（空占位）**；关系台账实现位于 `runtime/facades/import_export_facade.py` 与 `entities/`、`events/` 服务 |
 | `infra/` | 日志、持久化、时间、归因和历史存储辅助 |
+
+逐文件职责见 [FILE_INDEX.md](FILE_INDEX.md)。
 
 认证所需的 UserService 当前内联在 `auth_routes.py`；不要重新指向已归档的 `services.user_service`。
 
